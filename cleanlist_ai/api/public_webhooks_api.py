@@ -17,12 +17,13 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import Field, StrictStr
-from typing import Any, Optional
+from typing import List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
 from cleanlist_ai.models.create_webhook_request import CreateWebhookRequest
 from cleanlist_ai.models.created_webhook import CreatedWebhook
 from cleanlist_ai.models.deleted_webhook import DeletedWebhook
+from cleanlist_ai.models.webhook_delivery import WebhookDelivery
 from cleanlist_ai.models.webhooks_response import WebhooksResponse
 
 from cleanlist_ai.api_client import ApiClient, RequestSerialized
@@ -62,7 +63,7 @@ class PublicWebhooksApi:
     ) -> CreatedWebhook:
         """Subscribe a URL to events
 
-        Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery's `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.
+        Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery's `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.  **Required scope:** `admin:api_keys`
 
         :param create_webhook_request: (required)
         :type create_webhook_request: CreateWebhookRequest
@@ -138,7 +139,7 @@ class PublicWebhooksApi:
     ) -> ApiResponse[CreatedWebhook]:
         """Subscribe a URL to events
 
-        Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery's `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.
+        Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery's `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.  **Required scope:** `admin:api_keys`
 
         :param create_webhook_request: (required)
         :type create_webhook_request: CreateWebhookRequest
@@ -214,7 +215,7 @@ class PublicWebhooksApi:
     ) -> RESTResponseType:
         """Subscribe a URL to events
 
-        Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery's `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.
+        Subscribe a public HTTPS URL to event types. Returns the signing secret once: verify each delivery's `Cleanlist-Signature` header (`t=<unix>,v1=<hex HMAC-SHA256 of \"<t>.<raw body>\">`) with it.  **Required scope:** `admin:api_keys`
 
         :param create_webhook_request: (required)
         :type create_webhook_request: CreateWebhookRequest
@@ -347,7 +348,7 @@ class PublicWebhooksApi:
     @validate_call
     def delete_webhook(
         self,
-        webhook_id: UUID,
+        webhook_id: Annotated[UUID, Field(description="The subscription's id, from GET /webhooks.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -363,9 +364,9 @@ class PublicWebhooksApi:
     ) -> DeletedWebhook:
         """Remove a webhook
 
-        Stop sending events to a subscription. Its delivery log stays.
+        Stop sending events to a subscription. Its delivery log stays.  **Required scope:** `admin:api_keys`
 
-        :param webhook_id: (required)
+        :param webhook_id: The subscription's id, from GET /webhooks. (required)
         :type webhook_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -423,7 +424,7 @@ class PublicWebhooksApi:
     @validate_call
     def delete_webhook_with_http_info(
         self,
-        webhook_id: UUID,
+        webhook_id: Annotated[UUID, Field(description="The subscription's id, from GET /webhooks.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -439,9 +440,9 @@ class PublicWebhooksApi:
     ) -> ApiResponse[DeletedWebhook]:
         """Remove a webhook
 
-        Stop sending events to a subscription. Its delivery log stays.
+        Stop sending events to a subscription. Its delivery log stays.  **Required scope:** `admin:api_keys`
 
-        :param webhook_id: (required)
+        :param webhook_id: The subscription's id, from GET /webhooks. (required)
         :type webhook_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -499,7 +500,7 @@ class PublicWebhooksApi:
     @validate_call
     def delete_webhook_without_preload_content(
         self,
-        webhook_id: UUID,
+        webhook_id: Annotated[UUID, Field(description="The subscription's id, from GET /webhooks.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -515,9 +516,9 @@ class PublicWebhooksApi:
     ) -> RESTResponseType:
         """Remove a webhook
 
-        Stop sending events to a subscription. Its delivery log stays.
+        Stop sending events to a subscription. Its delivery log stays.  **Required scope:** `admin:api_keys`
 
-        :param webhook_id: (required)
+        :param webhook_id: The subscription's id, from GET /webhooks. (required)
         :type webhook_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -635,8 +636,8 @@ class PublicWebhooksApi:
     @validate_call
     def list_webhook_deliveries(
         self,
-        workflow_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        workflow_id: Annotated[StrictStr, Field(description="The run's workflow id, or a subscription event's id (evt_...).")],
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most attempts to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -649,14 +650,14 @@ class PublicWebhooksApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> List[WebhookDelivery]:
         """List webhook deliveries
 
-        Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription's event, pass the event id (`evt_...`); the log's `webhook_id` is the subscription's id.
+        Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription's event, pass the event id (`evt_...`); the log's `webhook_id` is the subscription's id.  **Required scope:** `admin:api_keys`
 
-        :param workflow_id: (required)
+        :param workflow_id: The run's workflow id, or a subscription event's id (evt_...). (required)
         :type workflow_id: str
-        :param limit:
+        :param limit: The most attempts to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -690,7 +691,7 @@ class PublicWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "List[WebhookDelivery]",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -715,8 +716,8 @@ class PublicWebhooksApi:
     @validate_call
     def list_webhook_deliveries_with_http_info(
         self,
-        workflow_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        workflow_id: Annotated[StrictStr, Field(description="The run's workflow id, or a subscription event's id (evt_...).")],
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most attempts to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -729,14 +730,14 @@ class PublicWebhooksApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[List[WebhookDelivery]]:
         """List webhook deliveries
 
-        Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription's event, pass the event id (`evt_...`); the log's `webhook_id` is the subscription's id.
+        Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription's event, pass the event id (`evt_...`); the log's `webhook_id` is the subscription's id.  **Required scope:** `admin:api_keys`
 
-        :param workflow_id: (required)
+        :param workflow_id: The run's workflow id, or a subscription event's id (evt_...). (required)
         :type workflow_id: str
-        :param limit:
+        :param limit: The most attempts to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -770,7 +771,7 @@ class PublicWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "List[WebhookDelivery]",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -795,8 +796,8 @@ class PublicWebhooksApi:
     @validate_call
     def list_webhook_deliveries_without_preload_content(
         self,
-        workflow_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        workflow_id: Annotated[StrictStr, Field(description="The run's workflow id, or a subscription event's id (evt_...).")],
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most attempts to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -812,11 +813,11 @@ class PublicWebhooksApi:
     ) -> RESTResponseType:
         """List webhook deliveries
 
-        Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription's event, pass the event id (`evt_...`); the log's `webhook_id` is the subscription's id.
+        Delivery attempts for a `workflow_id`, newest first: the v1 route. For a subscription's event, pass the event id (`evt_...`); the log's `webhook_id` is the subscription's id.  **Required scope:** `admin:api_keys`
 
-        :param workflow_id: (required)
+        :param workflow_id: The run's workflow id, or a subscription event's id (evt_...). (required)
         :type workflow_id: str
-        :param limit:
+        :param limit: The most attempts to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -850,7 +851,7 @@ class PublicWebhooksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "List[WebhookDelivery]",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -957,7 +958,7 @@ class PublicWebhooksApi:
     ) -> WebhooksResponse:
         """List webhooks
 
-        List this organization's active webhook subscriptions. Secrets are never returned after creation.
+        List this organization's active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** `admin:api_keys`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1029,7 +1030,7 @@ class PublicWebhooksApi:
     ) -> ApiResponse[WebhooksResponse]:
         """List webhooks
 
-        List this organization's active webhook subscriptions. Secrets are never returned after creation.
+        List this organization's active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** `admin:api_keys`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1101,7 +1102,7 @@ class PublicWebhooksApi:
     ) -> RESTResponseType:
         """List webhooks
 
-        List this organization's active webhook subscriptions. Secrets are never returned after creation.
+        List this organization's active webhook subscriptions. Secrets are never returned after creation.  **Required scope:** `admin:api_keys`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

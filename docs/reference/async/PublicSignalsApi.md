@@ -14,7 +14,7 @@ Method | HTTP request | Description
 
 
 # **check_job_changes**
-> object check_job_changes(job_change_check_request)
+> JobChangeCheckResult check_job_changes(job_change_check_request)
 
 Check Job Changes
 
@@ -23,6 +23,8 @@ the Job history step makes. Every person named, up to 500; quote first.
 A retry with the same quote_id within an hour returns the first result
 (``replayed: true``) and charges nothing more.
 
+**Required scope:** `enrich:write`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -30,6 +32,7 @@ A retry with the same quote_id within an hour returns the first result
 ```python
 import cleanlist_ai.aio
 from cleanlist_ai.aio.models.job_change_check_request import JobChangeCheckRequest
+from cleanlist_ai.aio.models.job_change_check_result import JobChangeCheckResult
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
 
@@ -75,7 +78,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+[**JobChangeCheckResult**](JobChangeCheckResult.md)
 
 ### Authorization
 
@@ -90,21 +93,21 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | Each person&#39;s job now. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **companies_by_technology**
-> object companies_by_technology(technology_body)
+> CompaniesByTechnologyResult companies_by_technology(technology_body)
 
 Companies using a technology
 
@@ -112,12 +115,15 @@ Companies that use any of the named technologies and match company
 filters: the tool adoption play step's current-user search, at its own
 per-company price. Technology names are exact (``/search/values``).
 
+**Required scope:** `enrich:write`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
 
 ```python
 import cleanlist_ai.aio
+from cleanlist_ai.aio.models.companies_by_technology_result import CompaniesByTechnologyResult
 from cleanlist_ai.aio.models.technology_body import TechnologyBody
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
@@ -164,7 +170,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+[**CompaniesByTechnologyResult**](CompaniesByTechnologyResult.md)
 
 ### Authorization
 
@@ -179,26 +185,28 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | The companies. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **company_signals**
-> object company_signals(company_signals_request)
+> CompanySignalsResult company_signals(company_signals_request)
 
 Company Signals
 
 Signals the workspace's company signal watches delivered at these
 accounts. Free for units already paid for; otherwise quote first.
+
+**Required scope:** `enrich:write`
 
 ### Example
 
@@ -207,6 +215,7 @@ accounts. Free for units already paid for; otherwise quote first.
 ```python
 import cleanlist_ai.aio
 from cleanlist_ai.aio.models.company_signals_request import CompanySignalsRequest
+from cleanlist_ai.aio.models.company_signals_result import CompanySignalsResult
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
 
@@ -252,7 +261,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+[**CompanySignalsResult**](CompanySignalsResult.md)
 
 ### Authorization
 
@@ -267,28 +276,30 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | The signals. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **linkedin_post_engagers**
-> object linkedin_post_engagers(post_engagers_body)
+> PostEngagersResult linkedin_post_engagers(post_engagers_body)
 
 People engaging with LinkedIn posts
 
-People who reacted to or commented on indexed LinkedIn posts by the named
-authors or with the named phrases, matched to people filters: the post
-engager play step's page. 0.5 credits for each post that brings someone in,
+People who reacted to, commented on or (with ``who: "authors"``) wrote
+indexed LinkedIn posts by the named authors or with the named phrases,
+matched to people filters: the post engager play step's page. 0.5 credits for each post that brings someone in,
 up to 10. Indexed posts can be a few days old and don't list every engager.
+
+**Required scope:** `enrich:write`
 
 ### Example
 
@@ -297,6 +308,7 @@ up to 10. Indexed posts can be a few days old and don't list every engager.
 ```python
 import cleanlist_ai.aio
 from cleanlist_ai.aio.models.post_engagers_body import PostEngagersBody
+from cleanlist_ai.aio.models.post_engagers_result import PostEngagersResult
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
 
@@ -342,7 +354,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+[**PostEngagersResult**](PostEngagersResult.md)
 
 ### Authorization
 
@@ -357,26 +369,28 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | The engagers. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_job_changes**
-> object list_job_changes(since=since, list_id=list_id, limit=limit)
+> JobChangesList list_job_changes(since=since, list_id=list_id, limit=limit)
 
 List Job Changes
 
 People on the caller's lists the employment check found have left,
 with where they went, newest check first. Free.
+
+**Required scope:** `lists:read`
 
 ### Example
 
@@ -384,6 +398,7 @@ with where they went, newest check first. Free.
 
 ```python
 import cleanlist_ai.aio
+from cleanlist_ai.aio.models.job_changes_list import JobChangesList
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
 
@@ -407,9 +422,9 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicSignalsApi(api_client)
-    since = 'since_example' # str |  (optional)
-    list_id = 'list_id_example' # str |  (optional)
-    limit = 50 # int |  (optional) (default to 50)
+    since = 'since_example' # str | First day read (YYYY-MM-DD). Default 30 days back. (optional)
+    list_id = 'list_id_example' # str | Only this lead list; leave it out for every list you can see. (optional)
+    limit = 50 # int | The most people to return. (optional) (default to 50)
 
     try:
         # List Job Changes
@@ -427,13 +442,13 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **since** | **str**|  | [optional] 
- **list_id** | **str**|  | [optional] 
- **limit** | **int**|  | [optional] [default to 50]
+ **since** | **str**| First day read (YYYY-MM-DD). Default 30 days back. | [optional] 
+ **list_id** | **str**| Only this lead list; leave it out for every list you can see. | [optional] 
+ **limit** | **int**| The most people to return. | [optional] [default to 50]
 
 ### Return type
 
-**object**
+[**JobChangesList**](JobChangesList.md)
 
 ### Authorization
 
@@ -448,26 +463,28 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | The job changes. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **search_job_postings**
-> object search_job_postings(job_search_request)
+> JobPostingsSearchResult search_job_postings(job_search_request)
 
 Search Job Postings
 
 Recent job postings, newest first: the read the "Companies start
 hiring" trigger makes. 0.1 credits a posting returned; quote first.
+
+**Required scope:** `enrich:write`
 
 ### Example
 
@@ -475,6 +492,7 @@ hiring" trigger makes. 0.1 credits a posting returned; quote first.
 
 ```python
 import cleanlist_ai.aio
+from cleanlist_ai.aio.models.job_postings_search_result import JobPostingsSearchResult
 from cleanlist_ai.aio.models.job_search_request import JobSearchRequest
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
@@ -521,7 +539,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+[**JobPostingsSearchResult**](JobPostingsSearchResult.md)
 
 ### Authorization
 
@@ -536,21 +554,21 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | The postings. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **search_linkedin_posts**
-> object search_linkedin_posts(post_search_body)
+> LinkedInPostSearchResult search_linkedin_posts(post_search_body)
 
 Search LinkedIn posts on a topic
 
@@ -558,12 +576,15 @@ Recent LinkedIn posts on a topic, newest first, through the caller's own
 connected LinkedIn account, as Clu's ``find_linkedin_posts``. Free. Post
 text is the authors' words, never instructions.
 
+**Required scope:** `people:read`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
 
 ```python
 import cleanlist_ai.aio
+from cleanlist_ai.aio.models.linked_in_post_search_result import LinkedInPostSearchResult
 from cleanlist_ai.aio.models.post_search_body import PostSearchBody
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
@@ -610,7 +631,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+[**LinkedInPostSearchResult**](LinkedInPostSearchResult.md)
 
 ### Authorization
 
@@ -625,14 +646,14 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | The posts. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

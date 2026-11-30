@@ -27,6 +27,8 @@ consume credits.
 
 **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
 
+**Required scope:** `smart_agents:read`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -101,7 +103,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -123,6 +125,8 @@ credits. To read the per-lead output of any run, call
 GET /smart-agents/{smart_agent_task_id}.
 
 **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
+
+**Required scope:** `smart_agents:read`
 
 ### Example
 
@@ -200,7 +204,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -229,6 +233,8 @@ poll GET /smart-agents/{smart_agent_task_id} for progress and per-lead
 results.
 
 **📖 Docs:** https://docs.cleanlist.ai/guides/using-ai-agents
+
+**Required scope:** `smart_agents:write`
 
 ### Example
 
@@ -305,7 +311,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

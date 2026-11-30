@@ -16,8 +16,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr, field_validator
+from pydantic import Field, StrictStr, field_validator
 from typing import Optional
+from typing_extensions import Annotated
 from cleanlist_ai.aio.models.companies_find_start_response import CompaniesFindStartResponse
 from cleanlist_ai.aio.models.companies_find_status_response import CompaniesFindStatusResponse
 from cleanlist_ai.aio.models.compile_request import CompileRequest
@@ -64,7 +65,7 @@ class PublicPeopleFinderApi:
     ) -> CompaniesFindStartResponse:
         """Find people at companies by filter (async discovery)
 
-        Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.
+        Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.  **Required scope:** `people:read`
 
         :param people_by_companies_request: (required)
         :type people_by_companies_request: PeopleByCompaniesRequest
@@ -140,7 +141,7 @@ class PublicPeopleFinderApi:
     ) -> ApiResponse[CompaniesFindStartResponse]:
         """Find people at companies by filter (async discovery)
 
-        Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.
+        Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.  **Required scope:** `people:read`
 
         :param people_by_companies_request: (required)
         :type people_by_companies_request: PeopleByCompaniesRequest
@@ -216,7 +217,7 @@ class PublicPeopleFinderApi:
     ) -> RESTResponseType:
         """Find people at companies by filter (async discovery)
 
-        Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.
+        Start an async \"find people at these companies\" search. FREE — credits are spent at enrichment / save time.  Returns a ``task_id`` immediately; poll ``poll_url`` (GET /people/find-at-companies/status/{task_id}) until ``status`` is terminal. One job returns one result block; page by re-calling with the returned ``cursor``.  **Required scope:** `people:read`
 
         :param people_by_companies_request: (required)
         :type people_by_companies_request: PeopleByCompaniesRequest
@@ -349,7 +350,7 @@ class PublicPeopleFinderApi:
     @validate_call
     async def companies_find_status(
         self,
-        task_id: StrictStr,
+        task_id: Annotated[StrictStr, Field(description="task_id from POST /people/find-at-companies.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -365,9 +366,9 @@ class PublicPeopleFinderApi:
     ) -> CompaniesFindStatusResponse:
         """Poll a find-people-at-companies search
 
-        Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.
+        Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.  **Required scope:** `people:read`
 
-        :param task_id: (required)
+        :param task_id: task_id from POST /people/find-at-companies. (required)
         :type task_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -425,7 +426,7 @@ class PublicPeopleFinderApi:
     @validate_call
     async def companies_find_status_with_http_info(
         self,
-        task_id: StrictStr,
+        task_id: Annotated[StrictStr, Field(description="task_id from POST /people/find-at-companies.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -441,9 +442,9 @@ class PublicPeopleFinderApi:
     ) -> ApiResponse[CompaniesFindStatusResponse]:
         """Poll a find-people-at-companies search
 
-        Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.
+        Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.  **Required scope:** `people:read`
 
-        :param task_id: (required)
+        :param task_id: task_id from POST /people/find-at-companies. (required)
         :type task_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -501,7 +502,7 @@ class PublicPeopleFinderApi:
     @validate_call
     async def companies_find_status_without_preload_content(
         self,
-        task_id: StrictStr,
+        task_id: Annotated[StrictStr, Field(description="task_id from POST /people/find-at-companies.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -517,9 +518,9 @@ class PublicPeopleFinderApi:
     ) -> RESTResponseType:
         """Poll a find-people-at-companies search
 
-        Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.
+        Poll a search started by ``POST /people/find-at-companies``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant task ids fail closed as 404.  **Required scope:** `people:read`
 
-        :param task_id: (required)
+        :param task_id: task_id from POST /people/find-at-companies. (required)
         :type task_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -653,7 +654,7 @@ class PublicPeopleFinderApi:
     ) -> CompileResponse:
         """Compile criteria without running the search
 
-        Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+        Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** `people:read`
 
         :param compile_request: (required)
         :type compile_request: CompileRequest
@@ -729,7 +730,7 @@ class PublicPeopleFinderApi:
     ) -> ApiResponse[CompileResponse]:
         """Compile criteria without running the search
 
-        Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+        Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** `people:read`
 
         :param compile_request: (required)
         :type compile_request: CompileRequest
@@ -805,7 +806,7 @@ class PublicPeopleFinderApi:
     ) -> RESTResponseType:
         """Compile criteria without running the search
 
-        Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.
+        Show what a search would do, without doing it. FREE.  Returns the compiled query, the route the search would take, and the exclusions that would apply. Use it to check an unfamiliar combination of criteria before spending a search, and to explain to a user why a result is bounded: a by-companies route resolves a limited company set first, and incomplete CRM exclusions block compilation with an actionable error.  **Required scope:** `people:read`
 
         :param compile_request: (required)
         :type compile_request: CompileRequest
@@ -938,8 +939,8 @@ class PublicPeopleFinderApi:
     @validate_call
     async def search_filters_people(
         self,
-        var_field: StrictStr,
-        query: Optional[StrictStr] = None,
+        var_field: Annotated[StrictStr, Field(description="The filter to list accepted values for.")],
+        query: Annotated[Optional[StrictStr], Field(description="Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -955,11 +956,11 @@ class PublicPeopleFinderApi:
     ) -> PeopleFiltersResponse:
         """Search Filters People
 
-        Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata's autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.
+        Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata's autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.  **Required scope:** `people:read`
 
-        :param var_field: (required)
+        :param var_field: The filter to list accepted values for. (required)
         :type var_field: str
-        :param query:
+        :param query: Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it.
         :type query: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1018,8 +1019,8 @@ class PublicPeopleFinderApi:
     @validate_call
     async def search_filters_people_with_http_info(
         self,
-        var_field: StrictStr,
-        query: Optional[StrictStr] = None,
+        var_field: Annotated[StrictStr, Field(description="The filter to list accepted values for.")],
+        query: Annotated[Optional[StrictStr], Field(description="Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1035,11 +1036,11 @@ class PublicPeopleFinderApi:
     ) -> ApiResponse[PeopleFiltersResponse]:
         """Search Filters People
 
-        Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata's autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.
+        Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata's autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.  **Required scope:** `people:read`
 
-        :param var_field: (required)
+        :param var_field: The filter to list accepted values for. (required)
         :type var_field: str
-        :param query:
+        :param query: Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it.
         :type query: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1098,8 +1099,8 @@ class PublicPeopleFinderApi:
     @validate_call
     async def search_filters_people_without_preload_content(
         self,
-        var_field: StrictStr,
-        query: Optional[StrictStr] = None,
+        var_field: Annotated[StrictStr, Field(description="The filter to list accepted values for.")],
+        query: Annotated[Optional[StrictStr], Field(description="Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1115,11 +1116,11 @@ class PublicPeopleFinderApi:
     ) -> RESTResponseType:
         """Search Filters People
 
-        Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata's autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.
+        Valid filter values for people search. ZERO CREDITS.  Fixed-enum fields (seniority, management_levels, departments, job_functions, company_headcount) return a canned list — Crustdata accepts these values verbatim, no autocomplete needed.  Autocompletable fields (titles, locations, company_industries) delegate to Crustdata's autocomplete with the friendly field name translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.  **Required scope:** `people:read`
 
-        :param var_field: (required)
+        :param var_field: The filter to list accepted values for. (required)
         :type var_field: str
-        :param query:
+        :param query: Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it.
         :type query: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1261,7 +1262,7 @@ class PublicPeopleFinderApi:
     ) -> PeopleSearchResponse:
         """Search People
 
-        Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller's actual tier so FREE-tier callers get the 25-row preview cap.
+        Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller's actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** `people:read`
 
         :param people_search_request: (required)
         :type people_search_request: PeopleSearchRequest
@@ -1337,7 +1338,7 @@ class PublicPeopleFinderApi:
     ) -> ApiResponse[PeopleSearchResponse]:
         """Search People
 
-        Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller's actual tier so FREE-tier callers get the 25-row preview cap.
+        Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller's actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** `people:read`
 
         :param people_search_request: (required)
         :type people_search_request: PeopleSearchRequest
@@ -1413,7 +1414,7 @@ class PublicPeopleFinderApi:
     ) -> RESTResponseType:
         """Search People
 
-        Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller's actual tier so FREE-tier callers get the 25-row preview cap.
+        Search people. Free unless the org has a per-row search price.  Delegates to the internal staging handler so the 5-step filter pipeline (location component expansion → region contains expansion → column mapping → enum alias expansion → Crustdata format transform) runs unchanged. We pass the caller's actual tier so FREE-tier callers get the 25-row preview cap.  **Required scope:** `people:read`
 
         :param people_search_request: (required)
         :type people_search_request: PeopleSearchRequest

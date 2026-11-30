@@ -31,7 +31,7 @@ class LivePreview(BaseModel):
     description: StrictStr
     credits_max: Union[StrictFloat, StrictInt] = Field(description="The most it can spend.")
     records_max: Optional[StrictInt] = None
-    effects: List[StrictStr] = Field(description="What its plays can do outside Cleanlist: sends, crm_writes.")
+    effects: List[StrictStr] = Field(description="What its plays can do outside CluGTM: sends, crm_writes.")
     required_scopes: List[StrictStr] = Field(description="The opt-in scopes a key needs to commit it.")
     missing_scopes: List[StrictStr] = Field(description="Those this credential lacks; empty on the MCP.")
     estimate: Dict[str, Any] = Field(description="The POST /credits/estimate body that quotes it.")

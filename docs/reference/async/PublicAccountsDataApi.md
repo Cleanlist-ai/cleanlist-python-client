@@ -18,6 +18,8 @@ Buying Committee
 The people in each role group at one company, marked when the connected
 CRM has them. Not saved; one search on metered plans.
 
+**Required scope:** `people:read`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -92,7 +94,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -104,6 +106,8 @@ Name | Type | Description  | Notes
 List Meetings
 
 Synced calls newest first (default: the last 30 days).
+
+**Required scope:** `crm:read`
 
 ### Example
 
@@ -134,10 +138,10 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicAccountsDataApi(api_client)
-    since = 'since_example' # str |  (optional)
-    account_domain = 'account_domain_example' # str |  (optional)
-    person_email = 'person_email_example' # str |  (optional)
-    limit = 25 # int |  (optional) (default to 25)
+    since = 'since_example' # str | An ISO time or a day; default 30 days ago. (optional)
+    account_domain = 'account_domain_example' # str | Only calls with this account's domain. (optional)
+    person_email = 'person_email_example' # str | Only calls this person attended. (optional)
+    limit = 25 # int | Most calls to return. (optional) (default to 25)
 
     try:
         # List Meetings
@@ -155,10 +159,10 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **since** | **str**|  | [optional] 
- **account_domain** | **str**|  | [optional] 
- **person_email** | **str**|  | [optional] 
- **limit** | **int**|  | [optional] [default to 25]
+ **since** | **str**| An ISO time or a day; default 30 days ago. | [optional] 
+ **account_domain** | **str**| Only calls with this account&#39;s domain. | [optional] 
+ **person_email** | **str**| Only calls this person attended. | [optional] 
+ **limit** | **int**| Most calls to return. | [optional] [default to 25]
 
 ### Return type
 
@@ -184,7 +188,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -197,6 +201,8 @@ Org Structure
 
 A company's leaders, Owner / Partner down to Manager, by tier and
 department (up to 25 people). One search on metered plans.
+
+**Required scope:** `people:read`
 
 ### Example
 
@@ -227,7 +233,7 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicAccountsDataApi(api_client)
-    company = 'company_example' # str | 
+    company = 'company_example' # str | The company's name or domain.
 
     try:
         # Org Structure
@@ -245,7 +251,7 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **company** | **str**|  | 
+ **company** | **str**| The company&#39;s name or domain. | 
 
 ### Return type
 
@@ -271,7 +277,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -284,6 +290,8 @@ Read Meeting
 
 One call's summary, action items and attendees; the transcript too
 with ``transcript=true`` (Fireflies and Fathom).
+
+**Required scope:** `crm:read`
 
 ### Example
 
@@ -314,8 +322,8 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicAccountsDataApi(api_client)
-    meeting_id = 'meeting_id_example' # str | 
-    transcript = False # bool |  (optional) (default to False)
+    meeting_id = 'meeting_id_example' # str | The call's id, from GET /meetings.
+    transcript = False # bool | Include the transcript (Fireflies and Fathom calls). (optional) (default to False)
 
     try:
         # Read Meeting
@@ -333,8 +341,8 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **meeting_id** | **str**|  | 
- **transcript** | **bool**|  | [optional] [default to False]
+ **meeting_id** | **str**| The call&#39;s id, from GET /meetings. | 
+ **transcript** | **bool**| Include the transcript (Fireflies and Fathom calls). | [optional] [default to False]
 
 ### Return type
 
@@ -360,7 +368,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

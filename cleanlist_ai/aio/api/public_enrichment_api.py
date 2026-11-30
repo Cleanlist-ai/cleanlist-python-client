@@ -69,7 +69,7 @@ class PublicEnrichmentApi:
     ) -> BatchLookupResponse:
         """Look up a batch of companies
 
-        Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
 
         :param batch_companies_lookup_request: (required)
         :type batch_companies_lookup_request: BatchCompaniesLookupRequest
@@ -145,7 +145,7 @@ class PublicEnrichmentApi:
     ) -> ApiResponse[BatchLookupResponse]:
         """Look up a batch of companies
 
-        Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
 
         :param batch_companies_lookup_request: (required)
         :type batch_companies_lookup_request: BatchCompaniesLookupRequest
@@ -221,7 +221,7 @@ class PublicEnrichmentApi:
     ) -> RESTResponseType:
         """Look up a batch of companies
 
-        Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Firmographics for up to 1,000 companies in one call.  Each row is looked up like POST /enrichment/company and returned in `rows`; the companies found also form the `task_id` cohort, read back with GET /tasks/{task_id} (scope `companies:read`) and usable with /enrichment/by-task. Priced like a company cohort, about 1 credit per 10 companies found; rows not found are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
 
         :param batch_companies_lookup_request: (required)
         :type batch_companies_lookup_request: BatchCompaniesLookupRequest
@@ -370,7 +370,7 @@ class PublicEnrichmentApi:
     ) -> BatchLookupResponse:
         """Look up a batch of people
 
-        Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead's values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead's values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
 
         :param batch_people_lookup_request: (required)
         :type batch_people_lookup_request: BatchPeopleLookupRequest
@@ -446,7 +446,7 @@ class PublicEnrichmentApi:
     ) -> ApiResponse[BatchLookupResponse]:
         """Look up a batch of people
 
-        Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead's values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead's values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
 
         :param batch_people_lookup_request: (required)
         :type batch_people_lookup_request: BatchPeopleLookupRequest
@@ -522,7 +522,7 @@ class PublicEnrichmentApi:
     ) -> RESTResponseType:
         """Look up a batch of people
 
-        Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead's values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Find email, phone and/or profile for up to 1,000 people in one call.  Asynchronous: the usable rows start one bulk enrichment and the response returns its `task_id` at once. Read the rows back with GET /tasks/{task_id} (scope `people:read`): each row shows `enrichment_status` and, once done, the saved lead's values. Poll `poll_url` for progress; `enrichment.completed` fires when it ends. Bad rows come back in `rows` with a reason and are not charged.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:write`
 
         :param batch_people_lookup_request: (required)
         :type batch_people_lookup_request: BatchPeopleLookupRequest
@@ -671,7 +671,7 @@ class PublicEnrichmentApi:
     ) -> EnrichByTaskResponse:
         """Enrich entities from a prior task
 
-        Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task's entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task's entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_by_task_request: (required)
         :type enrich_by_task_request: EnrichByTaskRequest
@@ -747,7 +747,7 @@ class PublicEnrichmentApi:
     ) -> ApiResponse[EnrichByTaskResponse]:
         """Enrich entities from a prior task
 
-        Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task's entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task's entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_by_task_request: (required)
         :type enrich_by_task_request: EnrichByTaskRequest
@@ -823,7 +823,7 @@ class PublicEnrichmentApi:
     ) -> RESTResponseType:
         """Enrich entities from a prior task
 
-        Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task's entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Enrich a cohort of entities referenced by a `task_id` returned from a prior search, without re-listing every identifier.  The task's entity type decides the flow. Person (or lead) tasks dispatch an asynchronous workflow — the response carries a `workflow_id` with every entity `queued`, and results land in `lead_list_id` (a hidden per-user scratch list is auto-created when none is given); poll status for progress. Company tasks run synchronously — each entity returns an inline `enriched`/`skipped`/`failed` result with no workflow. Both paths are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate (person cohort cost follows the requested data points; company cohort is ~1 credit per 10 companies), settling with pay-for-results semantics.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_by_task_request: (required)
         :type enrich_by_task_request: EnrichByTaskRequest
@@ -972,7 +972,7 @@ class PublicEnrichmentApi:
     ) -> EnrichCompanyResponse:
         """Enrich a company
 
-        Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_company_request: (required)
         :type enrich_company_request: EnrichCompanyRequest
@@ -1048,7 +1048,7 @@ class PublicEnrichmentApi:
     ) -> ApiResponse[EnrichCompanyResponse]:
         """Enrich a company
 
-        Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_company_request: (required)
         :type enrich_company_request: EnrichCompanyRequest
@@ -1124,7 +1124,7 @@ class PublicEnrichmentApi:
     ) -> RESTResponseType:
         """Enrich a company
 
-        Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Look up firmographics for a single company and return the full record synchronously.  Unlike person enrichment, this path is synchronous — it performs a CompanyDB single-record lookup inline (no Temporal workflow, no `workflow_id`) and returns the enriched `CompanyRecord` in the response, billing a flat 1 credit that settles before the response returns. Pass any of `domain` (most reliable), `company_id`, `company_name`, or `company_ticker`; a ticker is resolved to a domain via Finnhub (24h Redis cache) and falls back to an exact `company_name` match when the symbol is unknown. `quote_id` is optional and, when present, verified and redeemed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_company_request: (required)
         :type enrich_company_request: EnrichCompanyRequest
@@ -1273,7 +1273,7 @@ class PublicEnrichmentApi:
     ) -> EnrichListResponse:
         """Enrich a whole lead list
 
-        Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote's `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote's `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_list_request: (required)
         :type enrich_list_request: EnrichListRequest
@@ -1349,7 +1349,7 @@ class PublicEnrichmentApi:
     ) -> ApiResponse[EnrichListResponse]:
         """Enrich a whole lead list
 
-        Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote's `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote's `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_list_request: (required)
         :type enrich_list_request: EnrichListRequest
@@ -1425,7 +1425,7 @@ class PublicEnrichmentApi:
     ) -> RESTResponseType:
         """Enrich a whole lead list
 
-        Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote's `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Run the provider waterfall over every lead in an existing list in one call.  This is an asynchronous, fan-out workflow: it reserves the estimated cost, returns a `workflow_id` immediately, then enriches all leads in parallel background child workflows — poll `poll_url` for aggregate progress and the settled billing. `scope` sets the per-lead enrichment type (`partial` = 1 credit, `phone-only` = 10, `full` = 11). A `quote_id` from POST /credits/estimate is REQUIRED and bound to this list + scope + lead count; the actual charge is the recomputed cost capped at the quote's `max_credits`, and pay-for-results refunds the unused reservation for leads where nothing was found.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_list_request: (required)
         :type enrich_list_request: EnrichListRequest
@@ -1574,7 +1574,7 @@ class PublicEnrichmentApi:
     ) -> EnrichPersonResponse:
         """Enrich a single person
 
-        Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn't require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn't require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_person_request: (required)
         :type enrich_person_request: EnrichPersonRequest
@@ -1650,7 +1650,7 @@ class PublicEnrichmentApi:
     ) -> ApiResponse[EnrichPersonResponse]:
         """Enrich a single person
 
-        Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn't require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn't require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_person_request: (required)
         :type enrich_person_request: EnrichPersonRequest
@@ -1726,7 +1726,7 @@ class PublicEnrichmentApi:
     ) -> RESTResponseType:
         """Enrich a single person
 
-        Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn't require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Resolve email and/or phone for one contact through the provider waterfall and write the result to a lead list.  This is an asynchronous workflow: it reserves credits up front, returns a `workflow_id` immediately, then runs the provider cascade in the background — poll `poll_url` (GET /enrichment/status/{workflow_id}) until `status` is terminal. Cost is set by `enrichment_type`: 1 credit for `partial` (email only), 10 for `phone_only`, or 11 for `full` (email + phone); the legacy `include_phone` boolean is used when the field is unset. Pay-for-results means the final debit may be lower than `credits_reserved`. `quote_id` is optional here — single-call scale doesn't require it, but a supplied quote is verified and redeemed so the caller can pre-commit spend.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `enrich:write`
 
         :param enrich_person_request: (required)
         :type enrich_person_request: EnrichPersonRequest
@@ -1859,7 +1859,7 @@ class PublicEnrichmentApi:
     @validate_call
     async def enrichment_status(
         self,
-        workflow_id: StrictStr,
+        workflow_id: Annotated[StrictStr, Field(description="workflow_id from the enrichment call.")],
         include_results: Annotated[Optional[StrictBool], Field(description="Bulk runs: also return per-contact `results` (one page).")] = None,
         results_offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="First contact index.")] = None,
         results_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size.")] = None,
@@ -1878,9 +1878,9 @@ class PublicEnrichmentApi:
     ) -> WorkflowStatusResponse:
         """Poll an enrichment workflow
 
-        Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:read`
 
-        :param workflow_id: (required)
+        :param workflow_id: workflow_id from the enrichment call. (required)
         :type workflow_id: str
         :param include_results: Bulk runs: also return per-contact `results` (one page).
         :type include_results: bool
@@ -1947,7 +1947,7 @@ class PublicEnrichmentApi:
     @validate_call
     async def enrichment_status_with_http_info(
         self,
-        workflow_id: StrictStr,
+        workflow_id: Annotated[StrictStr, Field(description="workflow_id from the enrichment call.")],
         include_results: Annotated[Optional[StrictBool], Field(description="Bulk runs: also return per-contact `results` (one page).")] = None,
         results_offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="First contact index.")] = None,
         results_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size.")] = None,
@@ -1966,9 +1966,9 @@ class PublicEnrichmentApi:
     ) -> ApiResponse[WorkflowStatusResponse]:
         """Poll an enrichment workflow
 
-        Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:read`
 
-        :param workflow_id: (required)
+        :param workflow_id: workflow_id from the enrichment call. (required)
         :type workflow_id: str
         :param include_results: Bulk runs: also return per-contact `results` (one page).
         :type include_results: bool
@@ -2035,7 +2035,7 @@ class PublicEnrichmentApi:
     @validate_call
     async def enrichment_status_without_preload_content(
         self,
-        workflow_id: StrictStr,
+        workflow_id: Annotated[StrictStr, Field(description="workflow_id from the enrichment call.")],
         include_results: Annotated[Optional[StrictBool], Field(description="Bulk runs: also return per-contact `results` (one page).")] = None,
         results_offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="First contact index.")] = None,
         results_limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Page size.")] = None,
@@ -2054,9 +2054,9 @@ class PublicEnrichmentApi:
     ) -> RESTResponseType:
         """Poll an enrichment workflow
 
-        Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+        Poll the status, progress, and settled billing of an enrichment workflow started by `enrich_person`, `enrich_list`, or `enrich_by_task`.  This read is free and idempotent — call it repeatedly until `status` reaches a terminal state (`completed` / `failed` / `cancelled`). It accepts EITHER a `workflow_id` (e.g. `enrich-...` / `bulk-enrich-...`) OR an MCPTask cohort `task_id` (`cl-task_...`), resolving the latter to the workflow bound at dispatch so the agent can keep using the one handle it already has. Terminal single-lead runs include the inline enriched `result`; bulk runs report aggregate counters, plus per-contact `results` (status, failure reason and the saved lead with email, LinkedIn URL and provider) when polled with `include_results=true`, paged by `results_offset` / `results_limit`. Per-contact records are kept for 24 hours; after that read the destination list via `GET /lead-lists/{id}/leads`. When a prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (credits are not auto-refunded).  **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment  **Required scope:** `enrich:read`
 
-        :param workflow_id: (required)
+        :param workflow_id: workflow_id from the enrichment call. (required)
         :type workflow_id: str
         :param include_results: Bulk runs: also return per-contact `results` (one page).
         :type include_results: bool

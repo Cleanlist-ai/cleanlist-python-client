@@ -56,7 +56,7 @@ class PublicLeadListsApi:
     @validate_call
     async def add_leads_to_list(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         body: Body,
         _request_timeout: Union[
             None,
@@ -73,9 +73,9 @@ class PublicLeadListsApi:
     ) -> AddLeadsResponse:
         """Add leads to a list
 
-        Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can't go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can't go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param body: (required)
         :type body: Body
@@ -136,7 +136,7 @@ class PublicLeadListsApi:
     @validate_call
     async def add_leads_to_list_with_http_info(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         body: Body,
         _request_timeout: Union[
             None,
@@ -153,9 +153,9 @@ class PublicLeadListsApi:
     ) -> ApiResponse[AddLeadsResponse]:
         """Add leads to a list
 
-        Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can't go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can't go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param body: (required)
         :type body: Body
@@ -216,7 +216,7 @@ class PublicLeadListsApi:
     @validate_call
     async def add_leads_to_list_without_preload_content(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         body: Body,
         _request_timeout: Union[
             None,
@@ -233,9 +233,9 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Add leads to a list
 
-        Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can't go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Add leads to a list in one of two mutually-exclusive modes.  Mode A (`lead_ids`): add already-materialized leads by UUID. Mode B (`task_id` [+ `entity_ids`]): materialize a prior search cohort into the list (search rows carry integer search-DB ids, not lead UUIDs, so they can't go through Mode A).  The body is an exclusive `oneOf` union (`AddByLeadIds | AddByCohort`): both-set or neither-set bodies are rejected at the schema layer (422), so this handler only sees a well-formed single mode. Filter-based add is rejected — the MCP description tells the agent to translate filters into a cohort task_id (or lead_ids) first.  Import / \"Add to list\" is FREE — materializing leads costs no credits; only enrichment is billed separately. Pass an optional `idempotency_key` so a retried add inserts exactly once. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param body: (required)
         :type body: Body
@@ -388,7 +388,7 @@ class PublicLeadListsApi:
     ) -> ListDetailResponse:
         """Create a lead list
 
-        Create a private LeadList in the caller's workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate's org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Create a private LeadList in the caller's workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate's org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
         :param create_list_request: (required)
         :type create_list_request: CreateListRequest
@@ -465,7 +465,7 @@ class PublicLeadListsApi:
     ) -> ApiResponse[ListDetailResponse]:
         """Create a lead list
 
-        Create a private LeadList in the caller's workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate's org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Create a private LeadList in the caller's workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate's org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
         :param create_list_request: (required)
         :type create_list_request: CreateListRequest
@@ -542,7 +542,7 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Create a lead list
 
-        Create a private LeadList in the caller's workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate's org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Create a private LeadList in the caller's workspace.  Idempotent on name: MCP agents sometimes fire create_list twice for one \"make a list\" request (seconds apart), leaving an orphan empty list. If the caller already OWNS an exact same-name list (case-insensitive), reuse it instead of inserting a duplicate — returns 200 + `reused: true`. Strictly caller-scoped: a user never reuses a teammate's org-visible list, and match is exact name only, so \"Q3 Leads\" never reuses \"Q3 Leads List\".  Requires the `lists:write` scope. Public-tier keys carry no contact-list cap, but the cap is still enforced defensively (403 `list_cap_reached`). Pass an optional `folder_id` you own to file the new list on creation.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
         :param create_list_request: (required)
         :type create_list_request: CreateListRequest
@@ -676,7 +676,7 @@ class PublicLeadListsApi:
     @validate_call
     async def csv_import(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         csv_import_request: CsvImportRequest,
         _request_timeout: Union[
             None,
@@ -693,9 +693,9 @@ class PublicLeadListsApi:
     ) -> CsvImportResponse:
         """Import leads from CSV
 
-        Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow's per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow's `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow's per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow's `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param csv_import_request: (required)
         :type csv_import_request: CsvImportRequest
@@ -756,7 +756,7 @@ class PublicLeadListsApi:
     @validate_call
     async def csv_import_with_http_info(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         csv_import_request: CsvImportRequest,
         _request_timeout: Union[
             None,
@@ -773,9 +773,9 @@ class PublicLeadListsApi:
     ) -> ApiResponse[CsvImportResponse]:
         """Import leads from CSV
 
-        Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow's per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow's `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow's per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow's `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param csv_import_request: (required)
         :type csv_import_request: CsvImportRequest
@@ -836,7 +836,7 @@ class PublicLeadListsApi:
     @validate_call
     async def csv_import_without_preload_content(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         csv_import_request: CsvImportRequest,
         _request_timeout: Union[
             None,
@@ -853,9 +853,9 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Import leads from CSV
 
-        Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow's per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow's `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+        Import a CSV into a lead list and optionally dispatch bulk enrichment.  Pipeline:     1. Authz: `lists:write` always; `enrich:write` additionally when        `dispatch_enrichment=True` (the workflow spends credits).     2. Idempotency cache lookup (org-wide, 24h TTL).     3. Base64 decode + parse via `parse_csv_to_rawpeople`.     4. If dispatching: verify quote (if provided), open reservation,        redeem quote.     5. Bulk-insert RawPeople into the list. UUIDs are stamped        Python-side so we can hand them to the workflow.     6. If dispatching: write the imported rows as a list selection and        kick off `start_selection_enrichment` on it. The workflow's per-Lead        `insert_lead_to_list` activity handles prospect_count        updates per the existing pattern; import-only path bumps        prospect_count here directly.     7. Cache the response under `idempotency_key` (if provided).  Cross-list dedup: this endpoint dedupes ONLY within the upload. A row whose identity already exists as a Lead elsewhere in the workspace still imports as a RawPerson here; the workflow's `persist_enrichment_result` then deduplicates against existing Leads by public_identifier / prospect_id (existing behavior). Net effect: no duplicate Lead, but the RawPerson stub persists until the workflow processes it.  Send the file as base64 in `csv_content_base64` (≤10 MB / 20,000 rows) with a `column_mapping` from canonical field to CSV header. Requires the `lists:write` scope, plus `enrich:write` when `dispatch_enrichment=true` (the enrichment spend). Importing rows is free; when dispatching, enrichment is billed on top (partial 1cr, phone_only 10cr, full 11cr per lead). Pass an `idempotency_key` to make retries safe.  **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param csv_import_request: (required)
         :type csv_import_request: CsvImportRequest
@@ -992,7 +992,7 @@ class PublicLeadListsApi:
     @validate_call
     async def delete_list(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1008,9 +1008,9 @@ class PublicLeadListsApi:
     ) -> DeleteListResponse:
         """Delete a lead list
 
-        Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal's delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal's delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1068,7 +1068,7 @@ class PublicLeadListsApi:
     @validate_call
     async def delete_list_with_http_info(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1084,9 +1084,9 @@ class PublicLeadListsApi:
     ) -> ApiResponse[DeleteListResponse]:
         """Delete a lead list
 
-        Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal's delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal's delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1144,7 +1144,7 @@ class PublicLeadListsApi:
     @validate_call
     async def delete_list_without_preload_content(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1160,9 +1160,9 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Delete a lead list
 
-        Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal's delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Delete a list and its lead memberships. Leads survive.  The list is gone at once and a background job deletes its rows (mirrors the portal): smart/action columns, CRM-contact links, per-user state, shares, raw-person stubs, and junction rows are removed; the Lead rows themselves are global entities and are NOT deleted — they stay findable via search_people and in any other list they belong to.  Edit-access + is_protected guards mirror the portal. There is no in-flight-workflow guard (the portal has none either; the MCP confirm-gate already prevents accidental deletes off a fuzzy name match). Re-deleting an unknown/already-deleted list returns 404.  Needs edit access, as the portal's delete does: a caller who can only view the list gets 403 `list_not_editable`, and a protected list 403 `list_protected`. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1280,7 +1280,7 @@ class PublicLeadListsApi:
     @validate_call
     async def find_people(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         find_people_request: FindPeopleRequest,
         _request_timeout: Union[
             None,
@@ -1297,9 +1297,9 @@ class PublicLeadListsApi:
     ) -> FindPeopleResponse:
         """Find people at companies already in a list and import them (async)
 
-        Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list's lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.
+        Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list's lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param find_people_request: (required)
         :type find_people_request: FindPeopleRequest
@@ -1360,7 +1360,7 @@ class PublicLeadListsApi:
     @validate_call
     async def find_people_with_http_info(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         find_people_request: FindPeopleRequest,
         _request_timeout: Union[
             None,
@@ -1377,9 +1377,9 @@ class PublicLeadListsApi:
     ) -> ApiResponse[FindPeopleResponse]:
         """Find people at companies already in a list and import them (async)
 
-        Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list's lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.
+        Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list's lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param find_people_request: (required)
         :type find_people_request: FindPeopleRequest
@@ -1440,7 +1440,7 @@ class PublicLeadListsApi:
     @validate_call
     async def find_people_without_preload_content(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         find_people_request: FindPeopleRequest,
         _request_timeout: Union[
             None,
@@ -1457,9 +1457,9 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Find people at companies already in a list and import them (async)
 
-        Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list's lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.
+        Start an async job that finds people at the given companies (which must already belong to ``list_id``) and imports them into that list. Take the ``company_ids`` from the ``company_id`` field of the list's lead rows (GET /lead-lists/{list_id}/leads).  Returns a ``workflow_id`` immediately; poll ``poll_url`` (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status`` is terminal. Discovery is free; imports bill the standard per-new-lead cost.  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param find_people_request: (required)
         :type find_people_request: FindPeopleRequest
@@ -1596,8 +1596,8 @@ class PublicLeadListsApi:
     @validate_call
     async def find_people_status(
         self,
-        list_id: StrictStr,
-        workflow_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
+        workflow_id: Annotated[StrictStr, Field(description="workflow_id from POST /lead-lists/{list_id}/find-people.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1613,11 +1613,11 @@ class PublicLeadListsApi:
     ) -> FindPeopleStatusResponse:
         """Poll a find-people job
 
-        Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.
+        Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.  **Required scope:** `people:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
-        :param workflow_id: (required)
+        :param workflow_id: workflow_id from POST /lead-lists/{list_id}/find-people. (required)
         :type workflow_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1676,8 +1676,8 @@ class PublicLeadListsApi:
     @validate_call
     async def find_people_status_with_http_info(
         self,
-        list_id: StrictStr,
-        workflow_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
+        workflow_id: Annotated[StrictStr, Field(description="workflow_id from POST /lead-lists/{list_id}/find-people.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1693,11 +1693,11 @@ class PublicLeadListsApi:
     ) -> ApiResponse[FindPeopleStatusResponse]:
         """Poll a find-people job
 
-        Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.
+        Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.  **Required scope:** `people:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
-        :param workflow_id: (required)
+        :param workflow_id: workflow_id from POST /lead-lists/{list_id}/find-people. (required)
         :type workflow_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1756,8 +1756,8 @@ class PublicLeadListsApi:
     @validate_call
     async def find_people_status_without_preload_content(
         self,
-        list_id: StrictStr,
-        workflow_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
+        workflow_id: Annotated[StrictStr, Field(description="workflow_id from POST /lead-lists/{list_id}/find-people.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1773,11 +1773,11 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Poll a find-people job
 
-        Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.
+        Poll a find-people job started by ``POST /lead-lists/{list_id}/find-people``. Free and idempotent — call until ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``). Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting; the lookup is by ``workflow_id`` + org.  **Required scope:** `people:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
-        :param workflow_id: (required)
+        :param workflow_id: workflow_id from POST /lead-lists/{list_id}/find-people. (required)
         :type workflow_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1899,7 +1899,7 @@ class PublicLeadListsApi:
     @validate_call
     async def get_list(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1915,9 +1915,9 @@ class PublicLeadListsApi:
     ) -> ListDetailResponse:
         """Get a lead list
 
-        Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can't surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can't surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1975,7 +1975,7 @@ class PublicLeadListsApi:
     @validate_call
     async def get_list_with_http_info(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1991,9 +1991,9 @@ class PublicLeadListsApi:
     ) -> ApiResponse[ListDetailResponse]:
         """Get a lead list
 
-        Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can't surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can't surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2051,7 +2051,7 @@ class PublicLeadListsApi:
     @validate_call
     async def get_list_without_preload_content(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2067,9 +2067,9 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Get a lead list
 
-        Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can't surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Return one LeadList accessible to the caller.  `lead_count` is derived from a live membership COUNT rather than the denormalized `prospect_count` column, so a just-completed add/remove is reflected immediately and any historical counter drift can't surface a wrong number here.  Resolves any list you can access — owned, org-visible, or shared with you — and 404s otherwise so private lists never leak. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2187,11 +2187,11 @@ class PublicLeadListsApi:
     @validate_call
     async def list_leads_in_list(
         self,
-        list_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        snapshot_id: Optional[Annotated[str, Field(strict=True, max_length=512)]] = None,
-        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Leads per page, 1-500.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
+        snapshot_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="snapshot_id from an earlier page; walk it with offset.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Rows to skip in snapshot_id's frozen order.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2207,17 +2207,17 @@ class PublicLeadListsApi:
     ) -> LeadsPageResponse:
         """List leads in a list
 
-        Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response's `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response's `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
-        :param limit:
+        :param limit: Leads per page, 1-500.
         :type limit: int
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
-        :param snapshot_id:
+        :param snapshot_id: snapshot_id from an earlier page; walk it with offset.
         :type snapshot_id: str
-        :param offset:
+        :param offset: Rows to skip in snapshot_id's frozen order.
         :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2279,11 +2279,11 @@ class PublicLeadListsApi:
     @validate_call
     async def list_leads_in_list_with_http_info(
         self,
-        list_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        snapshot_id: Optional[Annotated[str, Field(strict=True, max_length=512)]] = None,
-        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Leads per page, 1-500.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
+        snapshot_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="snapshot_id from an earlier page; walk it with offset.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Rows to skip in snapshot_id's frozen order.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2299,17 +2299,17 @@ class PublicLeadListsApi:
     ) -> ApiResponse[LeadsPageResponse]:
         """List leads in a list
 
-        Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response's `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response's `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
-        :param limit:
+        :param limit: Leads per page, 1-500.
         :type limit: int
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
-        :param snapshot_id:
+        :param snapshot_id: snapshot_id from an earlier page; walk it with offset.
         :type snapshot_id: str
-        :param offset:
+        :param offset: Rows to skip in snapshot_id's frozen order.
         :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2371,11 +2371,11 @@ class PublicLeadListsApi:
     @validate_call
     async def list_leads_in_list_without_preload_content(
         self,
-        list_id: StrictStr,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
-        snapshot_id: Optional[Annotated[str, Field(strict=True, max_length=512)]] = None,
-        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Leads per page, 1-500.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
+        snapshot_id: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="snapshot_id from an earlier page; walk it with offset.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Rows to skip in snapshot_id's frozen order.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2391,17 +2391,17 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """List leads in a list
 
-        Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response's `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Paginate leads in a list.  Fields like `first_name`, `last_name`, `title`, `company` come from the joined Prospect + Company relations — the Lead row itself only carries enrichment results (email, phone, linkedin URL).  Page forward with `limit` (1–500, default 100) and the opaque `cursor`, or with the response's `snapshot_id` plus an `offset`. Either way the walk reads one frozen order, so rows added meanwhile cause no duplicates or skips; a snapshot that has expired answers 409 `snapshot_expired`. The response also carries a `task_id` cohort handle for the page so a follow-up `add_person_enrichments` can operate on these leads without re-passing lead_ids. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
-        :param limit:
+        :param limit: Leads per page, 1-500.
         :type limit: int
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
-        :param snapshot_id:
+        :param snapshot_id: snapshot_id from an earlier page; walk it with offset.
         :type snapshot_id: str
-        :param offset:
+        :param offset: Rows to skip in snapshot_id's frozen order.
         :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2543,9 +2543,9 @@ class PublicLeadListsApi:
     @validate_call
     async def list_lists(
         self,
-        folder_id: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        folder_id: Annotated[Optional[StrictStr], Field(description="Only lists in this folder (see GET /folders).")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Lists per page, 1-100.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2561,13 +2561,13 @@ class PublicLeadListsApi:
     ) -> ListsPageResponse:
         """List lead lists
 
-        Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param folder_id:
+        :param folder_id: Only lists in this folder (see GET /folders).
         :type folder_id: str
-        :param limit:
+        :param limit: Lists per page, 1-100.
         :type limit: int
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2627,9 +2627,9 @@ class PublicLeadListsApi:
     @validate_call
     async def list_lists_with_http_info(
         self,
-        folder_id: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        folder_id: Annotated[Optional[StrictStr], Field(description="Only lists in this folder (see GET /folders).")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Lists per page, 1-100.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2645,13 +2645,13 @@ class PublicLeadListsApi:
     ) -> ApiResponse[ListsPageResponse]:
         """List lead lists
 
-        Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param folder_id:
+        :param folder_id: Only lists in this folder (see GET /folders).
         :type folder_id: str
-        :param limit:
+        :param limit: Lists per page, 1-100.
         :type limit: int
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2711,9 +2711,9 @@ class PublicLeadListsApi:
     @validate_call
     async def list_lists_without_preload_content(
         self,
-        folder_id: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
-        cursor: Optional[StrictStr] = None,
+        folder_id: Annotated[Optional[StrictStr], Field(description="Only lists in this folder (see GET /folders).")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Lists per page, 1-100.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2729,13 +2729,13 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """List lead lists
 
-        Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Paginate the lead lists the caller can access (owned, org-wide, shared).  Returns a page of `ListSummary` rows with live lead counts and owner names. Page forward with `limit` (1–100, default 50) and the opaque `cursor` from the previous response; omit `cursor` to start at the top. Pass `folder_id` to scope the page to one folder. Requires the `lists:read` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:read`
 
-        :param folder_id:
+        :param folder_id: Only lists in this folder (see GET /folders).
         :type folder_id: str
-        :param limit:
+        :param limit: Lists per page, 1-100.
         :type limit: int
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2867,7 +2867,7 @@ class PublicLeadListsApi:
     @validate_call
     async def remove_leads_from_list(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         remove_leads_request: RemoveLeadsRequest,
         _request_timeout: Union[
             None,
@@ -2884,9 +2884,9 @@ class PublicLeadListsApi:
     ) -> RemoveLeadsResponse:
         """Remove leads from a list
 
-        Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param remove_leads_request: (required)
         :type remove_leads_request: RemoveLeadsRequest
@@ -2947,7 +2947,7 @@ class PublicLeadListsApi:
     @validate_call
     async def remove_leads_from_list_with_http_info(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         remove_leads_request: RemoveLeadsRequest,
         _request_timeout: Union[
             None,
@@ -2964,9 +2964,9 @@ class PublicLeadListsApi:
     ) -> ApiResponse[RemoveLeadsResponse]:
         """Remove leads from a list
 
-        Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param remove_leads_request: (required)
         :type remove_leads_request: RemoveLeadsRequest
@@ -3027,7 +3027,7 @@ class PublicLeadListsApi:
     @validate_call
     async def remove_leads_from_list_without_preload_content(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         remove_leads_request: RemoveLeadsRequest,
         _request_timeout: Union[
             None,
@@ -3044,9 +3044,9 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Remove leads from a list
 
-        Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Remove leads from a list (max 100 per call).  Removes the membership row only — the Lead itself stays in the workspace (still findable via `search_people`, still in other lists it belonged to). Non-existent lead_ids are silently no-op so the caller can dedupe loosely without 404s.  Removing leads is free — no credits are refunded or charged. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:delete`, `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param remove_leads_request: (required)
         :type remove_leads_request: RemoveLeadsRequest
@@ -3183,7 +3183,7 @@ class PublicLeadListsApi:
     @validate_call
     async def update_list(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         public_lead_list_update: PublicLeadListUpdate,
         _request_timeout: Union[
             None,
@@ -3200,9 +3200,9 @@ class PublicLeadListsApi:
     ) -> ListDetailResponse:
         """Update a lead list
 
-        Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal's edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal's edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param public_lead_list_update: (required)
         :type public_lead_list_update: PublicLeadListUpdate
@@ -3263,7 +3263,7 @@ class PublicLeadListsApi:
     @validate_call
     async def update_list_with_http_info(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         public_lead_list_update: PublicLeadListUpdate,
         _request_timeout: Union[
             None,
@@ -3280,9 +3280,9 @@ class PublicLeadListsApi:
     ) -> ApiResponse[ListDetailResponse]:
         """Update a lead list
 
-        Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal's edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal's edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param public_lead_list_update: (required)
         :type public_lead_list_update: PublicLeadListUpdate
@@ -3343,7 +3343,7 @@ class PublicLeadListsApi:
     @validate_call
     async def update_list_without_preload_content(
         self,
-        list_id: StrictStr,
+        list_id: Annotated[StrictStr, Field(description="The lead list's id.")],
         public_lead_list_update: PublicLeadListUpdate,
         _request_timeout: Union[
             None,
@@ -3360,9 +3360,9 @@ class PublicLeadListsApi:
     ) -> RESTResponseType:
         """Update a lead list
 
-        Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal's edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+        Rename a list (and optionally re-describe it / move it between folders).  PATCH semantics: only the fields present in the body change. A `null` `description` clears it; a `null` `folder_id` unfiles the list; an omitted field is left untouched. Renaming to the current name is an idempotent 200 no-op. Edit-access + is_protected guards mirror the portal's edit path.  At least one of `name`, `description`, or `folder_id` must be present; an empty body is a 422. Requires the `lists:write` scope.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists  **Required scope:** `lists:write`
 
-        :param list_id: (required)
+        :param list_id: The lead list's id. (required)
         :type list_id: str
         :param public_lead_list_update: (required)
         :type public_lead_list_update: PublicLeadListUpdate

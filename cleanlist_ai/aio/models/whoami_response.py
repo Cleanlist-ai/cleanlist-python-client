@@ -34,7 +34,7 @@ class WhoamiResponse(BaseModel):
     user_email: Optional[StrictStr]
     user_id: Optional[StrictStr] = None
     user_name: Optional[StrictStr] = None
-    organization_id: StrictStr = Field(description="Cleanlist organization id that owns this session's credits and lists.")
+    organization_id: StrictStr = Field(description="CluGTM organization id that owns this session's credits and lists.")
     organization_name: Optional[StrictStr] = None
     auth_type: StrictStr = Field(description="How the caller authenticated: `clerk_jwt` (portal session token), `api_key` (a `clapi_` bearer key), or `oauth` (third-party grant).")
     scopes: List[Optional[StrictStr]] = Field(description="Granted permission scopes for this credential (per-user Clerk `publicMetadata.cleanlist_scopes`). Endpoints gate on these — e.g. `credits:read`, `search:read`, `lists:write`, `enrichment:write`, `admin:api_keys`.")

@@ -24,6 +24,8 @@ Returns a ``task_id`` immediately; poll ``poll_url``
 One job returns one result block; page by re-calling with the returned
 ``cursor``.
 
+**Required scope:** `people:read`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -99,7 +101,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -114,6 +116,8 @@ Poll a search started by ``POST /people/find-at-companies``. Free and
 idempotent —
 call until ``status`` is terminal (``completed`` / ``failed``). Cross-tenant
 task ids fail closed as 404.
+
+**Required scope:** `people:read`
 
 ### Example
 
@@ -145,7 +149,7 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicPeopleFinderApi(api_client)
-    task_id = 'task_id_example' # str | 
+    task_id = 'task_id_example' # str | task_id from POST /people/find-at-companies.
 
     try:
         # Poll a find-people-at-companies search
@@ -163,7 +167,7 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **task_id** | **str**|  | 
+ **task_id** | **str**| task_id from POST /people/find-at-companies. | 
 
 ### Return type
 
@@ -189,7 +193,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -207,6 +211,8 @@ exclusions that would apply. Use it to check an unfamiliar combination of
 criteria before spending a search, and to explain to a user why a result
 is bounded: a by-companies route resolves a limited company set first, and
 incomplete CRM exclusions block compilation with an actionable error.
+
+**Required scope:** `people:read`
 
 ### Example
 
@@ -283,7 +289,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -303,6 +309,8 @@ accepts these values verbatim, no autocomplete needed.
 Autocompletable fields (titles, locations, company_industries)
 delegate to Crustdata's autocomplete with the friendly field name
 translated via `_PEOPLE_AUTOCOMPLETE_FIELD_MAP`.
+
+**Required scope:** `people:read`
 
 ### Example
 
@@ -334,8 +342,8 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicPeopleFinderApi(api_client)
-    var_field = 'var_field_example' # str | 
-    query = 'query_example' # str |  (optional)
+    var_field = 'var_field_example' # str | The filter to list accepted values for.
+    query = 'query_example' # str | Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it. (optional)
 
     try:
         # Search Filters People
@@ -353,8 +361,8 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **var_field** | **str**|  | 
- **query** | **str**|  | [optional] 
+ **var_field** | **str**| The filter to list accepted values for. | 
+ **query** | **str**| Text to autocomplete for titles, locations and company_industries; fixed-list filters ignore it. | [optional] 
 
 ### Return type
 
@@ -380,7 +388,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -398,6 +406,8 @@ pipeline (location component expansion → region contains expansion
 → column mapping → enum alias expansion → Crustdata format
 transform) runs unchanged. We pass the caller's actual tier so
 FREE-tier callers get the 25-row preview cap.
+
+**Required scope:** `people:read`
 
 ### Example
 
@@ -474,7 +484,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

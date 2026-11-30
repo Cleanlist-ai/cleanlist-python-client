@@ -21,6 +21,8 @@ from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
 from cleanlist_ai.models.reply_body import ReplyBody
+from cleanlist_ai.models.response200_reply_in_inbox_thread_api_v2_inbox_threads_thread_id_reply_post import Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost
+from cleanlist_ai.models.response200_update_inbox_thread_api_v2_inbox_threads_thread_id_patch import Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch
 from cleanlist_ai.models.update_thread_body import UpdateThreadBody
 
 from cleanlist_ai.api_client import ApiClient, RequestSerialized
@@ -44,11 +46,11 @@ class PublicInboxApi:
     @validate_call
     def list_inbox_threads(
         self,
-        status: Optional[StrictStr] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Which conversations: open, needs_reply, snoozed, or done (archived).")] = None,
         since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=10)]], Field(description="YYYY-MM-DD")] = None,
-        q: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
-        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Keeps those whose name, address, company, subject, sequence or any message holds this text.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most conversations to return.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How many conversations to skip.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -64,17 +66,17 @@ class PublicInboxApi:
     ) -> Dict[str, List[Dict[str, object]]]:
         """List Inbox Threads
 
-        Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).
+        Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).  **Required scope:** `sequences:read`
 
-        :param status:
+        :param status: Which conversations: open, needs_reply, snoozed, or done (archived).
         :type status: str
         :param since: YYYY-MM-DD
         :type since: str
-        :param q:
+        :param q: Keeps those whose name, address, company, subject, sequence or any message holds this text.
         :type q: str
-        :param limit:
+        :param limit: The most conversations to return.
         :type limit: int
-        :param offset:
+        :param offset: How many conversations to skip.
         :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -136,11 +138,11 @@ class PublicInboxApi:
     @validate_call
     def list_inbox_threads_with_http_info(
         self,
-        status: Optional[StrictStr] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Which conversations: open, needs_reply, snoozed, or done (archived).")] = None,
         since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=10)]], Field(description="YYYY-MM-DD")] = None,
-        q: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
-        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Keeps those whose name, address, company, subject, sequence or any message holds this text.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most conversations to return.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How many conversations to skip.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -156,17 +158,17 @@ class PublicInboxApi:
     ) -> ApiResponse[Dict[str, List[Dict[str, object]]]]:
         """List Inbox Threads
 
-        Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).
+        Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).  **Required scope:** `sequences:read`
 
-        :param status:
+        :param status: Which conversations: open, needs_reply, snoozed, or done (archived).
         :type status: str
         :param since: YYYY-MM-DD
         :type since: str
-        :param q:
+        :param q: Keeps those whose name, address, company, subject, sequence or any message holds this text.
         :type q: str
-        :param limit:
+        :param limit: The most conversations to return.
         :type limit: int
-        :param offset:
+        :param offset: How many conversations to skip.
         :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -228,11 +230,11 @@ class PublicInboxApi:
     @validate_call
     def list_inbox_threads_without_preload_content(
         self,
-        status: Optional[StrictStr] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Which conversations: open, needs_reply, snoozed, or done (archived).")] = None,
         since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=10)]], Field(description="YYYY-MM-DD")] = None,
-        q: Optional[Annotated[str, Field(strict=True, max_length=200)]] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
-        offset: Optional[Annotated[int, Field(strict=True, ge=0)]] = None,
+        q: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="Keeps those whose name, address, company, subject, sequence or any message holds this text.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most conversations to return.")] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="How many conversations to skip.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -248,17 +250,17 @@ class PublicInboxApi:
     ) -> RESTResponseType:
         """List Inbox Threads
 
-        Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).
+        Inbox conversations newest first, as the Inbox lists them. ``done`` is the archived ones; ``since`` keeps those with a message on or after that day (UTC).  **Required scope:** `sequences:read`
 
-        :param status:
+        :param status: Which conversations: open, needs_reply, snoozed, or done (archived).
         :type status: str
         :param since: YYYY-MM-DD
         :type since: str
-        :param q:
+        :param q: Keeps those whose name, address, company, subject, sequence or any message holds this text.
         :type q: str
-        :param limit:
+        :param limit: The most conversations to return.
         :type limit: int
-        :param offset:
+        :param offset: How many conversations to skip.
         :type offset: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -402,7 +404,7 @@ class PublicInboxApi:
     @validate_call
     def read_inbox_thread(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -418,8 +420,9 @@ class PublicInboxApi:
     ) -> object:
         """Read Inbox Thread
 
+        One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** `sequences:read`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -477,7 +480,7 @@ class PublicInboxApi:
     @validate_call
     def read_inbox_thread_with_http_info(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -493,8 +496,9 @@ class PublicInboxApi:
     ) -> ApiResponse[object]:
         """Read Inbox Thread
 
+        One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** `sequences:read`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -552,7 +556,7 @@ class PublicInboxApi:
     @validate_call
     def read_inbox_thread_without_preload_content(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -568,8 +572,9 @@ class PublicInboxApi:
     ) -> RESTResponseType:
         """Read Inbox Thread
 
+        One conversation, as the Inbox reads it, with its messages in order.  **Required scope:** `sequences:read`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -687,7 +692,7 @@ class PublicInboxApi:
     @validate_call
     def reply_in_inbox_thread(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         reply_body: ReplyBody,
         _request_timeout: Union[
             None,
@@ -701,12 +706,12 @@ class PublicInboxApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost:
         """Reply In Inbox Thread
 
-        Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.
+        Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.  **Required scope:** `sequences:write`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param reply_body: (required)
         :type reply_body: ReplyBody
@@ -742,7 +747,7 @@ class PublicInboxApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -767,7 +772,7 @@ class PublicInboxApi:
     @validate_call
     def reply_in_inbox_thread_with_http_info(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         reply_body: ReplyBody,
         _request_timeout: Union[
             None,
@@ -781,12 +786,12 @@ class PublicInboxApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost]:
         """Reply In Inbox Thread
 
-        Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.
+        Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.  **Required scope:** `sequences:write`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param reply_body: (required)
         :type reply_body: ReplyBody
@@ -822,7 +827,7 @@ class PublicInboxApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -847,7 +852,7 @@ class PublicInboxApi:
     @validate_call
     def reply_in_inbox_thread_without_preload_content(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         reply_body: ReplyBody,
         _request_timeout: Union[
             None,
@@ -864,9 +869,9 @@ class PublicInboxApi:
     ) -> RESTResponseType:
         """Reply In Inbox Thread
 
-        Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.
+        Reply to the lead from the address the Inbox replies from. Needs ``commit: true``; without it the answer names who would get it.  **Required scope:** `sequences:write`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param reply_body: (required)
         :type reply_body: ReplyBody
@@ -902,7 +907,7 @@ class PublicInboxApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -1003,7 +1008,7 @@ class PublicInboxApi:
     @validate_call
     def update_inbox_thread(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         update_thread_body: UpdateThreadBody,
         _request_timeout: Union[
             None,
@@ -1017,12 +1022,12 @@ class PublicInboxApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch:
         """Update Inbox Thread
 
-        ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.
+        ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.  **Required scope:** `tasks:write`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param update_thread_body: (required)
         :type update_thread_body: UpdateThreadBody
@@ -1058,7 +1063,7 @@ class PublicInboxApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -1083,7 +1088,7 @@ class PublicInboxApi:
     @validate_call
     def update_inbox_thread_with_http_info(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         update_thread_body: UpdateThreadBody,
         _request_timeout: Union[
             None,
@@ -1097,12 +1102,12 @@ class PublicInboxApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch]:
         """Update Inbox Thread
 
-        ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.
+        ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.  **Required scope:** `tasks:write`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param update_thread_body: (required)
         :type update_thread_body: UpdateThreadBody
@@ -1138,7 +1143,7 @@ class PublicInboxApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -1163,7 +1168,7 @@ class PublicInboxApi:
     @validate_call
     def update_inbox_thread_without_preload_content(
         self,
-        thread_id: UUID,
+        thread_id: Annotated[UUID, Field(description="The conversation's id, from GET /inbox/threads.")],
         update_thread_body: UpdateThreadBody,
         _request_timeout: Union[
             None,
@@ -1180,9 +1185,9 @@ class PublicInboxApi:
     ) -> RESTResponseType:
         """Update Inbox Thread
 
-        ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.
+        ``done`` archives the conversation and closes its Reply task; ``open`` brings it back.  **Required scope:** `tasks:write`
 
-        :param thread_id: (required)
+        :param thread_id: The conversation's id, from GET /inbox/threads. (required)
         :type thread_id: str
         :param update_thread_body: (required)
         :type update_thread_body: UpdateThreadBody
@@ -1218,7 +1223,7 @@ class PublicInboxApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",

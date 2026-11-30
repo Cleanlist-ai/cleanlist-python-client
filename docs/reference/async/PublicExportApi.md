@@ -27,6 +27,8 @@ columns. This export is free and does not consume credits.
 
 **📖 Docs:** https://docs.cleanlist.ai/guides/exporting-data
 
+**Required scope:** `export:read`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -102,7 +104,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -124,6 +126,8 @@ and a cursor whose ordering expired (15 minutes unused) returns 409.
 This export is free and does not consume credits.
 
 **📖 Docs:** https://docs.cleanlist.ai/guides/exporting-data
+
+**Required scope:** `export:read`
 
 ### Example
 
@@ -155,10 +159,10 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicExportApi(api_client)
-    list_id = 'list_id_example' # str | 
-    limit = 100 # int |  (optional) (default to 100)
-    cursor = 'cursor_example' # str |  (optional)
-    columns = ['columns_example'] # List[str] |  (optional)
+    list_id = 'list_id_example' # str | The lead list to export.
+    limit = 100 # int | Rows per page, 1-500. (optional) (default to 100)
+    cursor = 'cursor_example' # str | next_cursor from the previous page. (optional)
+    columns = ['columns_example'] # List[str] | Columns to return, in order; default the CSV export's. (optional)
 
     try:
         # Export a list as JSON
@@ -176,10 +180,10 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
- **limit** | **int**|  | [optional] [default to 100]
- **cursor** | **str**|  | [optional] 
- **columns** | [**List[str]**](str.md)|  | [optional] 
+ **list_id** | **str**| The lead list to export. | 
+ **limit** | **int**| Rows per page, 1-500. | [optional] [default to 100]
+ **cursor** | **str**| next_cursor from the previous page. | [optional] 
+ **columns** | [**List[str]**](str.md)| Columns to return, in order; default the CSV export&#39;s. | [optional] 
 
 ### Return type
 
@@ -205,7 +209,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

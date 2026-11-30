@@ -5,6 +5,7 @@ from cleanlist_ai.aio.api.public_accounts_data_api import PublicAccountsDataApi
 from cleanlist_ai.aio.api.public_actions_api import PublicActionsApi
 from cleanlist_ai.aio.api.public_enrichment_api import PublicEnrichmentApi
 from cleanlist_ai.aio.api.public_export_api import PublicExportApi
+from cleanlist_ai.aio.api.public_folders_api import PublicFoldersApi
 from cleanlist_ai.aio.api.public_gtm_agents_api import PublicGTMAgentsApi
 from cleanlist_ai.aio.api.public_gtm_tasks_api import PublicGTMTasksApi
 from cleanlist_ai.aio.api.public_inbox_api import PublicInboxApi

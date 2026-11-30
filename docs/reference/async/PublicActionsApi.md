@@ -14,6 +14,11 @@ Method | HTTP request | Description
 
 Call an action
 
+Run one action by name. A read or write answers with its result; an
+action that sends, writes to a CRM, deletes or spends answers with an
+approval card, which POST /actions/confirm runs once (or send
+`commit: true` to confirm in the same call, under the same rules).
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -45,7 +50,7 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicActionsApi(api_client)
-    name = 'name_example' # str | 
+    name = 'name_example' # str | The action's name, from GET /actions.
     action_call = cleanlist_ai.aio.ActionCall() # ActionCall | 
 
     try:
@@ -64,7 +69,7 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **name** | **str**|  | 
+ **name** | **str**| The action&#39;s name, from GET /actions. | 
  **action_call** | [**ActionCall**](ActionCall.md)|  | 
 
 ### Return type
@@ -91,7 +96,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -179,7 +184,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -189,6 +194,9 @@ Name | Type | Description  | Notes
 > Manifest list_actions()
 
 List actions
+
+The actions this credential can call, after its scope and plan checks,
+each with its description and input schema, and the groups they fall in.
 
 ### Example
 
@@ -259,7 +267,7 @@ This endpoint does not need any parameter.
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 **422** | Request failed validation. |  -  |

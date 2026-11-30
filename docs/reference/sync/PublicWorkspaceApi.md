@@ -26,6 +26,8 @@ action is affordable before spending.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
 
+**Required scope:** `credits:read`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -95,7 +97,7 @@ This endpoint does not need any parameter.
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 **422** | Request failed validation. |  -  |
@@ -118,6 +120,8 @@ so a small quote can't be replayed against a large job. Requires the
 whether the org has `sufficient` credits to proceed.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+
+**Required scope:** `credits:read`
 
 ### Example
 
@@ -194,7 +198,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -213,6 +217,8 @@ the `admin:api_keys` scope and deducts no credits. Scopes are granted
 per-user today, so each key reports the caller's own scopes.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+
+**Required scope:** `admin:api_keys`
 
 ### Example
 
@@ -283,7 +289,7 @@ This endpoint does not need any parameter.
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 **422** | Request failed validation. |  -  |
@@ -299,6 +305,8 @@ This workspace's API key and CLI requests, newest first: time,
 method, path, status, duration, route template, credits, key prefix and
 OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and
 deducts no credits.
+
+**Required scope:** `admin:api_keys`
 
 ### Example
 
@@ -333,7 +341,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
     since = '2013-10-20T19:20:30+01:00' # datetime | Only requests at or after this ISO 8601 time. (optional)
     status = 'status_example' # str | An exact status code (429) or a class (4xx). (optional)
     path = 'path_example' # str | Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}). (optional)
-    limit = 50 # int |  (optional) (default to 50)
+    limit = 50 # int | Requests per page, 1-200. (optional) (default to 50)
     cursor = 'cursor_example' # str | next_cursor from the previous page. (optional)
 
     try:
@@ -355,7 +363,7 @@ Name | Type | Description  | Notes
  **since** | **datetime**| Only requests at or after this ISO 8601 time. | [optional] 
  **status** | **str**| An exact status code (429) or a class (4xx). | [optional] 
  **path** | **str**| Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}). | [optional] 
- **limit** | **int**|  | [optional] [default to 50]
+ **limit** | **int**| Requests per page, 1-200. | [optional] [default to 50]
  **cursor** | **str**| next_cursor from the previous page. | [optional] 
 
 ### Return type
@@ -382,7 +390,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -402,6 +410,8 @@ tool-name columns, `group_by="tool"` buckets by request path and
 `credits_spent` is always 0.0.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+
+**Required scope:** `admin:api_keys`
 
 ### Example
 
@@ -433,8 +443,8 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicWorkspaceApi(api_client)
-    days = 7 # int |  (optional) (default to 7)
-    group_by = tool # str |  (optional) (default to tool)
+    days = 7 # int | Days back to report, 1-365. (optional) (default to 7)
+    group_by = tool # str | Bucket by tool (request path), API key, day or error. (optional) (default to tool)
 
     try:
         # Get usage report
@@ -452,8 +462,8 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **days** | **int**|  | [optional] [default to 7]
- **group_by** | **str**|  | [optional] [default to tool]
+ **days** | **int**| Days back to report, 1-365. | [optional] [default to 7]
+ **group_by** | **str**| Bucket by tool (request path), API key, day or error. | [optional] [default to tool]
 
 ### Return type
 
@@ -479,7 +489,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -570,7 +580,7 @@ This endpoint does not need any parameter.
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 **422** | Request failed validation. |  -  |

@@ -16,8 +16,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr
 from typing import List, Optional
+from typing_extensions import Annotated
 from cleanlist_ai.models.play_dto import PlayDto
 from cleanlist_ai.models.play_event_dto import PlayEventDto
 from cleanlist_ai.models.response_run_play_api_v2_plays_playbook_id_runs_post import ResponseRunPlayApiV2PlaysPlaybookIdRunsPost
@@ -44,8 +45,8 @@ class PublicPlaysApi:
     @validate_call
     def get_play_event(
         self,
-        playbook_id: StrictStr,
-        event_id: StrictStr,
+        playbook_id: Annotated[StrictStr, Field(description="The play's id, from GET /plays.")],
+        event_id: Annotated[StrictStr, Field(description="The event id a play run returned.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -61,11 +62,11 @@ class PublicPlaysApi:
     ) -> PlayEventDto:
         """Get Play Event
 
-        A record a play run admitted: whether a run took it yet, and which.
+        A record a play run admitted: whether a run took it yet, and which.  **Required scope:** `smart_agents:read`
 
-        :param playbook_id: (required)
+        :param playbook_id: The play's id, from GET /plays. (required)
         :type playbook_id: str
-        :param event_id: (required)
+        :param event_id: The event id a play run returned. (required)
         :type event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -124,8 +125,8 @@ class PublicPlaysApi:
     @validate_call
     def get_play_event_with_http_info(
         self,
-        playbook_id: StrictStr,
-        event_id: StrictStr,
+        playbook_id: Annotated[StrictStr, Field(description="The play's id, from GET /plays.")],
+        event_id: Annotated[StrictStr, Field(description="The event id a play run returned.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -141,11 +142,11 @@ class PublicPlaysApi:
     ) -> ApiResponse[PlayEventDto]:
         """Get Play Event
 
-        A record a play run admitted: whether a run took it yet, and which.
+        A record a play run admitted: whether a run took it yet, and which.  **Required scope:** `smart_agents:read`
 
-        :param playbook_id: (required)
+        :param playbook_id: The play's id, from GET /plays. (required)
         :type playbook_id: str
-        :param event_id: (required)
+        :param event_id: The event id a play run returned. (required)
         :type event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -204,8 +205,8 @@ class PublicPlaysApi:
     @validate_call
     def get_play_event_without_preload_content(
         self,
-        playbook_id: StrictStr,
-        event_id: StrictStr,
+        playbook_id: Annotated[StrictStr, Field(description="The play's id, from GET /plays.")],
+        event_id: Annotated[StrictStr, Field(description="The event id a play run returned.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -221,11 +222,11 @@ class PublicPlaysApi:
     ) -> RESTResponseType:
         """Get Play Event
 
-        A record a play run admitted: whether a run took it yet, and which.
+        A record a play run admitted: whether a run took it yet, and which.  **Required scope:** `smart_agents:read`
 
-        :param playbook_id: (required)
+        :param playbook_id: The play's id, from GET /plays. (required)
         :type playbook_id: str
-        :param event_id: (required)
+        :param event_id: The event id a play run returned. (required)
         :type event_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -362,7 +363,7 @@ class PublicPlaysApi:
     ) -> List[PlayDto]:
         """List Plays
 
-        This organization's agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+        This organization's agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** `smart_agents:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -434,7 +435,7 @@ class PublicPlaysApi:
     ) -> ApiResponse[List[PlayDto]]:
         """List Plays
 
-        This organization's agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+        This organization's agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** `smart_agents:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -506,7 +507,7 @@ class PublicPlaysApi:
     ) -> RESTResponseType:
         """List Plays
 
-        This organization's agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.
+        This organization's agent plays, each with the inputs its webhook trigger reads. A play without one has no inputs.  **Required scope:** `smart_agents:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -620,9 +621,9 @@ class PublicPlaysApi:
     @validate_call
     def run_play(
         self,
-        playbook_id: StrictStr,
+        playbook_id: Annotated[StrictStr, Field(description="The play's id, from GET /plays.")],
         run_play_body: RunPlayBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -638,13 +639,13 @@ class PublicPlaysApi:
     ) -> ResponseRunPlayApiV2PlaysPlaybookIdRunsPost:
         """Run Play
 
-        Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.
+        Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.  **Required scope:** `smart_agents:write`
 
-        :param playbook_id: (required)
+        :param playbook_id: The play's id, from GET /plays. (required)
         :type playbook_id: str
         :param run_play_body: (required)
         :type run_play_body: RunPlayBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -704,9 +705,9 @@ class PublicPlaysApi:
     @validate_call
     def run_play_with_http_info(
         self,
-        playbook_id: StrictStr,
+        playbook_id: Annotated[StrictStr, Field(description="The play's id, from GET /plays.")],
         run_play_body: RunPlayBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -722,13 +723,13 @@ class PublicPlaysApi:
     ) -> ApiResponse[ResponseRunPlayApiV2PlaysPlaybookIdRunsPost]:
         """Run Play
 
-        Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.
+        Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.  **Required scope:** `smart_agents:write`
 
-        :param playbook_id: (required)
+        :param playbook_id: The play's id, from GET /plays. (required)
         :type playbook_id: str
         :param run_play_body: (required)
         :type run_play_body: RunPlayBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -788,9 +789,9 @@ class PublicPlaysApi:
     @validate_call
     def run_play_without_preload_content(
         self,
-        playbook_id: StrictStr,
+        playbook_id: Annotated[StrictStr, Field(description="The play's id, from GET /plays.")],
         run_play_body: RunPlayBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -806,13 +807,13 @@ class PublicPlaysApi:
     ) -> RESTResponseType:
         """Run Play
 
-        Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.
+        Run the play on one record made of ``inputs``, as its webhook would: a preview without ``commit``, and with it a quote and the approval the play needs.  **Required scope:** `smart_agents:write`
 
-        :param playbook_id: (required)
+        :param playbook_id: The play's id, from GET /plays. (required)
         :type playbook_id: str
         :param run_play_body: (required)
         :type run_play_body: RunPlayBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

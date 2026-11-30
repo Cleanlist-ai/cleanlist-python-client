@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **email** | **str** |  | [optional] 
 **email_status** | **str** |  | [optional] 
 **phone** | **str** |  | [optional] 
+**phone_type** | **str** |  | [optional] 
 **linkedin_url** | **str** |  | [optional] 
 **title** | **str** |  | [optional] 
 **company** | **str** |  | [optional] 

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -28,13 +28,24 @@ class PostEngagersBody(BaseModel):
     PostEngagersBody
     """ # noqa: E501
     people: Dict[str, Any] = Field(description="People filters engagers must match, as in people search.")
+    who: Optional[StrictStr] = Field(default='engagers', description="\"engagers\": the people who reacted or commented. \"authors\": the people who wrote the posts.")
     author_urls: Optional[Annotated[List[StrictStr], Field(max_length=50)]] = None
     text_phrases: Optional[Annotated[List[StrictStr], Field(max_length=25)]] = None
     posted_within_days: Optional[Annotated[int, Field(le=90, strict=True, ge=1)]] = 14
     limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = 25
     quote_id: Optional[Annotated[str, Field(min_length=1, strict=True, max_length=200)]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["people", "author_urls", "text_phrases", "posted_within_days", "limit", "quote_id"]
+    __properties: ClassVar[List[str]] = ["people", "who", "author_urls", "text_phrases", "posted_within_days", "limit", "quote_id"]
+
+    @field_validator('who')
+    def who_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['engagers', 'authors']):
+            raise ValueError("must be one of enum values ('engagers', 'authors')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -100,6 +111,7 @@ class PostEngagersBody(BaseModel):
 
         _obj = cls.model_validate({
             "people": obj.get("people"),
+            "who": obj.get("who") if obj.get("who") is not None else 'engagers',
             "author_urls": obj.get("author_urls"),
             "text_phrases": obj.get("text_phrases"),
             "posted_within_days": obj.get("posted_within_days") if obj.get("posted_within_days") is not None else 14,

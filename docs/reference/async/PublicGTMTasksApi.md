@@ -12,11 +12,13 @@ Method | HTTP request | Description
 
 
 # **create_gtm_task**
-> object create_gtm_task(create_task_body)
+> ChangePreview create_gtm_task(create_task_body)
 
 Create Gtm Task
 
 A task for the caller on a lead in one of the organization's sequences.
+
+**Required scope:** `tasks:write`
 
 ### Example
 
@@ -24,6 +26,7 @@ A task for the caller on a lead in one of the organization's sequences.
 
 ```python
 import cleanlist_ai.aio
+from cleanlist_ai.aio.models.change_preview import ChangePreview
 from cleanlist_ai.aio.models.create_task_body import CreateTaskBody
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
@@ -70,7 +73,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**object**
+[**ChangePreview**](ChangePreview.md)
 
 ### Authorization
 
@@ -85,14 +88,15 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | Successful Response |  -  |
+**201** | The task created. |  -  |
+**200** | Without commit, when the task would also be created in the CRM: nothing was created. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -102,6 +106,10 @@ Name | Type | Description  | Notes
 > object get_gtm_task(task_id)
 
 Get Gtm Task
+
+One of the caller's tasks, as the Tasks page reads it.
+
+**Required scope:** `sequences:read`
 
 ### Example
 
@@ -132,7 +140,7 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicGTMTasksApi(api_client)
-    task_id = 'task_id_example' # str | 
+    task_id = 'task_id_example' # str | The task's id, from GET /gtm-tasks.
 
     try:
         # Get Gtm Task
@@ -150,7 +158,7 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **task_id** | **str**|  | 
+ **task_id** | **str**| The task&#39;s id, from GET /gtm-tasks. | 
 
 ### Return type
 
@@ -176,7 +184,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -188,6 +196,8 @@ Name | Type | Description  | Notes
 List Gtm Tasks
 
 The caller's tasks, as the Tasks page lists them.
+
+**Required scope:** `sequences:read`
 
 ### Example
 
@@ -218,9 +228,9 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicGTMTasksApi(api_client)
-    status = open # str |  (optional) (default to open)
-    task_type =  # str |  (optional) (default to )
-    limit = 50 # int |  (optional) (default to 50)
+    status = open # str | Which tasks: open, due today, overdue, done, or all. (optional) (default to open)
+    task_type =  # str | Only tasks of this type; empty for every type. (optional) (default to )
+    limit = 50 # int | The most tasks to return. (optional) (default to 50)
 
     try:
         # List Gtm Tasks
@@ -238,9 +248,9 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **str**|  | [optional] [default to open]
- **task_type** | **str**|  | [optional] [default to ]
- **limit** | **int**|  | [optional] [default to 50]
+ **status** | **str**| Which tasks: open, due today, overdue, done, or all. | [optional] [default to open]
+ **task_type** | **str**| Only tasks of this type; empty for every type. | [optional] [default to ]
+ **limit** | **int**| The most tasks to return. | [optional] [default to 50]
 
 ### Return type
 
@@ -266,7 +276,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -278,6 +288,8 @@ Name | Type | Description  | Notes
 List Updates
 
 Everything new since ``since`` (up to 30 days back).
+
+**Required scope:** `sequences:read`
 
 ### Example
 
@@ -309,7 +321,7 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicGTMTasksApi(api_client)
     since = 'since_example' # str | An ISO time or a day; default 24 hours ago. (optional)
-    limit = 10 # int |  (optional) (default to 10)
+    limit = 10 # int | Most items to return. (optional) (default to 10)
 
     try:
         # List Updates
@@ -328,7 +340,7 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **since** | **str**| An ISO time or a day; default 24 hours ago. | [optional] 
- **limit** | **int**|  | [optional] [default to 10]
+ **limit** | **int**| Most items to return. | [optional] [default to 10]
 
 ### Return type
 
@@ -354,14 +366,14 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_gtm_task**
-> object update_gtm_task(task_id, update_task_body)
+> Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch update_gtm_task(task_id, update_task_body)
 
 Update Gtm Task
 
@@ -369,12 +381,15 @@ Update Gtm Task
 ``outcome``); ``skipped`` brings it back on its sequence's next sending
 day.
 
+**Required scope:** `tasks:write`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
 
 ```python
 import cleanlist_ai.aio
+from cleanlist_ai.aio.models.response200_update_gtm_task_api_v2_gtm_tasks_task_id_patch import Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch
 from cleanlist_ai.aio.models.update_task_body import UpdateTaskBody
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
@@ -399,7 +414,7 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicGTMTasksApi(api_client)
-    task_id = 'task_id_example' # str | 
+    task_id = 'task_id_example' # str | The task's id, from GET /gtm-tasks.
     update_task_body = cleanlist_ai.aio.UpdateTaskBody() # UpdateTaskBody | 
 
     try:
@@ -418,12 +433,12 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **task_id** | **str**|  | 
+ **task_id** | **str**| The task&#39;s id, from GET /gtm-tasks. | 
  **update_task_body** | [**UpdateTaskBody**](UpdateTaskBody.md)|  | 
 
 ### Return type
 
-**object**
+[**Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch**](Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch.md)
 
 ### Authorization
 
@@ -438,14 +453,14 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | The task as changed, or, without commit when the change writes to the CRM or moves a sequence on, its preview. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

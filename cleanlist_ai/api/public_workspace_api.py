@@ -64,7 +64,7 @@ class PublicWorkspaceApi:
     ) -> CreditsBalanceResponse:
         """Get credit balance
 
-        Return the current spendable credit balance for the caller's organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Return the current spendable credit balance for the caller's organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -136,7 +136,7 @@ class PublicWorkspaceApi:
     ) -> ApiResponse[CreditsBalanceResponse]:
         """Get credit balance
 
-        Return the current spendable credit balance for the caller's organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Return the current spendable credit balance for the caller's organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -208,7 +208,7 @@ class PublicWorkspaceApi:
     ) -> RESTResponseType:
         """Get credit balance
 
-        Return the current spendable credit balance for the caller's organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Return the current spendable credit balance for the caller's organization. Reads the authoritative `organizations.credits_count` and returns it with a short `agent_instructions` nudge summarizing remaining credits. Requires the `credits:read` scope and deducts no credits itself. Use this before large operations, and pair it with `POST /credits/estimate` to confirm a specific action is affordable before spending.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -338,7 +338,7 @@ class PublicWorkspaceApi:
     ) -> EstimateCostResponse:
         """Estimate cost & get a signed quote
 
-        Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can't be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can't be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
 
         :param estimate_cost_request: (required)
         :type estimate_cost_request: EstimateCostRequest
@@ -414,7 +414,7 @@ class PublicWorkspaceApi:
     ) -> ApiResponse[EstimateCostResponse]:
         """Estimate cost & get a signed quote
 
-        Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can't be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can't be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
 
         :param estimate_cost_request: (required)
         :type estimate_cost_request: EstimateCostRequest
@@ -490,7 +490,7 @@ class PublicWorkspaceApi:
     ) -> RESTResponseType:
         """Estimate cost & get a signed quote
 
-        Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can't be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Pre-flight a paid operation and mint a signed, single-use `quote_id`. The quote binds the canonical request (tool, list_id|filters|cohort, scope, row_count, org) via HMAC and must be presented at execution time by every paid bulk tool (`enrich_list`, `run_smart_agent`, `sync_to_crm`, `sync_to_sequencer`, cohort enrichments). Row count is derived authoritatively from the list or cohort — never trusted from the caller — so a small quote can't be replayed against a large job. Requires the `credits:read` scope; estimating itself is free, and the response reports whether the org has `sufficient` credits to proceed.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `credits:read`
 
         :param estimate_cost_request: (required)
         :type estimate_cost_request: EstimateCostRequest
@@ -638,7 +638,7 @@ class PublicWorkspaceApi:
     ) -> ApiKeysResponse:
         """List API keys
 
-        List the caller's API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token's organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller's own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+        List the caller's API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token's organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller's own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** `admin:api_keys`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -710,7 +710,7 @@ class PublicWorkspaceApi:
     ) -> ApiResponse[ApiKeysResponse]:
         """List API keys
 
-        List the caller's API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token's organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller's own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+        List the caller's API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token's organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller's own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** `admin:api_keys`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -782,7 +782,7 @@ class PublicWorkspaceApi:
     ) -> RESTResponseType:
         """List API keys
 
-        List the caller's API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token's organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller's own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication
+        List the caller's API keys, showing only the prefix and last 4 characters — full secret values are never returned. Results are user-scoped and further filtered to the calling token's organization (defense in depth), so a Clerk user in multiple orgs only sees keys belonging to the active org. Requires the `admin:api_keys` scope and deducts no credits. Scopes are granted per-user today, so each key reports the caller's own scopes.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/authentication  **Required scope:** `admin:api_keys`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -899,7 +899,7 @@ class PublicWorkspaceApi:
         since: Annotated[Optional[datetime], Field(description="Only requests at or after this ISO 8601 time.")] = None,
         status: Annotated[Optional[Annotated[str, Field(strict=True, max_length=3)]], Field(description="An exact status code (429) or a class (4xx).")] = None,
         path: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}).")] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Requests per page, 1-200.")] = None,
         cursor: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="next_cursor from the previous page.")] = None,
         _request_timeout: Union[
             None,
@@ -916,7 +916,7 @@ class PublicWorkspaceApi:
     ) -> RequestLogsResponse:
         """List API requests
 
-        This workspace's API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.
+        This workspace's API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.  **Required scope:** `admin:api_keys`
 
         :param since: Only requests at or after this ISO 8601 time.
         :type since: datetime
@@ -924,7 +924,7 @@ class PublicWorkspaceApi:
         :type status: str
         :param path: Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}).
         :type path: str
-        :param limit:
+        :param limit: Requests per page, 1-200.
         :type limit: int
         :param cursor: next_cursor from the previous page.
         :type cursor: str
@@ -991,7 +991,7 @@ class PublicWorkspaceApi:
         since: Annotated[Optional[datetime], Field(description="Only requests at or after this ISO 8601 time.")] = None,
         status: Annotated[Optional[Annotated[str, Field(strict=True, max_length=3)]], Field(description="An exact status code (429) or a class (4xx).")] = None,
         path: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}).")] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Requests per page, 1-200.")] = None,
         cursor: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="next_cursor from the previous page.")] = None,
         _request_timeout: Union[
             None,
@@ -1008,7 +1008,7 @@ class PublicWorkspaceApi:
     ) -> ApiResponse[RequestLogsResponse]:
         """List API requests
 
-        This workspace's API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.
+        This workspace's API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.  **Required scope:** `admin:api_keys`
 
         :param since: Only requests at or after this ISO 8601 time.
         :type since: datetime
@@ -1016,7 +1016,7 @@ class PublicWorkspaceApi:
         :type status: str
         :param path: Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}).
         :type path: str
-        :param limit:
+        :param limit: Requests per page, 1-200.
         :type limit: int
         :param cursor: next_cursor from the previous page.
         :type cursor: str
@@ -1083,7 +1083,7 @@ class PublicWorkspaceApi:
         since: Annotated[Optional[datetime], Field(description="Only requests at or after this ISO 8601 time.")] = None,
         status: Annotated[Optional[Annotated[str, Field(strict=True, max_length=3)]], Field(description="An exact status code (429) or a class (4xx).")] = None,
         path: Annotated[Optional[Annotated[str, Field(strict=True, max_length=512)]], Field(description="Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}).")] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="Requests per page, 1-200.")] = None,
         cursor: Annotated[Optional[Annotated[str, Field(strict=True, max_length=200)]], Field(description="next_cursor from the previous page.")] = None,
         _request_timeout: Union[
             None,
@@ -1100,7 +1100,7 @@ class PublicWorkspaceApi:
     ) -> RESTResponseType:
         """List API requests
 
-        This workspace's API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.
+        This workspace's API key and CLI requests, newest first: time, method, path, status, duration, route template, credits, key prefix and OAuth client. Page with `next_cursor`. Requires `admin:api_keys` and deducts no credits.  **Required scope:** `admin:api_keys`
 
         :param since: Only requests at or after this ISO 8601 time.
         :type since: datetime
@@ -1108,7 +1108,7 @@ class PublicWorkspaceApi:
         :type status: str
         :param path: Path prefix, matched against the raw path (/api/v2/lead-lists) or the route template (/lead-lists/{list_id}).
         :type path: str
-        :param limit:
+        :param limit: Requests per page, 1-200.
         :type limit: int
         :param cursor: next_cursor from the previous page.
         :type cursor: str
@@ -1263,8 +1263,8 @@ class PublicWorkspaceApi:
     @validate_call
     def usage_report(
         self,
-        days: Optional[Annotated[int, Field(le=365, strict=True, ge=1)]] = None,
-        group_by: Optional[StrictStr] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Days back to report, 1-365.")] = None,
+        group_by: Annotated[Optional[StrictStr], Field(description="Bucket by tool (request path), API key, day or error.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1280,11 +1280,11 @@ class PublicWorkspaceApi:
     ) -> UsageReportResponse:
         """Get usage report
 
-        Aggregate this organization's public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Aggregate this organization's public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `admin:api_keys`
 
-        :param days:
+        :param days: Days back to report, 1-365.
         :type days: int
-        :param group_by:
+        :param group_by: Bucket by tool (request path), API key, day or error.
         :type group_by: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1343,8 +1343,8 @@ class PublicWorkspaceApi:
     @validate_call
     def usage_report_with_http_info(
         self,
-        days: Optional[Annotated[int, Field(le=365, strict=True, ge=1)]] = None,
-        group_by: Optional[StrictStr] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Days back to report, 1-365.")] = None,
+        group_by: Annotated[Optional[StrictStr], Field(description="Bucket by tool (request path), API key, day or error.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1360,11 +1360,11 @@ class PublicWorkspaceApi:
     ) -> ApiResponse[UsageReportResponse]:
         """Get usage report
 
-        Aggregate this organization's public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Aggregate this organization's public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `admin:api_keys`
 
-        :param days:
+        :param days: Days back to report, 1-365.
         :type days: int
-        :param group_by:
+        :param group_by: Bucket by tool (request path), API key, day or error.
         :type group_by: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1423,8 +1423,8 @@ class PublicWorkspaceApi:
     @validate_call
     def usage_report_without_preload_content(
         self,
-        days: Optional[Annotated[int, Field(le=365, strict=True, ge=1)]] = None,
-        group_by: Optional[StrictStr] = None,
+        days: Annotated[Optional[Annotated[int, Field(le=365, strict=True, ge=1)]], Field(description="Days back to report, 1-365.")] = None,
+        group_by: Annotated[Optional[StrictStr], Field(description="Bucket by tool (request path), API key, day or error.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1440,11 +1440,11 @@ class PublicWorkspaceApi:
     ) -> RESTResponseType:
         """Get usage report
 
-        Aggregate this organization's public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits
+        Aggregate this organization's public-API request log over the last `days` (1-365, default 7), grouped by `tool`, `key`, `day`, or `error`. Returns per-bucket call counts and error counts plus window totals, so admins can audit traffic and spot failing integrations. Requires the `admin:api_keys` scope and deducts no credits. Note: until the request log gains cost/ tool-name columns, `group_by=\"tool\"` buckets by request path and `credits_spent` is always 0.0.  **📖 Docs:** https://docs.cleanlist.ai/api-reference/credits  **Required scope:** `admin:api_keys`
 
-        :param days:
+        :param days: Days back to report, 1-365.
         :type days: int
-        :param group_by:
+        :param group_by: Bucket by tool (request path), API key, day or error.
         :type group_by: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

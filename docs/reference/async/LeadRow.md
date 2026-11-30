@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **full_name** | **str** |  | [optional] 
 **email** | **str** |  | [optional] 
 **phone** | **str** |  | [optional] 
+**phone_type** | **str** |  | [optional] 
 **title** | **str** |  | [optional] 
 **company** | **str** |  | [optional] 
 **company_id** | **str** |  | [optional] 
