@@ -28,6 +28,8 @@ companies found; rows not found are not charged.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
 
+**Required scope:** `enrich:write`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -103,7 +105,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -124,6 +126,8 @@ GET /tasks/{task_id} (scope `people:read`): each row shows
 rows come back in `rows` with a reason and are not charged.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+
+**Required scope:** `enrich:write`
 
 ### Example
 
@@ -200,7 +204,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -227,6 +231,8 @@ are billed per entity and REQUIRE a `quote_id` from POST /credits/estimate
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types
 **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+
+**Required scope:** `enrich:write`
 
 ### Example
 
@@ -303,7 +309,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -329,6 +335,8 @@ unknown. `quote_id` is optional and, when present, verified and redeemed.
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types
 **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+
+**Required scope:** `enrich:write`
 
 ### Example
 
@@ -405,7 +413,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -432,6 +440,8 @@ leads where nothing was found.
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types
 **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+
+**Required scope:** `enrich:write`
 
 ### Example
 
@@ -508,7 +518,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -536,6 +546,8 @@ caller can pre-commit spend.
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment-types
 **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
+
+**Required scope:** `enrich:write`
 
 ### Example
 
@@ -612,7 +624,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -641,6 +653,8 @@ prepaid-via-MCP run ends in failure, `refund_status` surfaces `pending_review` (
 not auto-refunded).
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+
+**Required scope:** `enrich:read`
 
 ### Example
 
@@ -672,7 +686,7 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicEnrichmentApi(api_client)
-    workflow_id = 'workflow_id_example' # str | 
+    workflow_id = 'workflow_id_example' # str | workflow_id from the enrichment call.
     include_results = False # bool | Bulk runs: also return per-contact `results` (one page). (optional) (default to False)
     results_offset = 0 # int | First contact index. (optional) (default to 0)
     results_limit = 100 # int | Page size. (optional) (default to 100)
@@ -693,7 +707,7 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workflow_id** | **str**|  | 
+ **workflow_id** | **str**| workflow_id from the enrichment call. | 
  **include_results** | **bool**| Bulk runs: also return per-contact &#x60;results&#x60; (one page). | [optional] [default to False]
  **results_offset** | **int**| First contact index. | [optional] [default to 0]
  **results_limit** | **int**| Page size. | [optional] [default to 100]
@@ -722,7 +736,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

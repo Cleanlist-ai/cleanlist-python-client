@@ -27,7 +27,7 @@ class ApiKeyInfo(BaseModel):
     ApiKeyInfo
     """ # noqa: E501
     key_id: StrictStr = Field(description="Opaque id of the API key row (safe to display and reference).")
-    key_prefix: StrictStr = Field(description="Non-secret leading segment of the key, used for at-a-glance identification. Cleanlist keys are `clapi_`.")
+    key_prefix: StrictStr = Field(description="Non-secret leading segment of the key, used for at-a-glance identification. CluGTM keys are `clapi_`.")
     key_last4: StrictStr = Field(description="Last 4 characters of the key for disambiguation. The full secret is never returned by this endpoint.")
     name: Optional[StrictStr] = None
     scopes: List[Optional[StrictStr]] = Field(description="Permission scopes carried by this key. Scopes are granted per-USER today, so every key the caller owns shares the caller's scopes.")

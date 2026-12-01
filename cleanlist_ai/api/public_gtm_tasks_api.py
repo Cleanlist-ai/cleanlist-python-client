@@ -20,7 +20,9 @@ from pydantic import Field, StrictStr, field_validator
 from typing import Any, Dict, List, Optional
 from typing_extensions import Annotated
 from uuid import UUID
+from cleanlist_ai.models.change_preview import ChangePreview
 from cleanlist_ai.models.create_task_body import CreateTaskBody
+from cleanlist_ai.models.response200_update_gtm_task_api_v2_gtm_tasks_task_id_patch import Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch
 from cleanlist_ai.models.update_task_body import UpdateTaskBody
 
 from cleanlist_ai.api_client import ApiClient, RequestSerialized
@@ -57,10 +59,10 @@ class PublicGTMTasksApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> ChangePreview:
         """Create Gtm Task
 
-        A task for the caller on a lead in one of the organization's sequences.
+        A task for the caller on a lead in one of the organization's sequences.  **Required scope:** `tasks:write`
 
         :param create_task_body: (required)
         :type create_task_body: CreateTaskBody
@@ -95,7 +97,8 @@ class PublicGTMTasksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "object",
+            '201': "GtmTask",
+            '200': "ChangePreview",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -133,10 +136,10 @@ class PublicGTMTasksApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[ChangePreview]:
         """Create Gtm Task
 
-        A task for the caller on a lead in one of the organization's sequences.
+        A task for the caller on a lead in one of the organization's sequences.  **Required scope:** `tasks:write`
 
         :param create_task_body: (required)
         :type create_task_body: CreateTaskBody
@@ -171,7 +174,8 @@ class PublicGTMTasksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "object",
+            '201': "GtmTask",
+            '200': "ChangePreview",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -212,7 +216,7 @@ class PublicGTMTasksApi:
     ) -> RESTResponseType:
         """Create Gtm Task
 
-        A task for the caller on a lead in one of the organization's sequences.
+        A task for the caller on a lead in one of the organization's sequences.  **Required scope:** `tasks:write`
 
         :param create_task_body: (required)
         :type create_task_body: CreateTaskBody
@@ -247,7 +251,8 @@ class PublicGTMTasksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "object",
+            '201': "GtmTask",
+            '200': "ChangePreview",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -345,7 +350,7 @@ class PublicGTMTasksApi:
     @validate_call
     def get_gtm_task(
         self,
-        task_id: UUID,
+        task_id: Annotated[UUID, Field(description="The task's id, from GET /gtm-tasks.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -361,8 +366,9 @@ class PublicGTMTasksApi:
     ) -> object:
         """Get Gtm Task
 
+        One of the caller's tasks, as the Tasks page reads it.  **Required scope:** `sequences:read`
 
-        :param task_id: (required)
+        :param task_id: The task's id, from GET /gtm-tasks. (required)
         :type task_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -420,7 +426,7 @@ class PublicGTMTasksApi:
     @validate_call
     def get_gtm_task_with_http_info(
         self,
-        task_id: UUID,
+        task_id: Annotated[UUID, Field(description="The task's id, from GET /gtm-tasks.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -436,8 +442,9 @@ class PublicGTMTasksApi:
     ) -> ApiResponse[object]:
         """Get Gtm Task
 
+        One of the caller's tasks, as the Tasks page reads it.  **Required scope:** `sequences:read`
 
-        :param task_id: (required)
+        :param task_id: The task's id, from GET /gtm-tasks. (required)
         :type task_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -495,7 +502,7 @@ class PublicGTMTasksApi:
     @validate_call
     def get_gtm_task_without_preload_content(
         self,
-        task_id: UUID,
+        task_id: Annotated[UUID, Field(description="The task's id, from GET /gtm-tasks.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -511,8 +518,9 @@ class PublicGTMTasksApi:
     ) -> RESTResponseType:
         """Get Gtm Task
 
+        One of the caller's tasks, as the Tasks page reads it.  **Required scope:** `sequences:read`
 
-        :param task_id: (required)
+        :param task_id: The task's id, from GET /gtm-tasks. (required)
         :type task_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -630,9 +638,9 @@ class PublicGTMTasksApi:
     @validate_call
     def list_gtm_tasks(
         self,
-        status: Optional[StrictStr] = None,
-        task_type: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Which tasks: open, due today, overdue, done, or all.")] = None,
+        task_type: Annotated[Optional[StrictStr], Field(description="Only tasks of this type; empty for every type.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most tasks to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -648,13 +656,13 @@ class PublicGTMTasksApi:
     ) -> Dict[str, List[Dict[str, object]]]:
         """List Gtm Tasks
 
-        The caller's tasks, as the Tasks page lists them.
+        The caller's tasks, as the Tasks page lists them.  **Required scope:** `sequences:read`
 
-        :param status:
+        :param status: Which tasks: open, due today, overdue, done, or all.
         :type status: str
-        :param task_type:
+        :param task_type: Only tasks of this type; empty for every type.
         :type task_type: str
-        :param limit:
+        :param limit: The most tasks to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -714,9 +722,9 @@ class PublicGTMTasksApi:
     @validate_call
     def list_gtm_tasks_with_http_info(
         self,
-        status: Optional[StrictStr] = None,
-        task_type: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Which tasks: open, due today, overdue, done, or all.")] = None,
+        task_type: Annotated[Optional[StrictStr], Field(description="Only tasks of this type; empty for every type.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most tasks to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -732,13 +740,13 @@ class PublicGTMTasksApi:
     ) -> ApiResponse[Dict[str, List[Dict[str, object]]]]:
         """List Gtm Tasks
 
-        The caller's tasks, as the Tasks page lists them.
+        The caller's tasks, as the Tasks page lists them.  **Required scope:** `sequences:read`
 
-        :param status:
+        :param status: Which tasks: open, due today, overdue, done, or all.
         :type status: str
-        :param task_type:
+        :param task_type: Only tasks of this type; empty for every type.
         :type task_type: str
-        :param limit:
+        :param limit: The most tasks to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -798,9 +806,9 @@ class PublicGTMTasksApi:
     @validate_call
     def list_gtm_tasks_without_preload_content(
         self,
-        status: Optional[StrictStr] = None,
-        task_type: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=200, strict=True, ge=1)]] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Which tasks: open, due today, overdue, done, or all.")] = None,
+        task_type: Annotated[Optional[StrictStr], Field(description="Only tasks of this type; empty for every type.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=200, strict=True, ge=1)]], Field(description="The most tasks to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -816,13 +824,13 @@ class PublicGTMTasksApi:
     ) -> RESTResponseType:
         """List Gtm Tasks
 
-        The caller's tasks, as the Tasks page lists them.
+        The caller's tasks, as the Tasks page lists them.  **Required scope:** `sequences:read`
 
-        :param status:
+        :param status: Which tasks: open, due today, overdue, done, or all.
         :type status: str
-        :param task_type:
+        :param task_type: Only tasks of this type; empty for every type.
         :type task_type: str
-        :param limit:
+        :param limit: The most tasks to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -955,7 +963,7 @@ class PublicGTMTasksApi:
     def list_updates(
         self,
         since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=40)]], Field(description="An ISO time or a day; default 24 hours ago.")] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most items to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -971,11 +979,11 @@ class PublicGTMTasksApi:
     ) -> object:
         """List Updates
 
-        Everything new since ``since`` (up to 30 days back).
+        Everything new since ``since`` (up to 30 days back).  **Required scope:** `sequences:read`
 
         :param since: An ISO time or a day; default 24 hours ago.
         :type since: str
-        :param limit:
+        :param limit: Most items to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1035,7 +1043,7 @@ class PublicGTMTasksApi:
     def list_updates_with_http_info(
         self,
         since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=40)]], Field(description="An ISO time or a day; default 24 hours ago.")] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most items to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1051,11 +1059,11 @@ class PublicGTMTasksApi:
     ) -> ApiResponse[object]:
         """List Updates
 
-        Everything new since ``since`` (up to 30 days back).
+        Everything new since ``since`` (up to 30 days back).  **Required scope:** `sequences:read`
 
         :param since: An ISO time or a day; default 24 hours ago.
         :type since: str
-        :param limit:
+        :param limit: Most items to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1115,7 +1123,7 @@ class PublicGTMTasksApi:
     def list_updates_without_preload_content(
         self,
         since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=40)]], Field(description="An ISO time or a day; default 24 hours ago.")] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most items to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1131,11 +1139,11 @@ class PublicGTMTasksApi:
     ) -> RESTResponseType:
         """List Updates
 
-        Everything new since ``since`` (up to 30 days back).
+        Everything new since ``since`` (up to 30 days back).  **Required scope:** `sequences:read`
 
         :param since: An ISO time or a day; default 24 hours ago.
         :type since: str
-        :param limit:
+        :param limit: Most items to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1261,7 +1269,7 @@ class PublicGTMTasksApi:
     @validate_call
     def update_gtm_task(
         self,
-        task_id: UUID,
+        task_id: Annotated[UUID, Field(description="The task's id, from GET /gtm-tasks.")],
         update_task_body: UpdateTaskBody,
         _request_timeout: Union[
             None,
@@ -1275,12 +1283,12 @@ class PublicGTMTasksApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> object:
+    ) -> Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch:
         """Update Gtm Task
 
-        ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence's next sending day.
+        ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence's next sending day.  **Required scope:** `tasks:write`
 
-        :param task_id: (required)
+        :param task_id: The task's id, from GET /gtm-tasks. (required)
         :type task_id: str
         :param update_task_body: (required)
         :type update_task_body: UpdateTaskBody
@@ -1316,7 +1324,7 @@ class PublicGTMTasksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -1341,7 +1349,7 @@ class PublicGTMTasksApi:
     @validate_call
     def update_gtm_task_with_http_info(
         self,
-        task_id: UUID,
+        task_id: Annotated[UUID, Field(description="The task's id, from GET /gtm-tasks.")],
         update_task_body: UpdateTaskBody,
         _request_timeout: Union[
             None,
@@ -1355,12 +1363,12 @@ class PublicGTMTasksApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[object]:
+    ) -> ApiResponse[Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch]:
         """Update Gtm Task
 
-        ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence's next sending day.
+        ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence's next sending day.  **Required scope:** `tasks:write`
 
-        :param task_id: (required)
+        :param task_id: The task's id, from GET /gtm-tasks. (required)
         :type task_id: str
         :param update_task_body: (required)
         :type update_task_body: UpdateTaskBody
@@ -1396,7 +1404,7 @@ class PublicGTMTasksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",
@@ -1421,7 +1429,7 @@ class PublicGTMTasksApi:
     @validate_call
     def update_gtm_task_without_preload_content(
         self,
-        task_id: UUID,
+        task_id: Annotated[UUID, Field(description="The task's id, from GET /gtm-tasks.")],
         update_task_body: UpdateTaskBody,
         _request_timeout: Union[
             None,
@@ -1438,9 +1446,9 @@ class PublicGTMTasksApi:
     ) -> RESTResponseType:
         """Update Gtm Task
 
-        ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence's next sending day.
+        ``done`` completes the task as the Tasks page does (a call task needs ``outcome``); ``skipped`` brings it back on its sequence's next sending day.  **Required scope:** `tasks:write`
 
-        :param task_id: (required)
+        :param task_id: The task's id, from GET /gtm-tasks. (required)
         :type task_id: str
         :param update_task_body: (required)
         :type update_task_body: UpdateTaskBody
@@ -1476,7 +1484,7 @@ class PublicGTMTasksApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "object",
+            '200': "Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch",
             '422': "PublicApiError",
             '400': "PublicApiError",
             '401': "PublicApiError",

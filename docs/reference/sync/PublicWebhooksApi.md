@@ -19,6 +19,8 @@ Subscribe a public HTTPS URL to event types. Returns the signing
 secret once: verify each delivery's `Cleanlist-Signature` header
 (`t=<unix>,v1=<hex HMAC-SHA256 of "<t>.<raw body>">`) with it.
 
+**Required scope:** `admin:api_keys`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -94,7 +96,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -106,6 +108,8 @@ Name | Type | Description  | Notes
 Remove a webhook
 
 Stop sending events to a subscription. Its delivery log stays.
+
+**Required scope:** `admin:api_keys`
 
 ### Example
 
@@ -137,7 +141,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicWebhooksApi(api_client)
-    webhook_id = 'webhook_id_example' # str | 
+    webhook_id = 'webhook_id_example' # str | The subscription's id, from GET /webhooks.
 
     try:
         # Remove a webhook
@@ -155,7 +159,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **webhook_id** | **str**|  | 
+ **webhook_id** | **str**| The subscription&#39;s id, from GET /webhooks. | 
 
 ### Return type
 
@@ -181,14 +185,14 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_webhook_deliveries**
-> object list_webhook_deliveries(workflow_id, limit=limit)
+> List[WebhookDelivery] list_webhook_deliveries(workflow_id, limit=limit)
 
 List webhook deliveries
 
@@ -196,12 +200,15 @@ Delivery attempts for a `workflow_id`, newest first: the v1 route. For
 a subscription's event, pass the event id (`evt_...`); the log's
 `webhook_id` is the subscription's id.
 
+**Required scope:** `admin:api_keys`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
 
 ```python
 import cleanlist_ai
+from cleanlist_ai.models.webhook_delivery import WebhookDelivery
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
@@ -225,8 +232,8 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicWebhooksApi(api_client)
-    workflow_id = 'workflow_id_example' # str | 
-    limit = 50 # int |  (optional) (default to 50)
+    workflow_id = 'workflow_id_example' # str | The run's workflow id, or a subscription event's id (evt_...).
+    limit = 50 # int | The most attempts to return. (optional) (default to 50)
 
     try:
         # List webhook deliveries
@@ -244,12 +251,12 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **workflow_id** | **str**|  | 
- **limit** | **int**|  | [optional] [default to 50]
+ **workflow_id** | **str**| The run&#39;s workflow id, or a subscription event&#39;s id (evt_...). | 
+ **limit** | **int**| The most attempts to return. | [optional] [default to 50]
 
 ### Return type
 
-**object**
+[**List[WebhookDelivery]**](WebhookDelivery.md)
 
 ### Authorization
 
@@ -264,14 +271,14 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successful Response |  -  |
+**200** | Delivery attempts, newest first. |  -  |
 **422** | Request failed validation. |  -  |
 **400** | Bad request. |  -  |
 **401** | Authentication required or invalid. |  -  |
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -284,6 +291,8 @@ List webhooks
 
 List this organization's active webhook subscriptions. Secrets are
 never returned after creation.
+
+**Required scope:** `admin:api_keys`
 
 ### Example
 
@@ -354,7 +363,7 @@ This endpoint does not need any parameter.
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 **422** | Request failed validation. |  -  |

@@ -22,6 +22,8 @@ Create Gtm Agent
 
 A draft agent, off, with no play, owned by the caller, with any settings.
 
+**Required scope:** `smart_agents:write`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -97,7 +99,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -109,6 +111,8 @@ Name | Type | Description  | Notes
 Get Gtm Agent
 
 One agent, with its plays and status.
+
+**Required scope:** `smart_agents:read`
 
 ### Example
 
@@ -140,7 +144,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicGTMAgentsApi(api_client)
-    agent_id = 'agent_id_example' # str | 
+    agent_id = 'agent_id_example' # str | The GTM agent's id.
 
     try:
         # Get Gtm Agent
@@ -158,7 +162,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **agent_id** | **str**|  | 
+ **agent_id** | **str**| The GTM agent&#39;s id. | 
 
 ### Return type
 
@@ -184,7 +188,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -196,6 +200,8 @@ Name | Type | Description  | Notes
 Get Gtm Run
 
 One run: its status, counts and per-step stats.
+
+**Required scope:** `smart_agents:read`
 
 ### Example
 
@@ -227,7 +233,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicGTMAgentsApi(api_client)
-    run_id = 'run_id_example' # str | 
+    run_id = 'run_id_example' # str | The run's id.
 
     try:
         # Get Gtm Run
@@ -245,7 +251,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **run_id** | **str**|  | 
+ **run_id** | **str**| The run&#39;s id. | 
 
 ### Return type
 
@@ -271,7 +277,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -283,6 +289,8 @@ Name | Type | Description  | Notes
 List Gtm Agent Runs
 
 The agent's runs, newest first.
+
+**Required scope:** `smart_agents:read`
 
 ### Example
 
@@ -314,7 +322,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicGTMAgentsApi(api_client)
-    agent_id = 'agent_id_example' # str | 
+    agent_id = 'agent_id_example' # str | The GTM agent's id.
 
     try:
         # List Gtm Agent Runs
@@ -332,7 +340,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **agent_id** | **str**|  | 
+ **agent_id** | **str**| The GTM agent&#39;s id. | 
 
 ### Return type
 
@@ -358,7 +366,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -370,6 +378,8 @@ Name | Type | Description  | Notes
 List Gtm Agents
 
 This organization's agents, newest first.
+
+**Required scope:** `smart_agents:read`
 
 ### Example
 
@@ -440,7 +450,7 @@ This endpoint does not need any parameter.
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 **422** | Request failed validation. |  -  |
@@ -454,6 +464,8 @@ List Gtm Run Records
 
 A page of the run's records, and with ``include=outputs`` what each
 step wrote for them.
+
+**Required scope:** `smart_agents:read`
 
 ### Example
 
@@ -485,11 +497,11 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicGTMAgentsApi(api_client)
-    run_id = 'run_id_example' # str | 
-    node_id = 'node_id_example' # str |  (optional)
-    status = 'status_example' # str |  (optional)
-    cursor = 'cursor_example' # str |  (optional)
-    limit = 100 # int |  (optional) (default to 100)
+    run_id = 'run_id_example' # str | The run's id.
+    node_id = 'node_id_example' # str | Only records at this step of the play. (optional)
+    status = 'status_example' # str | Only records in this status. (optional)
+    cursor = 'cursor_example' # str | next_cursor from the previous page. (optional)
+    limit = 100 # int | Records per page, 1-500. (optional) (default to 100)
     include = 'include_example' # str | `outputs` adds each record's step outputs. (optional)
 
     try:
@@ -508,11 +520,11 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **run_id** | **str**|  | 
- **node_id** | **str**|  | [optional] 
- **status** | **str**|  | [optional] 
- **cursor** | **str**|  | [optional] 
- **limit** | **int**|  | [optional] [default to 100]
+ **run_id** | **str**| The run&#39;s id. | 
+ **node_id** | **str**| Only records at this step of the play. | [optional] 
+ **status** | **str**| Only records in this status. | [optional] 
+ **cursor** | **str**| next_cursor from the previous page. | [optional] 
+ **limit** | **int**| Records per page, 1-500. | [optional] [default to 100]
  **include** | **str**| &#x60;outputs&#x60; adds each record&#39;s step outputs. | [optional] 
 
 ### Return type
@@ -539,7 +551,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -552,6 +564,8 @@ Patch Gtm Agent
 
 Change the name, settings or schedule, by the portal's PATCH rules. An
 agent that is on changes only its name, description and favorite.
+
+**Required scope:** `smart_agents:write`
 
 ### Example
 
@@ -584,7 +598,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicGTMAgentsApi(api_client)
-    agent_id = 'agent_id_example' # str | 
+    agent_id = 'agent_id_example' # str | The GTM agent's id.
     patch_gtm_agent_body = cleanlist_ai.PatchGtmAgentBody() # PatchGtmAgentBody | 
 
     try:
@@ -603,7 +617,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **agent_id** | **str**|  | 
+ **agent_id** | **str**| The GTM agent&#39;s id. | 
  **patch_gtm_agent_body** | [**PatchGtmAgentBody**](PatchGtmAgentBody.md)|  | 
 
 ### Return type
@@ -630,7 +644,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -645,6 +659,8 @@ Start one live run of the agent's play now: a preview without
 ``commit``, and with it a quote and the approval its play needs. Answers
 ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet
 when a CRM cleanup play waits for its scan.
+
+**Required scope:** `smart_agents:write`
 
 ### Example
 
@@ -677,9 +693,9 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicGTMAgentsApi(api_client)
-    agent_id = 'agent_id_example' # str | 
+    agent_id = 'agent_id_example' # str | The GTM agent's id.
     run_gtm_agent_body = cleanlist_ai.RunGtmAgentBody() # RunGtmAgentBody | 
-    x_confirm_channel = 'x_confirm_channel_example' # str |  (optional)
+    x_confirm_channel = 'x_confirm_channel_example' # str | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
 
     try:
         # Run Gtm Agent
@@ -697,9 +713,9 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **agent_id** | **str**|  | 
+ **agent_id** | **str**| The GTM agent&#39;s id. | 
  **run_gtm_agent_body** | [**RunGtmAgentBody**](RunGtmAgentBody.md)|  | 
- **x_confirm_channel** | **str**|  | [optional] 
+ **x_confirm_channel** | **str**| Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [optional] 
 
 ### Return type
 
@@ -725,7 +741,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -739,6 +755,8 @@ Set Gtm Agent Status
 Turn an agent off, or on with the On toggle's checks: a preview
 without ``commit``, and with it a quote and the approval its plays need
 (see the module note).
+
+**Required scope:** `smart_agents:write`
 
 ### Example
 
@@ -771,9 +789,9 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicGTMAgentsApi(api_client)
-    agent_id = 'agent_id_example' # str | 
+    agent_id = 'agent_id_example' # str | The GTM agent's id.
     gtm_agent_status_body = cleanlist_ai.GtmAgentStatusBody() # GtmAgentStatusBody | 
-    x_confirm_channel = 'x_confirm_channel_example' # str |  (optional)
+    x_confirm_channel = 'x_confirm_channel_example' # str | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
 
     try:
         # Set Gtm Agent Status
@@ -791,9 +809,9 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **agent_id** | **str**|  | 
+ **agent_id** | **str**| The GTM agent&#39;s id. | 
  **gtm_agent_status_body** | [**GtmAgentStatusBody**](GtmAgentStatusBody.md)|  | 
- **x_confirm_channel** | **str**|  | [optional] 
+ **x_confirm_channel** | **str**| Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [optional] 
 
 ### Return type
 
@@ -819,7 +837,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

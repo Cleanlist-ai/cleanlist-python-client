@@ -1,6 +1,6 @@
 # PublicApiError
 
-Canonical Cleanlist public API error envelope.
+Canonical CluGTM public API error envelope.
 
 ## Properties
 

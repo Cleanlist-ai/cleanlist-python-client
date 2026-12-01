@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **people** | **object** | People filters engagers must match, as in people search. | 
+**who** | **str** | \&quot;engagers\&quot;: the people who reacted or commented. \&quot;authors\&quot;: the people who wrote the posts. | [optional] [default to 'engagers']
 **author_urls** | **List[str]** |  | [optional] 
 **text_phrases** | **List[str]** |  | [optional] 
 **posted_within_days** | **int** |  | [optional] [default to 14]

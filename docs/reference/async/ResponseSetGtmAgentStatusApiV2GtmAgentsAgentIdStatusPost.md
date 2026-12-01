@@ -48,7 +48,7 @@ Name | Type | Description | Notes
 **action** | **str** | agent_on, run_gtm_agent or run_play. | 
 **credits_max** | **float** | The most it can spend. | 
 **records_max** | **int** |  | [optional] 
-**effects** | **List[str]** | What its plays can do outside Cleanlist: sends, crm_writes. | 
+**effects** | **List[str]** | What its plays can do outside CluGTM: sends, crm_writes. | 
 **required_scopes** | **List[str]** | The opt-in scopes a key needs to commit it. | 
 **missing_scopes** | **List[str]** | Those this credential lacks; empty on the MCP. | 
 **estimate** | **object** | The POST /credits/estimate body that quotes it. | 

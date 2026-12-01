@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,6 +34,7 @@ class SingleEnrichmentResultRead(BaseModel):
     email: Optional[StrictStr] = None
     email_status: Optional[StrictStr] = None
     phone: Optional[StrictStr] = None
+    phone_type: Optional[StrictStr] = None
     linkedin_url: Optional[StrictStr] = None
     title: Optional[StrictStr] = None
     company: Optional[StrictStr] = None
@@ -42,7 +43,17 @@ class SingleEnrichmentResultRead(BaseModel):
     failure_kind: Optional[StrictStr] = None
     error: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["lead_id", "status", "full_name", "first_name", "last_name", "email", "email_status", "phone", "linkedin_url", "title", "company", "enrichment_type", "provider", "failure_kind", "error"]
+    __properties: ClassVar[List[str]] = ["lead_id", "status", "full_name", "first_name", "last_name", "email", "email_status", "phone", "phone_type", "linkedin_url", "title", "company", "enrichment_type", "provider", "failure_kind", "error"]
+
+    @field_validator('phone_type')
+    def phone_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mobile', 'direct', 'unknown']):
+            raise ValueError("must be one of enum values ('mobile', 'direct', 'unknown')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -120,6 +131,11 @@ class SingleEnrichmentResultRead(BaseModel):
         if self.phone is None and "phone" in self.model_fields_set:
             _dict['phone'] = None
 
+        # set to None if phone_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.phone_type is None and "phone_type" in self.model_fields_set:
+            _dict['phone_type'] = None
+
         # set to None if linkedin_url (nullable) is None
         # and model_fields_set contains the field
         if self.linkedin_url is None and "linkedin_url" in self.model_fields_set:
@@ -175,6 +191,7 @@ class SingleEnrichmentResultRead(BaseModel):
             "email": obj.get("email"),
             "email_status": obj.get("email_status"),
             "phone": obj.get("phone"),
+            "phone_type": obj.get("phone_type"),
             "linkedin_url": obj.get("linkedin_url"),
             "title": obj.get("title"),
             "company": obj.get("company"),

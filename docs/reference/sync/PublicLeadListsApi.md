@@ -41,6 +41,8 @@ so a retried add inserts exactly once. Requires the `lists:write` scope.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
 
+**Required scope:** `lists:write`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -72,7 +74,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
+    list_id = 'list_id_example' # str | The lead list's id.
     body = cleanlist_ai.Body() # Body | 
 
     try:
@@ -91,7 +93,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
+ **list_id** | **str**| The lead list&#39;s id. | 
  **body** | [**Body**](Body.md)|  | 
 
 ### Return type
@@ -118,7 +120,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -144,6 +146,8 @@ cap, but the cap is still enforced defensively (403 `list_cap_reached`).
 Pass an optional `folder_id` you own to file the new list on creation.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+
+**Required scope:** `lists:write`
 
 ### Example
 
@@ -221,7 +225,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -267,6 +271,8 @@ lead). Pass an `idempotency_key` to make retries safe.
 
 **📖 Docs:** https://docs.cleanlist.ai/guides/bulk-enrichment
 
+**Required scope:** `lists:write`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -298,7 +304,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
+    list_id = 'list_id_example' # str | The lead list's id.
     csv_import_request = cleanlist_ai.CsvImportRequest() # CsvImportRequest | 
 
     try:
@@ -317,7 +323,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
+ **list_id** | **str**| The lead list&#39;s id. | 
  **csv_import_request** | [**CsvImportRequest**](CsvImportRequest.md)|  | 
 
 ### Return type
@@ -344,7 +350,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -373,6 +379,8 @@ view the list gets 403 `list_not_editable`, and a protected list 403
 `list_protected`. Requires the `lists:write` scope.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+
+**Required scope:** `lists:delete`, `lists:write`
 
 ### Example
 
@@ -404,7 +412,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
+    list_id = 'list_id_example' # str | The lead list's id.
 
     try:
         # Delete a lead list
@@ -422,7 +430,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
+ **list_id** | **str**| The lead list&#39;s id. | 
 
 ### Return type
 
@@ -448,7 +456,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -467,6 +475,8 @@ already belong to ``list_id``) and imports them into that list. Take the
 Returns a ``workflow_id`` immediately; poll ``poll_url``
 (GET /lead-lists/{list_id}/find-people/status/{workflow_id}) until ``status``
 is terminal. Discovery is free; imports bill the standard per-new-lead cost.
+
+**Required scope:** `lists:write`
 
 ### Example
 
@@ -499,7 +509,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
+    list_id = 'list_id_example' # str | The lead list's id.
     find_people_request = cleanlist_ai.FindPeopleRequest() # FindPeopleRequest | 
 
     try:
@@ -518,7 +528,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
+ **list_id** | **str**| The lead list&#39;s id. | 
  **find_people_request** | [**FindPeopleRequest**](FindPeopleRequest.md)|  | 
 
 ### Return type
@@ -545,7 +555,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -561,6 +571,8 @@ Poll a find-people job started by
 ``status`` is terminal (``completed`` / ``failed`` / ``cancelled``).
 Cross-tenant workflow ids fail closed as 404. ``list_id`` is for path nesting;
 the lookup is by ``workflow_id`` + org.
+
+**Required scope:** `people:read`
 
 ### Example
 
@@ -592,8 +604,8 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
-    workflow_id = 'workflow_id_example' # str | 
+    list_id = 'list_id_example' # str | The lead list's id.
+    workflow_id = 'workflow_id_example' # str | workflow_id from POST /lead-lists/{list_id}/find-people.
 
     try:
         # Poll a find-people job
@@ -611,8 +623,8 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
- **workflow_id** | **str**|  | 
+ **list_id** | **str**| The lead list&#39;s id. | 
+ **workflow_id** | **str**| workflow_id from POST /lead-lists/{list_id}/find-people. | 
 
 ### Return type
 
@@ -638,7 +650,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -661,6 +673,8 @@ you — and 404s otherwise so private lists never leak. Requires the
 `lists:read` scope.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+
+**Required scope:** `lists:read`
 
 ### Example
 
@@ -692,7 +706,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
+    list_id = 'list_id_example' # str | The lead list's id.
 
     try:
         # Get a lead list
@@ -710,7 +724,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
+ **list_id** | **str**| The lead list&#39;s id. | 
 
 ### Return type
 
@@ -736,7 +750,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -762,6 +776,8 @@ follow-up `add_person_enrichments` can operate on these leads without
 re-passing lead_ids. Requires the `lists:read` scope.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+
+**Required scope:** `lists:read`
 
 ### Example
 
@@ -793,11 +809,11 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
-    limit = 100 # int |  (optional) (default to 100)
-    cursor = 'cursor_example' # str |  (optional)
-    snapshot_id = 'snapshot_id_example' # str |  (optional)
-    offset = 56 # int |  (optional)
+    list_id = 'list_id_example' # str | The lead list's id.
+    limit = 100 # int | Leads per page, 1-500. (optional) (default to 100)
+    cursor = 'cursor_example' # str | next_cursor from the previous page. (optional)
+    snapshot_id = 'snapshot_id_example' # str | snapshot_id from an earlier page; walk it with offset. (optional)
+    offset = 56 # int | Rows to skip in snapshot_id's frozen order. (optional)
 
     try:
         # List leads in a list
@@ -815,11 +831,11 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
- **limit** | **int**|  | [optional] [default to 100]
- **cursor** | **str**|  | [optional] 
- **snapshot_id** | **str**|  | [optional] 
- **offset** | **int**|  | [optional] 
+ **list_id** | **str**| The lead list&#39;s id. | 
+ **limit** | **int**| Leads per page, 1-500. | [optional] [default to 100]
+ **cursor** | **str**| next_cursor from the previous page. | [optional] 
+ **snapshot_id** | **str**| snapshot_id from an earlier page; walk it with offset. | [optional] 
+ **offset** | **int**| Rows to skip in snapshot_id&#39;s frozen order. | [optional] 
 
 ### Return type
 
@@ -845,7 +861,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -865,6 +881,8 @@ Pass `folder_id` to scope the page to one folder. Requires the
 `lists:read` scope.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+
+**Required scope:** `lists:read`
 
 ### Example
 
@@ -896,9 +914,9 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    folder_id = 'folder_id_example' # str |  (optional)
-    limit = 50 # int |  (optional) (default to 50)
-    cursor = 'cursor_example' # str |  (optional)
+    folder_id = 'folder_id_example' # str | Only lists in this folder (see GET /folders). (optional)
+    limit = 50 # int | Lists per page, 1-100. (optional) (default to 50)
+    cursor = 'cursor_example' # str | next_cursor from the previous page. (optional)
 
     try:
         # List lead lists
@@ -916,9 +934,9 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **folder_id** | **str**|  | [optional] 
- **limit** | **int**|  | [optional] [default to 50]
- **cursor** | **str**|  | [optional] 
+ **folder_id** | **str**| Only lists in this folder (see GET /folders). | [optional] 
+ **limit** | **int**| Lists per page, 1-100. | [optional] [default to 50]
+ **cursor** | **str**| next_cursor from the previous page. | [optional] 
 
 ### Return type
 
@@ -944,7 +962,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -966,6 +984,8 @@ Removing leads is free — no credits are refunded or charged. Requires the
 `lists:write` scope.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+
+**Required scope:** `lists:delete`, `lists:write`
 
 ### Example
 
@@ -998,7 +1018,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
+    list_id = 'list_id_example' # str | The lead list's id.
     remove_leads_request = cleanlist_ai.RemoveLeadsRequest() # RemoveLeadsRequest | 
 
     try:
@@ -1017,7 +1037,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
+ **list_id** | **str**| The lead list&#39;s id. | 
  **remove_leads_request** | [**RemoveLeadsRequest**](RemoveLeadsRequest.md)|  | 
 
 ### Return type
@@ -1044,7 +1064,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -1067,6 +1087,8 @@ At least one of `name`, `description`, or `folder_id` must be present;
 an empty body is a 422. Requires the `lists:write` scope.
 
 **📖 Docs:** https://docs.cleanlist.ai/api-reference/lead-lists · https://docs.cleanlist.ai/guides/managing-lists
+
+**Required scope:** `lists:write`
 
 ### Example
 
@@ -1099,7 +1121,7 @@ configuration = cleanlist_ai.Configuration(
 with cleanlist_ai.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.PublicLeadListsApi(api_client)
-    list_id = 'list_id_example' # str | 
+    list_id = 'list_id_example' # str | The lead list's id.
     public_lead_list_update = cleanlist_ai.PublicLeadListUpdate() # PublicLeadListUpdate | 
 
     try:
@@ -1118,7 +1140,7 @@ with cleanlist_ai.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **list_id** | **str**|  | 
+ **list_id** | **str**| The lead list&#39;s id. | 
  **public_lead_list_update** | [**PublicLeadListUpdate**](PublicLeadListUpdate.md)|  | 
 
 ### Return type
@@ -1145,7 +1167,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

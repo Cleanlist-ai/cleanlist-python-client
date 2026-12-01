@@ -1,0 +1,36 @@
+# DeleteFolderResponse
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**task_id** | **str** |  | [optional] 
+**timestamp_ms** | **int** |  | [optional] 
+**agent_instructions** | **str** |  | [optional] 
+**usage** | **str** |  | [optional] 
+**message** | **str** |  | [optional] 
+**folder_id** | **str** |  | 
+**deleted** | **bool** |  | 
+**lists_unfiled** | **int** | Lists that were in the folder and are now unfiled. | 
+
+## Example
+
+```python
+from cleanlist_ai.models.delete_folder_response import DeleteFolderResponse
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of DeleteFolderResponse from a JSON string
+delete_folder_response_instance = DeleteFolderResponse.from_json(json)
+# print the JSON string representation of the object
+print(DeleteFolderResponse.to_json())
+
+# convert the object into a dict
+delete_folder_response_dict = delete_folder_response_instance.to_dict()
+# create an instance of DeleteFolderResponse from a dict
+delete_folder_response_from_dict = DeleteFolderResponse.from_dict(delete_folder_response_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

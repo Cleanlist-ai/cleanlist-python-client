@@ -507,7 +507,7 @@ except ApiException as e:
     print(f"API error {e.status}: {e.body}")
 ```
 
-Validation errors (HTTP 422) come back as `HTTPValidationError` in `e.data`.
+Validation errors (HTTP 422) come back as a `PublicApiError` envelope in `e.data`, like every other error status.
 
 ## Pagination
 

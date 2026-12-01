@@ -25,7 +25,7 @@ from typing_extensions import Self
 
 class PublicApiError(BaseModel):
     """
-    Canonical Cleanlist public API error envelope.
+    Canonical CluGTM public API error envelope.
     """ # noqa: E501
     error: PublicApiErrorPayload
     __properties: ClassVar[List[str]] = ["error"]

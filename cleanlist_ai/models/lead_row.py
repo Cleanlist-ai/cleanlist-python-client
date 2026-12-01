@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,6 +32,7 @@ class LeadRow(BaseModel):
     full_name: Optional[StrictStr] = None
     email: Optional[StrictStr] = None
     phone: Optional[StrictStr] = None
+    phone_type: Optional[StrictStr] = None
     title: Optional[StrictStr] = None
     company: Optional[StrictStr] = None
     company_id: Optional[StrictStr] = None
@@ -39,7 +40,17 @@ class LeadRow(BaseModel):
     location: Optional[StrictStr] = None
     linkedin_url: Optional[StrictStr] = None
     provider: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["lead_id", "first_name", "last_name", "full_name", "email", "phone", "title", "company", "company_id", "domain", "location", "linkedin_url", "provider"]
+    __properties: ClassVar[List[str]] = ["lead_id", "first_name", "last_name", "full_name", "email", "phone", "phone_type", "title", "company", "company_id", "domain", "location", "linkedin_url", "provider"]
+
+    @field_validator('phone_type')
+    def phone_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['mobile', 'direct', 'unknown']):
+            raise ValueError("must be one of enum values ('mobile', 'direct', 'unknown')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -105,6 +116,11 @@ class LeadRow(BaseModel):
         if self.phone is None and "phone" in self.model_fields_set:
             _dict['phone'] = None
 
+        # set to None if phone_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.phone_type is None and "phone_type" in self.model_fields_set:
+            _dict['phone_type'] = None
+
         # set to None if title (nullable) is None
         # and model_fields_set contains the field
         if self.title is None and "title" in self.model_fields_set:
@@ -158,6 +174,7 @@ class LeadRow(BaseModel):
             "full_name": obj.get("full_name"),
             "email": obj.get("email"),
             "phone": obj.get("phone"),
+            "phone_type": obj.get("phone_type"),
             "title": obj.get("title"),
             "company": obj.get("company"),
             "company_id": obj.get("company_id"),

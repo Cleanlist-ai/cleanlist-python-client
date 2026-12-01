@@ -22,6 +22,7 @@ __all__ = [
     "PublicActionsApi",
     "PublicEnrichmentApi",
     "PublicExportApi",
+    "PublicFoldersApi",
     "PublicGTMAgentsApi",
     "PublicGTMTasksApi",
     "PublicInboxApi",
@@ -59,17 +60,22 @@ __all__ = [
     "BulkContactResult",
     "BuyingCommitteeBody",
     "Card",
+    "ChangePreview",
+    "ChangePreviewDetails",
     "CohortSummary",
+    "CompaniesByTechnologyResult",
     "CompaniesFindStartResponse",
     "CompaniesFindStatusResponse",
     "CompanyRecord",
     "CompanySearchCriteria",
     "CompanySignalsRequest",
+    "CompanySignalsResult",
     "CompileRequest",
     "CompileResponse",
     "ConfirmCall",
     "ConfirmResult",
     "ConnectionDto",
+    "CreateFolderRequest",
     "CreateGtmAgentBody",
     "CreateListRequest",
     "CreateTaskBody",
@@ -82,6 +88,7 @@ __all__ = [
     "CsvImportResponse",
     "CurrentRoleEvidence",
     "DailySummaryDto",
+    "DeleteFolderResponse",
     "DeleteListResponse",
     "DeletedWebhook",
     "DeliveryDataDto",
@@ -105,17 +112,25 @@ __all__ = [
     "FindPeopleRequest",
     "FindPeopleResponse",
     "FindPeopleStatusResponse",
+    "FolderDetailResponse",
+    "FolderRecord",
+    "FoldersPageResponse",
     "FrontierEntryDto",
     "GeoRadius",
     "Group",
     "GtmAgentStatusBody",
-    "HTTPValidationError",
+    "GtmTask",
+    "InboxThread",
     "JobChangeCheckRequest",
+    "JobChangeCheckResult",
+    "JobChangesList",
+    "JobPostingsSearchResult",
     "JobSearchRequest",
     "KnowledgeDto",
     "LeadRow",
     "LeadsPageResponse",
     "LimitsDto",
+    "LinkedInPostSearchResult",
     "ListDetailResponse",
     "ListSmartAgentsResponse",
     "ListSummary",
@@ -140,6 +155,7 @@ __all__ = [
     "PlayGapDto",
     "PlayInput",
     "PostEngagersBody",
+    "PostEngagersResult",
     "PostSearchBody",
     "PresentationLink",
     "PublicApiError",
@@ -152,6 +168,9 @@ __all__ = [
     "ReplyBody",
     "RequestLogRow",
     "RequestLogsResponse",
+    "Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost",
+    "Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch",
+    "Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch",
     "ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost",
     "ResponseRunPlayApiV2PlaysPlaybookIdRunsPost",
     "ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost",
@@ -174,12 +193,12 @@ __all__ = [
     "SuggestedAction",
     "TechnologyBody",
     "TriggerDto",
+    "UpdateFolderRequest",
     "UpdateTaskBody",
     "UpdateThreadBody",
     "UsageGroupRow",
     "UsageReportResponse",
-    "ValidationError",
-    "ValidationErrorLocInner",
+    "WebhookDelivery",
     "WebhookRecord",
     "WebhooksResponse",
     "WhoamiResponse",
@@ -192,6 +211,7 @@ from cleanlist_ai.aio.api.public_accounts_data_api import PublicAccountsDataApi 
 from cleanlist_ai.aio.api.public_actions_api import PublicActionsApi as PublicActionsApi
 from cleanlist_ai.aio.api.public_enrichment_api import PublicEnrichmentApi as PublicEnrichmentApi
 from cleanlist_ai.aio.api.public_export_api import PublicExportApi as PublicExportApi
+from cleanlist_ai.aio.api.public_folders_api import PublicFoldersApi as PublicFoldersApi
 from cleanlist_ai.aio.api.public_gtm_agents_api import PublicGTMAgentsApi as PublicGTMAgentsApi
 from cleanlist_ai.aio.api.public_gtm_tasks_api import PublicGTMTasksApi as PublicGTMTasksApi
 from cleanlist_ai.aio.api.public_inbox_api import PublicInboxApi as PublicInboxApi
@@ -233,17 +253,22 @@ from cleanlist_ai.aio.models.built_from_dto import BuiltFromDto as BuiltFromDto
 from cleanlist_ai.aio.models.bulk_contact_result import BulkContactResult as BulkContactResult
 from cleanlist_ai.aio.models.buying_committee_body import BuyingCommitteeBody as BuyingCommitteeBody
 from cleanlist_ai.aio.models.card import Card as Card
+from cleanlist_ai.aio.models.change_preview import ChangePreview as ChangePreview
+from cleanlist_ai.aio.models.change_preview_details import ChangePreviewDetails as ChangePreviewDetails
 from cleanlist_ai.aio.models.cohort_summary import CohortSummary as CohortSummary
+from cleanlist_ai.aio.models.companies_by_technology_result import CompaniesByTechnologyResult as CompaniesByTechnologyResult
 from cleanlist_ai.aio.models.companies_find_start_response import CompaniesFindStartResponse as CompaniesFindStartResponse
 from cleanlist_ai.aio.models.companies_find_status_response import CompaniesFindStatusResponse as CompaniesFindStatusResponse
 from cleanlist_ai.aio.models.company_record import CompanyRecord as CompanyRecord
 from cleanlist_ai.aio.models.company_search_criteria import CompanySearchCriteria as CompanySearchCriteria
 from cleanlist_ai.aio.models.company_signals_request import CompanySignalsRequest as CompanySignalsRequest
+from cleanlist_ai.aio.models.company_signals_result import CompanySignalsResult as CompanySignalsResult
 from cleanlist_ai.aio.models.compile_request import CompileRequest as CompileRequest
 from cleanlist_ai.aio.models.compile_response import CompileResponse as CompileResponse
 from cleanlist_ai.aio.models.confirm_call import ConfirmCall as ConfirmCall
 from cleanlist_ai.aio.models.confirm_result import ConfirmResult as ConfirmResult
 from cleanlist_ai.aio.models.connection_dto import ConnectionDto as ConnectionDto
+from cleanlist_ai.aio.models.create_folder_request import CreateFolderRequest as CreateFolderRequest
 from cleanlist_ai.aio.models.create_gtm_agent_body import CreateGtmAgentBody as CreateGtmAgentBody
 from cleanlist_ai.aio.models.create_list_request import CreateListRequest as CreateListRequest
 from cleanlist_ai.aio.models.create_task_body import CreateTaskBody as CreateTaskBody
@@ -256,6 +281,7 @@ from cleanlist_ai.aio.models.csv_import_request import CsvImportRequest as CsvIm
 from cleanlist_ai.aio.models.csv_import_response import CsvImportResponse as CsvImportResponse
 from cleanlist_ai.aio.models.current_role_evidence import CurrentRoleEvidence as CurrentRoleEvidence
 from cleanlist_ai.aio.models.daily_summary_dto import DailySummaryDto as DailySummaryDto
+from cleanlist_ai.aio.models.delete_folder_response import DeleteFolderResponse as DeleteFolderResponse
 from cleanlist_ai.aio.models.delete_list_response import DeleteListResponse as DeleteListResponse
 from cleanlist_ai.aio.models.deleted_webhook import DeletedWebhook as DeletedWebhook
 from cleanlist_ai.aio.models.delivery_data_dto import DeliveryDataDto as DeliveryDataDto
@@ -279,17 +305,25 @@ from cleanlist_ai.aio.models.filter_option import FilterOption as FilterOption
 from cleanlist_ai.aio.models.find_people_request import FindPeopleRequest as FindPeopleRequest
 from cleanlist_ai.aio.models.find_people_response import FindPeopleResponse as FindPeopleResponse
 from cleanlist_ai.aio.models.find_people_status_response import FindPeopleStatusResponse as FindPeopleStatusResponse
+from cleanlist_ai.aio.models.folder_detail_response import FolderDetailResponse as FolderDetailResponse
+from cleanlist_ai.aio.models.folder_record import FolderRecord as FolderRecord
+from cleanlist_ai.aio.models.folders_page_response import FoldersPageResponse as FoldersPageResponse
 from cleanlist_ai.aio.models.frontier_entry_dto import FrontierEntryDto as FrontierEntryDto
 from cleanlist_ai.aio.models.geo_radius import GeoRadius as GeoRadius
 from cleanlist_ai.aio.models.group import Group as Group
 from cleanlist_ai.aio.models.gtm_agent_status_body import GtmAgentStatusBody as GtmAgentStatusBody
-from cleanlist_ai.aio.models.http_validation_error import HTTPValidationError as HTTPValidationError
+from cleanlist_ai.aio.models.gtm_task import GtmTask as GtmTask
+from cleanlist_ai.aio.models.inbox_thread import InboxThread as InboxThread
 from cleanlist_ai.aio.models.job_change_check_request import JobChangeCheckRequest as JobChangeCheckRequest
+from cleanlist_ai.aio.models.job_change_check_result import JobChangeCheckResult as JobChangeCheckResult
+from cleanlist_ai.aio.models.job_changes_list import JobChangesList as JobChangesList
+from cleanlist_ai.aio.models.job_postings_search_result import JobPostingsSearchResult as JobPostingsSearchResult
 from cleanlist_ai.aio.models.job_search_request import JobSearchRequest as JobSearchRequest
 from cleanlist_ai.aio.models.knowledge_dto import KnowledgeDto as KnowledgeDto
 from cleanlist_ai.aio.models.lead_row import LeadRow as LeadRow
 from cleanlist_ai.aio.models.leads_page_response import LeadsPageResponse as LeadsPageResponse
 from cleanlist_ai.aio.models.limits_dto import LimitsDto as LimitsDto
+from cleanlist_ai.aio.models.linked_in_post_search_result import LinkedInPostSearchResult as LinkedInPostSearchResult
 from cleanlist_ai.aio.models.list_detail_response import ListDetailResponse as ListDetailResponse
 from cleanlist_ai.aio.models.list_smart_agents_response import ListSmartAgentsResponse as ListSmartAgentsResponse
 from cleanlist_ai.aio.models.list_summary import ListSummary as ListSummary
@@ -314,6 +348,7 @@ from cleanlist_ai.aio.models.play_event_dto import PlayEventDto as PlayEventDto
 from cleanlist_ai.aio.models.play_gap_dto import PlayGapDto as PlayGapDto
 from cleanlist_ai.aio.models.play_input import PlayInput as PlayInput
 from cleanlist_ai.aio.models.post_engagers_body import PostEngagersBody as PostEngagersBody
+from cleanlist_ai.aio.models.post_engagers_result import PostEngagersResult as PostEngagersResult
 from cleanlist_ai.aio.models.post_search_body import PostSearchBody as PostSearchBody
 from cleanlist_ai.aio.models.presentation_link import PresentationLink as PresentationLink
 from cleanlist_ai.aio.models.public_api_error import PublicApiError as PublicApiError
@@ -326,6 +361,9 @@ from cleanlist_ai.aio.models.remove_leads_response import RemoveLeadsResponse as
 from cleanlist_ai.aio.models.reply_body import ReplyBody as ReplyBody
 from cleanlist_ai.aio.models.request_log_row import RequestLogRow as RequestLogRow
 from cleanlist_ai.aio.models.request_logs_response import RequestLogsResponse as RequestLogsResponse
+from cleanlist_ai.aio.models.response200_reply_in_inbox_thread_api_v2_inbox_threads_thread_id_reply_post import Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost as Response200ReplyInInboxThreadApiV2InboxThreadsThreadIdReplyPost
+from cleanlist_ai.aio.models.response200_update_gtm_task_api_v2_gtm_tasks_task_id_patch import Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch as Response200UpdateGtmTaskApiV2GtmTasksTaskIdPatch
+from cleanlist_ai.aio.models.response200_update_inbox_thread_api_v2_inbox_threads_thread_id_patch import Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch as Response200UpdateInboxThreadApiV2InboxThreadsThreadIdPatch
 from cleanlist_ai.aio.models.response_run_gtm_agent_api_v2_gtm_agents_agent_id_runs_post import ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost as ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost
 from cleanlist_ai.aio.models.response_run_play_api_v2_plays_playbook_id_runs_post import ResponseRunPlayApiV2PlaysPlaybookIdRunsPost as ResponseRunPlayApiV2PlaysPlaybookIdRunsPost
 from cleanlist_ai.aio.models.response_set_gtm_agent_status_api_v2_gtm_agents_agent_id_status_post import ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost as ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost
@@ -348,12 +386,12 @@ from cleanlist_ai.aio.models.smart_agent_run import SmartAgentRun as SmartAgentR
 from cleanlist_ai.aio.models.suggested_action import SuggestedAction as SuggestedAction
 from cleanlist_ai.aio.models.technology_body import TechnologyBody as TechnologyBody
 from cleanlist_ai.aio.models.trigger_dto import TriggerDto as TriggerDto
+from cleanlist_ai.aio.models.update_folder_request import UpdateFolderRequest as UpdateFolderRequest
 from cleanlist_ai.aio.models.update_task_body import UpdateTaskBody as UpdateTaskBody
 from cleanlist_ai.aio.models.update_thread_body import UpdateThreadBody as UpdateThreadBody
 from cleanlist_ai.aio.models.usage_group_row import UsageGroupRow as UsageGroupRow
 from cleanlist_ai.aio.models.usage_report_response import UsageReportResponse as UsageReportResponse
-from cleanlist_ai.aio.models.validation_error import ValidationError as ValidationError
-from cleanlist_ai.aio.models.validation_error_loc_inner import ValidationErrorLocInner as ValidationErrorLocInner
+from cleanlist_ai.aio.models.webhook_delivery import WebhookDelivery as WebhookDelivery
 from cleanlist_ai.aio.models.webhook_record import WebhookRecord as WebhookRecord
 from cleanlist_ai.aio.models.webhooks_response import WebhooksResponse as WebhooksResponse
 from cleanlist_ai.aio.models.whoami_response import WhoamiResponse as WhoamiResponse

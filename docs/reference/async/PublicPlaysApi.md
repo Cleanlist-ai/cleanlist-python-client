@@ -16,6 +16,8 @@ Get Play Event
 
 A record a play run admitted: whether a run took it yet, and which.
 
+**Required scope:** `smart_agents:read`
+
 ### Example
 
 * Bearer Authentication (HTTPBearer):
@@ -46,8 +48,8 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicPlaysApi(api_client)
-    playbook_id = 'playbook_id_example' # str | 
-    event_id = 'event_id_example' # str | 
+    playbook_id = 'playbook_id_example' # str | The play's id, from GET /plays.
+    event_id = 'event_id_example' # str | The event id a play run returned.
 
     try:
         # Get Play Event
@@ -65,8 +67,8 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **playbook_id** | **str**|  | 
- **event_id** | **str**|  | 
+ **playbook_id** | **str**| The play&#39;s id, from GET /plays. | 
+ **event_id** | **str**| The event id a play run returned. | 
 
 ### Return type
 
@@ -92,7 +94,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 
@@ -105,6 +107,8 @@ List Plays
 
 This organization's agent plays, each with the inputs its webhook
 trigger reads. A play without one has no inputs.
+
+**Required scope:** `smart_agents:read`
 
 ### Example
 
@@ -175,7 +179,7 @@ This endpoint does not need any parameter.
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 **422** | Request failed validation. |  -  |
@@ -190,6 +194,8 @@ Run Play
 Run the play on one record made of ``inputs``, as its webhook would: a
 preview without ``commit``, and with it a quote and the approval the
 play needs.
+
+**Required scope:** `smart_agents:write`
 
 ### Example
 
@@ -222,9 +228,9 @@ configuration = cleanlist_ai.aio.Configuration(
 async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = cleanlist_ai.aio.PublicPlaysApi(api_client)
-    playbook_id = 'playbook_id_example' # str | 
+    playbook_id = 'playbook_id_example' # str | The play's id, from GET /plays.
     run_play_body = cleanlist_ai.aio.RunPlayBody() # RunPlayBody | 
-    x_confirm_channel = 'x_confirm_channel_example' # str |  (optional)
+    x_confirm_channel = 'x_confirm_channel_example' # str | Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. (optional)
 
     try:
         # Run Play
@@ -242,9 +248,9 @@ async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **playbook_id** | **str**|  | 
+ **playbook_id** | **str**| The play&#39;s id, from GET /plays. | 
  **run_play_body** | [**RunPlayBody**](RunPlayBody.md)|  | 
- **x_confirm_channel** | **str**|  | [optional] 
+ **x_confirm_channel** | **str**| Only for the CluGTM MCP: &#x60;elicitation&#x60; once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it. | [optional] 
 
 ### Return type
 
@@ -270,7 +276,7 @@ Name | Type | Description  | Notes
 **403** | Permission denied or feature not enabled. |  -  |
 **404** | Resource not found. |  -  |
 **409** | Resource conflict. |  -  |
-**429** | Rate limited. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
 

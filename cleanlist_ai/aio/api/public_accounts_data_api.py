@@ -58,7 +58,7 @@ class PublicAccountsDataApi:
     ) -> object:
         """Buying Committee
 
-        The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+        The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** `people:read`
 
         :param buying_committee_body: (required)
         :type buying_committee_body: BuyingCommitteeBody
@@ -134,7 +134,7 @@ class PublicAccountsDataApi:
     ) -> ApiResponse[object]:
         """Buying Committee
 
-        The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+        The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** `people:read`
 
         :param buying_committee_body: (required)
         :type buying_committee_body: BuyingCommitteeBody
@@ -210,7 +210,7 @@ class PublicAccountsDataApi:
     ) -> RESTResponseType:
         """Buying Committee
 
-        The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.
+        The people in each role group at one company, marked when the connected CRM has them. Not saved; one search on metered plans.  **Required scope:** `people:read`
 
         :param buying_committee_body: (required)
         :type buying_committee_body: BuyingCommitteeBody
@@ -343,10 +343,10 @@ class PublicAccountsDataApi:
     @validate_call
     async def list_meetings(
         self,
-        since: Optional[Annotated[str, Field(strict=True, max_length=40)]] = None,
-        account_domain: Optional[Annotated[str, Field(strict=True, max_length=320)]] = None,
-        person_email: Optional[Annotated[str, Field(strict=True, max_length=320)]] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=40)]], Field(description="An ISO time or a day; default 30 days ago.")] = None,
+        account_domain: Annotated[Optional[Annotated[str, Field(strict=True, max_length=320)]], Field(description="Only calls with this account's domain.")] = None,
+        person_email: Annotated[Optional[Annotated[str, Field(strict=True, max_length=320)]], Field(description="Only calls this person attended.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most calls to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -362,15 +362,15 @@ class PublicAccountsDataApi:
     ) -> object:
         """List Meetings
 
-        Synced calls newest first (default: the last 30 days).
+        Synced calls newest first (default: the last 30 days).  **Required scope:** `crm:read`
 
-        :param since:
+        :param since: An ISO time or a day; default 30 days ago.
         :type since: str
-        :param account_domain:
+        :param account_domain: Only calls with this account's domain.
         :type account_domain: str
-        :param person_email:
+        :param person_email: Only calls this person attended.
         :type person_email: str
-        :param limit:
+        :param limit: Most calls to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -431,10 +431,10 @@ class PublicAccountsDataApi:
     @validate_call
     async def list_meetings_with_http_info(
         self,
-        since: Optional[Annotated[str, Field(strict=True, max_length=40)]] = None,
-        account_domain: Optional[Annotated[str, Field(strict=True, max_length=320)]] = None,
-        person_email: Optional[Annotated[str, Field(strict=True, max_length=320)]] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=40)]], Field(description="An ISO time or a day; default 30 days ago.")] = None,
+        account_domain: Annotated[Optional[Annotated[str, Field(strict=True, max_length=320)]], Field(description="Only calls with this account's domain.")] = None,
+        person_email: Annotated[Optional[Annotated[str, Field(strict=True, max_length=320)]], Field(description="Only calls this person attended.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most calls to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -450,15 +450,15 @@ class PublicAccountsDataApi:
     ) -> ApiResponse[object]:
         """List Meetings
 
-        Synced calls newest first (default: the last 30 days).
+        Synced calls newest first (default: the last 30 days).  **Required scope:** `crm:read`
 
-        :param since:
+        :param since: An ISO time or a day; default 30 days ago.
         :type since: str
-        :param account_domain:
+        :param account_domain: Only calls with this account's domain.
         :type account_domain: str
-        :param person_email:
+        :param person_email: Only calls this person attended.
         :type person_email: str
-        :param limit:
+        :param limit: Most calls to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -519,10 +519,10 @@ class PublicAccountsDataApi:
     @validate_call
     async def list_meetings_without_preload_content(
         self,
-        since: Optional[Annotated[str, Field(strict=True, max_length=40)]] = None,
-        account_domain: Optional[Annotated[str, Field(strict=True, max_length=320)]] = None,
-        person_email: Optional[Annotated[str, Field(strict=True, max_length=320)]] = None,
-        limit: Optional[Annotated[int, Field(le=100, strict=True, ge=1)]] = None,
+        since: Annotated[Optional[Annotated[str, Field(strict=True, max_length=40)]], Field(description="An ISO time or a day; default 30 days ago.")] = None,
+        account_domain: Annotated[Optional[Annotated[str, Field(strict=True, max_length=320)]], Field(description="Only calls with this account's domain.")] = None,
+        person_email: Annotated[Optional[Annotated[str, Field(strict=True, max_length=320)]], Field(description="Only calls this person attended.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=100, strict=True, ge=1)]], Field(description="Most calls to return.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -538,15 +538,15 @@ class PublicAccountsDataApi:
     ) -> RESTResponseType:
         """List Meetings
 
-        Synced calls newest first (default: the last 30 days).
+        Synced calls newest first (default: the last 30 days).  **Required scope:** `crm:read`
 
-        :param since:
+        :param since: An ISO time or a day; default 30 days ago.
         :type since: str
-        :param account_domain:
+        :param account_domain: Only calls with this account's domain.
         :type account_domain: str
-        :param person_email:
+        :param person_email: Only calls this person attended.
         :type person_email: str
-        :param limit:
+        :param limit: Most calls to return.
         :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -684,7 +684,7 @@ class PublicAccountsDataApi:
     @validate_call
     async def org_structure(
         self,
-        company: Annotated[str, Field(min_length=1, strict=True, max_length=320)],
+        company: Annotated[str, Field(min_length=1, strict=True, max_length=320, description="The company's name or domain.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -700,9 +700,9 @@ class PublicAccountsDataApi:
     ) -> object:
         """Org Structure
 
-        A company's leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
+        A company's leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** `people:read`
 
-        :param company: (required)
+        :param company: The company's name or domain. (required)
         :type company: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -760,7 +760,7 @@ class PublicAccountsDataApi:
     @validate_call
     async def org_structure_with_http_info(
         self,
-        company: Annotated[str, Field(min_length=1, strict=True, max_length=320)],
+        company: Annotated[str, Field(min_length=1, strict=True, max_length=320, description="The company's name or domain.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -776,9 +776,9 @@ class PublicAccountsDataApi:
     ) -> ApiResponse[object]:
         """Org Structure
 
-        A company's leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
+        A company's leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** `people:read`
 
-        :param company: (required)
+        :param company: The company's name or domain. (required)
         :type company: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -836,7 +836,7 @@ class PublicAccountsDataApi:
     @validate_call
     async def org_structure_without_preload_content(
         self,
-        company: Annotated[str, Field(min_length=1, strict=True, max_length=320)],
+        company: Annotated[str, Field(min_length=1, strict=True, max_length=320, description="The company's name or domain.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -852,9 +852,9 @@ class PublicAccountsDataApi:
     ) -> RESTResponseType:
         """Org Structure
 
-        A company's leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.
+        A company's leaders, Owner / Partner down to Manager, by tier and department (up to 25 people). One search on metered plans.  **Required scope:** `people:read`
 
-        :param company: (required)
+        :param company: The company's name or domain. (required)
         :type company: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -974,8 +974,8 @@ class PublicAccountsDataApi:
     @validate_call
     async def read_meeting(
         self,
-        meeting_id: StrictStr,
-        transcript: Optional[StrictBool] = None,
+        meeting_id: Annotated[StrictStr, Field(description="The call's id, from GET /meetings.")],
+        transcript: Annotated[Optional[StrictBool], Field(description="Include the transcript (Fireflies and Fathom calls).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -991,11 +991,11 @@ class PublicAccountsDataApi:
     ) -> object:
         """Read Meeting
 
-        One call's summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).
+        One call's summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).  **Required scope:** `crm:read`
 
-        :param meeting_id: (required)
+        :param meeting_id: The call's id, from GET /meetings. (required)
         :type meeting_id: str
-        :param transcript:
+        :param transcript: Include the transcript (Fireflies and Fathom calls).
         :type transcript: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1054,8 +1054,8 @@ class PublicAccountsDataApi:
     @validate_call
     async def read_meeting_with_http_info(
         self,
-        meeting_id: StrictStr,
-        transcript: Optional[StrictBool] = None,
+        meeting_id: Annotated[StrictStr, Field(description="The call's id, from GET /meetings.")],
+        transcript: Annotated[Optional[StrictBool], Field(description="Include the transcript (Fireflies and Fathom calls).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1071,11 +1071,11 @@ class PublicAccountsDataApi:
     ) -> ApiResponse[object]:
         """Read Meeting
 
-        One call's summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).
+        One call's summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).  **Required scope:** `crm:read`
 
-        :param meeting_id: (required)
+        :param meeting_id: The call's id, from GET /meetings. (required)
         :type meeting_id: str
-        :param transcript:
+        :param transcript: Include the transcript (Fireflies and Fathom calls).
         :type transcript: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1134,8 +1134,8 @@ class PublicAccountsDataApi:
     @validate_call
     async def read_meeting_without_preload_content(
         self,
-        meeting_id: StrictStr,
-        transcript: Optional[StrictBool] = None,
+        meeting_id: Annotated[StrictStr, Field(description="The call's id, from GET /meetings.")],
+        transcript: Annotated[Optional[StrictBool], Field(description="Include the transcript (Fireflies and Fathom calls).")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1151,11 +1151,11 @@ class PublicAccountsDataApi:
     ) -> RESTResponseType:
         """Read Meeting
 
-        One call's summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).
+        One call's summary, action items and attendees; the transcript too with ``transcript=true`` (Fireflies and Fathom).  **Required scope:** `crm:read`
 
-        :param meeting_id: (required)
+        :param meeting_id: The call's id, from GET /meetings. (required)
         :type meeting_id: str
-        :param transcript:
+        :param transcript: Include the transcript (Fireflies and Fathom calls).
         :type transcript: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

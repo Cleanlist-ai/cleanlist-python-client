@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **key_id** | **str** | Opaque id of the API key row (safe to display and reference). | 
-**key_prefix** | **str** | Non-secret leading segment of the key, used for at-a-glance identification. Cleanlist keys are &#x60;clapi_&#x60;. | 
+**key_prefix** | **str** | Non-secret leading segment of the key, used for at-a-glance identification. CluGTM keys are &#x60;clapi_&#x60;. | 
 **key_last4** | **str** | Last 4 characters of the key for disambiguation. The full secret is never returned by this endpoint. | 
 **name** | **str** |  | [optional] 
 **scopes** | **List[Optional[str]]** | Permission scopes carried by this key. Scopes are granted per-USER today, so every key the caller owns shares the caller&#39;s scopes. | 

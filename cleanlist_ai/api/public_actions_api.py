@@ -16,7 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import StrictStr
+from pydantic import Field, StrictStr
+from typing_extensions import Annotated
 from cleanlist_ai.models.action_call import ActionCall
 from cleanlist_ai.models.action_result import ActionResult
 from cleanlist_ai.models.confirm_call import ConfirmCall
@@ -44,7 +45,7 @@ class PublicActionsApi:
     @validate_call
     def call_action(
         self,
-        name: StrictStr,
+        name: Annotated[StrictStr, Field(description="The action's name, from GET /actions.")],
         action_call: ActionCall,
         _request_timeout: Union[
             None,
@@ -61,8 +62,9 @@ class PublicActionsApi:
     ) -> ActionResult:
         """Call an action
 
+        Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send `commit: true` to confirm in the same call, under the same rules).
 
-        :param name: (required)
+        :param name: The action's name, from GET /actions. (required)
         :type name: str
         :param action_call: (required)
         :type action_call: ActionCall
@@ -123,7 +125,7 @@ class PublicActionsApi:
     @validate_call
     def call_action_with_http_info(
         self,
-        name: StrictStr,
+        name: Annotated[StrictStr, Field(description="The action's name, from GET /actions.")],
         action_call: ActionCall,
         _request_timeout: Union[
             None,
@@ -140,8 +142,9 @@ class PublicActionsApi:
     ) -> ApiResponse[ActionResult]:
         """Call an action
 
+        Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send `commit: true` to confirm in the same call, under the same rules).
 
-        :param name: (required)
+        :param name: The action's name, from GET /actions. (required)
         :type name: str
         :param action_call: (required)
         :type action_call: ActionCall
@@ -202,7 +205,7 @@ class PublicActionsApi:
     @validate_call
     def call_action_without_preload_content(
         self,
-        name: StrictStr,
+        name: Annotated[StrictStr, Field(description="The action's name, from GET /actions.")],
         action_call: ActionCall,
         _request_timeout: Union[
             None,
@@ -219,8 +222,9 @@ class PublicActionsApi:
     ) -> RESTResponseType:
         """Call an action
 
+        Run one action by name. A read or write answers with its result; an action that sends, writes to a CRM, deletes or spends answers with an approval card, which POST /actions/confirm runs once (or send `commit: true` to confirm in the same call, under the same rules).
 
-        :param name: (required)
+        :param name: The action's name, from GET /actions. (required)
         :type name: str
         :param action_call: (required)
         :type action_call: ActionCall
@@ -673,6 +677,7 @@ class PublicActionsApi:
     ) -> Manifest:
         """List actions
 
+        The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -744,6 +749,7 @@ class PublicActionsApi:
     ) -> ApiResponse[Manifest]:
         """List actions
 
+        The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -815,6 +821,7 @@ class PublicActionsApi:
     ) -> RESTResponseType:
         """List actions
 
+        The actions this credential can call, after its scope and plan checks, each with its description and input schema, and the groups they fall in.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

@@ -67,7 +67,7 @@ class PublicGTMAgentsApi:
     ) -> AgentDto:
         """Create Gtm Agent
 
-        A draft agent, off, with no play, owned by the caller, with any settings.
+        A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** `smart_agents:write`
 
         :param create_gtm_agent_body: (required)
         :type create_gtm_agent_body: CreateGtmAgentBody
@@ -143,7 +143,7 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[AgentDto]:
         """Create Gtm Agent
 
-        A draft agent, off, with no play, owned by the caller, with any settings.
+        A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** `smart_agents:write`
 
         :param create_gtm_agent_body: (required)
         :type create_gtm_agent_body: CreateGtmAgentBody
@@ -219,7 +219,7 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """Create Gtm Agent
 
-        A draft agent, off, with no play, owned by the caller, with any settings.
+        A draft agent, off, with no play, owned by the caller, with any settings.  **Required scope:** `smart_agents:write`
 
         :param create_gtm_agent_body: (required)
         :type create_gtm_agent_body: CreateGtmAgentBody
@@ -352,7 +352,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def get_gtm_agent(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -368,9 +368,9 @@ class PublicGTMAgentsApi:
     ) -> AgentDto:
         """Get Gtm Agent
 
-        One agent, with its plays and status.
+        One agent, with its plays and status.  **Required scope:** `smart_agents:read`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -428,7 +428,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def get_gtm_agent_with_http_info(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -444,9 +444,9 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[AgentDto]:
         """Get Gtm Agent
 
-        One agent, with its plays and status.
+        One agent, with its plays and status.  **Required scope:** `smart_agents:read`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -504,7 +504,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def get_gtm_agent_without_preload_content(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -520,9 +520,9 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """Get Gtm Agent
 
-        One agent, with its plays and status.
+        One agent, with its plays and status.  **Required scope:** `smart_agents:read`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -640,7 +640,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def get_gtm_run(
         self,
-        run_id: StrictStr,
+        run_id: Annotated[StrictStr, Field(description="The run's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -656,9 +656,9 @@ class PublicGTMAgentsApi:
     ) -> RunDetailDto:
         """Get Gtm Run
 
-        One run: its status, counts and per-step stats.
+        One run: its status, counts and per-step stats.  **Required scope:** `smart_agents:read`
 
-        :param run_id: (required)
+        :param run_id: The run's id. (required)
         :type run_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -716,7 +716,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def get_gtm_run_with_http_info(
         self,
-        run_id: StrictStr,
+        run_id: Annotated[StrictStr, Field(description="The run's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -732,9 +732,9 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[RunDetailDto]:
         """Get Gtm Run
 
-        One run: its status, counts and per-step stats.
+        One run: its status, counts and per-step stats.  **Required scope:** `smart_agents:read`
 
-        :param run_id: (required)
+        :param run_id: The run's id. (required)
         :type run_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -792,7 +792,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def get_gtm_run_without_preload_content(
         self,
-        run_id: StrictStr,
+        run_id: Annotated[StrictStr, Field(description="The run's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -808,9 +808,9 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """Get Gtm Run
 
-        One run: its status, counts and per-step stats.
+        One run: its status, counts and per-step stats.  **Required scope:** `smart_agents:read`
 
-        :param run_id: (required)
+        :param run_id: The run's id. (required)
         :type run_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -928,7 +928,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def list_gtm_agent_runs(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -944,9 +944,9 @@ class PublicGTMAgentsApi:
     ) -> List[RunSummaryDto]:
         """List Gtm Agent Runs
 
-        The agent's runs, newest first.
+        The agent's runs, newest first.  **Required scope:** `smart_agents:read`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1004,7 +1004,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def list_gtm_agent_runs_with_http_info(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1020,9 +1020,9 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[List[RunSummaryDto]]:
         """List Gtm Agent Runs
 
-        The agent's runs, newest first.
+        The agent's runs, newest first.  **Required scope:** `smart_agents:read`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1080,7 +1080,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def list_gtm_agent_runs_without_preload_content(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1096,9 +1096,9 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """List Gtm Agent Runs
 
-        The agent's runs, newest first.
+        The agent's runs, newest first.  **Required scope:** `smart_agents:read`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1231,7 +1231,7 @@ class PublicGTMAgentsApi:
     ) -> List[AgentDto]:
         """List Gtm Agents
 
-        This organization's agents, newest first.
+        This organization's agents, newest first.  **Required scope:** `smart_agents:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1303,7 +1303,7 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[List[AgentDto]]:
         """List Gtm Agents
 
-        This organization's agents, newest first.
+        This organization's agents, newest first.  **Required scope:** `smart_agents:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1375,7 +1375,7 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """List Gtm Agents
 
-        This organization's agents, newest first.
+        This organization's agents, newest first.  **Required scope:** `smart_agents:read`
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1489,11 +1489,11 @@ class PublicGTMAgentsApi:
     @validate_call
     async def list_gtm_run_records(
         self,
-        run_id: StrictStr,
-        node_id: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
-        cursor: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        run_id: Annotated[StrictStr, Field(description="The run's id.")],
+        node_id: Annotated[Optional[StrictStr], Field(description="Only records at this step of the play.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only records in this status.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Records per page, 1-500.")] = None,
         include: Annotated[Optional[StrictStr], Field(description="`outputs` adds each record's step outputs.")] = None,
         _request_timeout: Union[
             None,
@@ -1510,17 +1510,17 @@ class PublicGTMAgentsApi:
     ) -> RecordsPageDto:
         """List Gtm Run Records
 
-        A page of the run's records, and with ``include=outputs`` what each step wrote for them.
+        A page of the run's records, and with ``include=outputs`` what each step wrote for them.  **Required scope:** `smart_agents:read`
 
-        :param run_id: (required)
+        :param run_id: The run's id. (required)
         :type run_id: str
-        :param node_id:
+        :param node_id: Only records at this step of the play.
         :type node_id: str
-        :param status:
+        :param status: Only records in this status.
         :type status: str
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
-        :param limit:
+        :param limit: Records per page, 1-500.
         :type limit: int
         :param include: `outputs` adds each record's step outputs.
         :type include: str
@@ -1585,11 +1585,11 @@ class PublicGTMAgentsApi:
     @validate_call
     async def list_gtm_run_records_with_http_info(
         self,
-        run_id: StrictStr,
-        node_id: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
-        cursor: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        run_id: Annotated[StrictStr, Field(description="The run's id.")],
+        node_id: Annotated[Optional[StrictStr], Field(description="Only records at this step of the play.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only records in this status.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Records per page, 1-500.")] = None,
         include: Annotated[Optional[StrictStr], Field(description="`outputs` adds each record's step outputs.")] = None,
         _request_timeout: Union[
             None,
@@ -1606,17 +1606,17 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[RecordsPageDto]:
         """List Gtm Run Records
 
-        A page of the run's records, and with ``include=outputs`` what each step wrote for them.
+        A page of the run's records, and with ``include=outputs`` what each step wrote for them.  **Required scope:** `smart_agents:read`
 
-        :param run_id: (required)
+        :param run_id: The run's id. (required)
         :type run_id: str
-        :param node_id:
+        :param node_id: Only records at this step of the play.
         :type node_id: str
-        :param status:
+        :param status: Only records in this status.
         :type status: str
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
-        :param limit:
+        :param limit: Records per page, 1-500.
         :type limit: int
         :param include: `outputs` adds each record's step outputs.
         :type include: str
@@ -1681,11 +1681,11 @@ class PublicGTMAgentsApi:
     @validate_call
     async def list_gtm_run_records_without_preload_content(
         self,
-        run_id: StrictStr,
-        node_id: Optional[StrictStr] = None,
-        status: Optional[StrictStr] = None,
-        cursor: Optional[StrictStr] = None,
-        limit: Optional[Annotated[int, Field(le=500, strict=True, ge=1)]] = None,
+        run_id: Annotated[StrictStr, Field(description="The run's id.")],
+        node_id: Annotated[Optional[StrictStr], Field(description="Only records at this step of the play.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only records in this status.")] = None,
+        cursor: Annotated[Optional[StrictStr], Field(description="next_cursor from the previous page.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(le=500, strict=True, ge=1)]], Field(description="Records per page, 1-500.")] = None,
         include: Annotated[Optional[StrictStr], Field(description="`outputs` adds each record's step outputs.")] = None,
         _request_timeout: Union[
             None,
@@ -1702,17 +1702,17 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """List Gtm Run Records
 
-        A page of the run's records, and with ``include=outputs`` what each step wrote for them.
+        A page of the run's records, and with ``include=outputs`` what each step wrote for them.  **Required scope:** `smart_agents:read`
 
-        :param run_id: (required)
+        :param run_id: The run's id. (required)
         :type run_id: str
-        :param node_id:
+        :param node_id: Only records at this step of the play.
         :type node_id: str
-        :param status:
+        :param status: Only records in this status.
         :type status: str
-        :param cursor:
+        :param cursor: next_cursor from the previous page.
         :type cursor: str
-        :param limit:
+        :param limit: Records per page, 1-500.
         :type limit: int
         :param include: `outputs` adds each record's step outputs.
         :type include: str
@@ -1862,7 +1862,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def patch_gtm_agent(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         patch_gtm_agent_body: PatchGtmAgentBody,
         _request_timeout: Union[
             None,
@@ -1879,9 +1879,9 @@ class PublicGTMAgentsApi:
     ) -> AgentDto:
         """Patch Gtm Agent
 
-        Change the name, settings or schedule, by the portal's PATCH rules. An agent that is on changes only its name, description and favorite.
+        Change the name, settings or schedule, by the portal's PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param patch_gtm_agent_body: (required)
         :type patch_gtm_agent_body: PatchGtmAgentBody
@@ -1942,7 +1942,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def patch_gtm_agent_with_http_info(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         patch_gtm_agent_body: PatchGtmAgentBody,
         _request_timeout: Union[
             None,
@@ -1959,9 +1959,9 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[AgentDto]:
         """Patch Gtm Agent
 
-        Change the name, settings or schedule, by the portal's PATCH rules. An agent that is on changes only its name, description and favorite.
+        Change the name, settings or schedule, by the portal's PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param patch_gtm_agent_body: (required)
         :type patch_gtm_agent_body: PatchGtmAgentBody
@@ -2022,7 +2022,7 @@ class PublicGTMAgentsApi:
     @validate_call
     async def patch_gtm_agent_without_preload_content(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         patch_gtm_agent_body: PatchGtmAgentBody,
         _request_timeout: Union[
             None,
@@ -2039,9 +2039,9 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """Patch Gtm Agent
 
-        Change the name, settings or schedule, by the portal's PATCH rules. An agent that is on changes only its name, description and favorite.
+        Change the name, settings or schedule, by the portal's PATCH rules. An agent that is on changes only its name, description and favorite.  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param patch_gtm_agent_body: (required)
         :type patch_gtm_agent_body: PatchGtmAgentBody
@@ -2178,9 +2178,9 @@ class PublicGTMAgentsApi:
     @validate_call
     async def run_gtm_agent(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         run_gtm_agent_body: RunGtmAgentBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2196,13 +2196,13 @@ class PublicGTMAgentsApi:
     ) -> ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost:
         """Run Gtm Agent
 
-        Start one live run of the agent's play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.
+        Start one live run of the agent's play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param run_gtm_agent_body: (required)
         :type run_gtm_agent_body: RunGtmAgentBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2262,9 +2262,9 @@ class PublicGTMAgentsApi:
     @validate_call
     async def run_gtm_agent_with_http_info(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         run_gtm_agent_body: RunGtmAgentBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2280,13 +2280,13 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[ResponseRunGtmAgentApiV2GtmAgentsAgentIdRunsPost]:
         """Run Gtm Agent
 
-        Start one live run of the agent's play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.
+        Start one live run of the agent's play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param run_gtm_agent_body: (required)
         :type run_gtm_agent_body: RunGtmAgentBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2346,9 +2346,9 @@ class PublicGTMAgentsApi:
     @validate_call
     async def run_gtm_agent_without_preload_content(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         run_gtm_agent_body: RunGtmAgentBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2364,13 +2364,13 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """Run Gtm Agent
 
-        Start one live run of the agent's play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.
+        Start one live run of the agent's play now: a preview without ``commit``, and with it a quote and the approval its play needs. Answers ``{run_id, agent_id, status, message}``, or ``queued`` with no run yet when a CRM cleanup play waits for its scan.  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param run_gtm_agent_body: (required)
         :type run_gtm_agent_body: RunGtmAgentBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2509,9 +2509,9 @@ class PublicGTMAgentsApi:
     @validate_call
     async def set_gtm_agent_status(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         gtm_agent_status_body: GtmAgentStatusBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2527,13 +2527,13 @@ class PublicGTMAgentsApi:
     ) -> ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost:
         """Set Gtm Agent Status
 
-        Turn an agent off, or on with the On toggle's checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).
+        Turn an agent off, or on with the On toggle's checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param gtm_agent_status_body: (required)
         :type gtm_agent_status_body: GtmAgentStatusBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2593,9 +2593,9 @@ class PublicGTMAgentsApi:
     @validate_call
     async def set_gtm_agent_status_with_http_info(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         gtm_agent_status_body: GtmAgentStatusBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2611,13 +2611,13 @@ class PublicGTMAgentsApi:
     ) -> ApiResponse[ResponseSetGtmAgentStatusApiV2GtmAgentsAgentIdStatusPost]:
         """Set Gtm Agent Status
 
-        Turn an agent off, or on with the On toggle's checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).
+        Turn an agent off, or on with the On toggle's checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param gtm_agent_status_body: (required)
         :type gtm_agent_status_body: GtmAgentStatusBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -2677,9 +2677,9 @@ class PublicGTMAgentsApi:
     @validate_call
     async def set_gtm_agent_status_without_preload_content(
         self,
-        agent_id: StrictStr,
+        agent_id: Annotated[StrictStr, Field(description="The GTM agent's id.")],
         gtm_agent_status_body: GtmAgentStatusBody,
-        x_confirm_channel: Optional[StrictStr] = None,
+        x_confirm_channel: Annotated[Optional[StrictStr], Field(description="Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2695,13 +2695,13 @@ class PublicGTMAgentsApi:
     ) -> RESTResponseType:
         """Set Gtm Agent Status
 
-        Turn an agent off, or on with the On toggle's checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).
+        Turn an agent off, or on with the On toggle's checks: a preview without ``commit``, and with it a quote and the approval its plays need (see the module note).  **Required scope:** `smart_agents:write`
 
-        :param agent_id: (required)
+        :param agent_id: The GTM agent's id. (required)
         :type agent_id: str
         :param gtm_agent_status_body: (required)
         :type gtm_agent_status_body: GtmAgentStatusBody
-        :param x_confirm_channel:
+        :param x_confirm_channel: Only for the CluGTM MCP: `elicitation` once the person said yes in their client. API keys leave it out; the opt-in scope of each send and CRM write stands in for it.
         :type x_confirm_channel: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
