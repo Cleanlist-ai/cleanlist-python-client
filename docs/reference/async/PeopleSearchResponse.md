@@ -22,7 +22,8 @@ Name | Type | Description | Notes
 **results** | [**List[PeopleSearchResultRow]**](PeopleSearchResultRow.md) |  | 
 **total** | **int** |  | 
 **cursor** | **str** |  | [optional] 
-**credits_charged** | **float** | Credits this page cost: 0 unless the org has a per-row search price. | 
+**credits_charged** | **float** | Credits this page cost: the org&#39;s per-row search price if it has one, plus the credits a page past the records allowance costs. | 
+**search_meter** | **List[object]** |  | [optional] 
 **truncation_warning** | **str** |  | [optional] 
 
 ## Example

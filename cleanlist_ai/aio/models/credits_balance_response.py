@@ -17,6 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
@@ -24,7 +25,7 @@ from typing_extensions import Self
 
 class CreditsBalanceResponse(BaseModel):
     """
-    Minimal balance shape. The MCP `check_credits` description tells the agent to direct the user to billing for plan/renewal info, so we deliberately don't ship plan_slug / renew_at here even though callers might want them — keep the contract tight.
+    The balance, and on an AppSumo deal when its monthly credits next refill and how many of the balance expire then, so an agent can plan spend around the refill.
     """ # noqa: E501
     task_id: Optional[StrictStr] = None
     timestamp_ms: Optional[StrictInt] = None
@@ -33,7 +34,10 @@ class CreditsBalanceResponse(BaseModel):
     message: Optional[StrictStr] = None
     organization_id: StrictStr = Field(description="Organization whose credit wallet this balance belongs to.")
     credits: StrictInt = Field(description="Current spendable credit balance for the organization (`organizations.credits_count`). Whole credits; never negative.")
-    __properties: ClassVar[List[str]] = ["task_id", "timestamp_ms", "agent_instructions", "usage", "message", "organization_id", "credits"]
+    monthly_credits: Optional[StrictInt] = None
+    next_refill_at: Optional[datetime] = None
+    credits_expiring_at_refill: Optional[StrictInt] = None
+    __properties: ClassVar[List[str]] = ["task_id", "timestamp_ms", "agent_instructions", "usage", "message", "organization_id", "credits", "monthly_credits", "next_refill_at", "credits_expiring_at_refill"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -99,6 +103,21 @@ class CreditsBalanceResponse(BaseModel):
         if self.message is None and "message" in self.model_fields_set:
             _dict['message'] = None
 
+        # set to None if monthly_credits (nullable) is None
+        # and model_fields_set contains the field
+        if self.monthly_credits is None and "monthly_credits" in self.model_fields_set:
+            _dict['monthly_credits'] = None
+
+        # set to None if next_refill_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.next_refill_at is None and "next_refill_at" in self.model_fields_set:
+            _dict['next_refill_at'] = None
+
+        # set to None if credits_expiring_at_refill (nullable) is None
+        # and model_fields_set contains the field
+        if self.credits_expiring_at_refill is None and "credits_expiring_at_refill" in self.model_fields_set:
+            _dict['credits_expiring_at_refill'] = None
+
         return _dict
 
     @classmethod
@@ -117,7 +136,10 @@ class CreditsBalanceResponse(BaseModel):
             "usage": obj.get("usage"),
             "message": obj.get("message"),
             "organization_id": obj.get("organization_id"),
-            "credits": obj.get("credits")
+            "credits": obj.get("credits"),
+            "monthly_credits": obj.get("monthly_credits"),
+            "next_refill_at": obj.get("next_refill_at"),
+            "credits_expiring_at_refill": obj.get("credits_expiring_at_refill")
         })
         return _obj
 

@@ -13,7 +13,8 @@ Name | Type | Description | Notes
 **row_count** | **int** | Number of rows/entities the estimate priced — derived from the list or cohort when applicable, not the caller&#39;s raw input. | 
 **filter_hash** | **str** | Stable digest of the canonical filter/list/cohort shape bound into the quote signature; &#x60;none&#x60; when there is no filter object. | 
 **available_credits** | **int** | The organization&#39;s current credit balance at estimate time. | 
-**sufficient** | **bool** | True when &#x60;available_credits &gt;&#x3D; estimated_cost&#x60;. False signals the org must top up at billing before the operation can run. | 
+**credits_to_hold** | **int** |  | [optional] 
+**sufficient** | **bool** | True when &#x60;available_credits &gt;&#x3D; credits_to_hold&#x60;. False signals the org must top up at billing before the operation can run. | 
 **effects** | **List[str]** |  | [optional] 
 **required_scopes** | **List[str]** |  | [optional] 
 

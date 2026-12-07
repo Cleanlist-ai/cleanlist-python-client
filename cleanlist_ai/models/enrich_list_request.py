@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -32,7 +32,8 @@ class EnrichListRequest(BaseModel):
     quote_id: StrictStr = Field(description="Required. Obtain via POST /credits/estimate first (bound to this list_id + scope + lead count). Bulk spend must be pre-approved; cost is capped at the quote's max_credits.")
     lead_ids: Optional[Annotated[List[StrictStr], Field(min_length=1, max_length=500)]] = None
     phone_waterfall: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["list_id", "scope", "quote_id", "lead_ids", "phone_waterfall"]
+    records_only: Optional[StrictBool] = Field(default=False, description="Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.")
+    __properties: ClassVar[List[str]] = ["list_id", "scope", "quote_id", "lead_ids", "phone_waterfall", "records_only"]
 
     @field_validator('scope')
     def scope_validate_enum(cls, value):
@@ -119,7 +120,8 @@ class EnrichListRequest(BaseModel):
             "scope": obj.get("scope") if obj.get("scope") is not None else 'partial',
             "quote_id": obj.get("quote_id"),
             "lead_ids": obj.get("lead_ids"),
-            "phone_waterfall": obj.get("phone_waterfall")
+            "phone_waterfall": obj.get("phone_waterfall"),
+            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False
         })
         return _obj
 

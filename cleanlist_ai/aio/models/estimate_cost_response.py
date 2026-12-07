@@ -34,11 +34,12 @@ class EstimateCostResponse(BaseModel):
     row_count: StrictInt = Field(description="Number of rows/entities the estimate priced — derived from the list or cohort when applicable, not the caller's raw input.")
     filter_hash: StrictStr = Field(description="Stable digest of the canonical filter/list/cohort shape bound into the quote signature; `none` when there is no filter object.")
     available_credits: StrictInt = Field(description="The organization's current credit balance at estimate time.")
-    sufficient: StrictBool = Field(description="True when `available_credits >= estimated_cost`. False signals the org must top up at billing before the operation can run.")
+    credits_to_hold: Optional[StrictInt] = None
+    sufficient: StrictBool = Field(description="True when `available_credits >= credits_to_hold`. False signals the org must top up at billing before the operation can run.")
     effects: Optional[List[StrictStr]] = None
     required_scopes: Optional[List[StrictStr]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["crm_note", "quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "sufficient", "effects", "required_scopes"]
+    __properties: ClassVar[List[str]] = ["crm_note", "quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "credits_to_hold", "sufficient", "effects", "required_scopes"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,6 +92,11 @@ class EstimateCostResponse(BaseModel):
         if self.crm_note is None and "crm_note" in self.model_fields_set:
             _dict['crm_note'] = None
 
+        # set to None if credits_to_hold (nullable) is None
+        # and model_fields_set contains the field
+        if self.credits_to_hold is None and "credits_to_hold" in self.model_fields_set:
+            _dict['credits_to_hold'] = None
+
         # set to None if effects (nullable) is None
         # and model_fields_set contains the field
         if self.effects is None and "effects" in self.model_fields_set:
@@ -121,6 +127,7 @@ class EstimateCostResponse(BaseModel):
             "row_count": obj.get("row_count"),
             "filter_hash": obj.get("filter_hash"),
             "available_credits": obj.get("available_credits"),
+            "credits_to_hold": obj.get("credits_to_hold"),
             "sufficient": obj.get("sufficient"),
             "effects": obj.get("effects"),
             "required_scopes": obj.get("required_scopes")

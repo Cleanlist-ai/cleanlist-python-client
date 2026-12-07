@@ -47,10 +47,11 @@ class PeopleSearchResponse(BaseModel):
     results: List[PeopleSearchResultRow]
     total: Optional[StrictInt]
     cursor: Optional[StrictStr] = None
-    credits_charged: Union[StrictFloat, StrictInt] = Field(description="Credits this page cost: 0 unless the org has a per-row search price.")
+    credits_charged: Union[StrictFloat, StrictInt] = Field(description="Credits this page cost: the org's per-row search price if it has one, plus the credits a page past the records allowance costs.")
+    search_meter: Optional[List[Dict[str, Any]]] = None
     truncation_warning: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["task_id", "timestamp_ms", "agent_instructions", "usage", "message", "entity_kind", "search_handoff", "cohort", "presentation", "criteria_applied", "company_criteria_applied", "route", "warnings", "exclusions_applied", "results", "total", "cursor", "credits_charged", "truncation_warning"]
+    __properties: ClassVar[List[str]] = ["task_id", "timestamp_ms", "agent_instructions", "usage", "message", "entity_kind", "search_handoff", "cohort", "presentation", "criteria_applied", "company_criteria_applied", "route", "warnings", "exclusions_applied", "results", "total", "cursor", "credits_charged", "search_meter", "truncation_warning"]
 
     @field_validator('entity_kind')
     def entity_kind_validate_enum(cls, value):
@@ -194,6 +195,11 @@ class PeopleSearchResponse(BaseModel):
         if self.cursor is None and "cursor" in self.model_fields_set:
             _dict['cursor'] = None
 
+        # set to None if search_meter (nullable) is None
+        # and model_fields_set contains the field
+        if self.search_meter is None and "search_meter" in self.model_fields_set:
+            _dict['search_meter'] = None
+
         # set to None if truncation_warning (nullable) is None
         # and model_fields_set contains the field
         if self.truncation_warning is None and "truncation_warning" in self.model_fields_set:
@@ -229,6 +235,7 @@ class PeopleSearchResponse(BaseModel):
             "total": obj.get("total"),
             "cursor": obj.get("cursor"),
             "credits_charged": obj.get("credits_charged"),
+            "search_meter": obj.get("search_meter"),
             "truncation_warning": obj.get("truncation_warning")
         })
         # store additional fields in additional_properties

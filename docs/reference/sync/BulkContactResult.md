@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **status** | **str** | pending / processing / completed / failed while known; &#39;unavailable&#39; once the per-contact record has expired (24h). | 
 **failure_class** | **str** |  | [optional] 
 **lead** | [**LeadRow**](LeadRow.md) |  | [optional] 
+**input** | **object** |  | [optional] 
+**outcome** | **str** |  | [optional] 
 
 ## Example
 

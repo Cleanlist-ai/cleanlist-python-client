@@ -11,6 +11,7 @@ Method | HTTP request | Description
 [**enrich_list**](PublicEnrichmentApi.md#enrich_list) | **POST** /api/v2/enrichment/bulk | Enrich a whole lead list
 [**enrich_person**](PublicEnrichmentApi.md#enrich_person) | **POST** /api/v2/enrichment/person | Enrich a single person
 [**enrichment_status**](PublicEnrichmentApi.md#enrichment_status) | **GET** /api/v2/enrichment/status/{workflow_id} | Poll an enrichment workflow
+[**reverse_phone_lookup**](PublicEnrichmentApi.md#reverse_phone_lookup) | **POST** /api/v2/enrichment/reverse-phone | Find the person behind a phone number
 
 
 # **batch_companies_lookup**
@@ -723,6 +724,103 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
  - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Request failed validation. |  -  |
+**400** | Bad request. |  -  |
+**401** | Authentication required or invalid. |  -  |
+**403** | Permission denied or feature not enabled. |  -  |
+**404** | Resource not found. |  -  |
+**409** | Resource conflict. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
+**500** | Internal error. |  -  |
+**502** | Upstream provider error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **reverse_phone_lookup**
+> ReversePhoneResponse reverse_phone_lookup(reverse_phone_request)
+
+Find the person behind a phone number
+
+Resolve one phone number to a person and import them into a list.
+
+The same lookup as the portal's Reverse Phone Lookup: 2 credits, charged
+only on a match (a miss is free). `already_in_list` means the person was
+already on the list. A provider outage is a 503, never a `no_match`. The
+list must be editable by the caller. Requires `enrich:write`.
+
+**📖 Docs:** https://docs.cleanlist.ai/api-reference/enrichment
+
+**Required scope:** `enrich:write`
+
+### Example
+
+* Bearer Authentication (HTTPBearer):
+
+```python
+import cleanlist_ai
+from cleanlist_ai.models.reverse_phone_request import ReversePhoneRequest
+from cleanlist_ai.models.reverse_phone_response import ReversePhoneResponse
+from cleanlist_ai.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.cleanlist.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = cleanlist_ai.Configuration(
+    host = "https://api.cleanlist.ai"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: HTTPBearer
+configuration = cleanlist_ai.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with cleanlist_ai.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = cleanlist_ai.PublicEnrichmentApi(api_client)
+    reverse_phone_request = cleanlist_ai.ReversePhoneRequest() # ReversePhoneRequest | 
+
+    try:
+        # Find the person behind a phone number
+        api_response = api_instance.reverse_phone_lookup(reverse_phone_request)
+        print("The response of PublicEnrichmentApi->reverse_phone_lookup:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PublicEnrichmentApi->reverse_phone_lookup: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **reverse_phone_request** | [**ReversePhoneRequest**](ReversePhoneRequest.md)|  | 
+
+### Return type
+
+[**ReversePhoneResponse**](ReversePhoneResponse.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

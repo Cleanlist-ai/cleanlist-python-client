@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **result** | [**SingleEnrichmentResultRead**](SingleEnrichmentResultRead.md) |  | [optional] 
 **results** | [**List[BulkContactResult]**](BulkContactResult.md) |  | [optional] 
 **results_next_offset** | **int** |  | [optional] 
+**outcomes** | **Dict[str, int]** |  | [optional] 
 **credits_charged** | **float** |  | [optional] 
 **credits_refunded** | **int** |  | [optional] 
 

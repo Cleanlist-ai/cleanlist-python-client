@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **dispatch_enrichment** | **bool** | When True (default), the import dispatches a BulkEnrichmentWorkflow immediately after the RawPeople rows land. When False, rows land as RawPerson(status&#x3D;pending) and the caller dispatches enrichment separately via enrich_list. | [optional] [default to True]
 **enrichment_type** | **str** |  | [optional] 
 **phone_waterfall** | **str** |  | [optional] 
+**records_only** | **bool** | Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn&#39;t have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. | [optional] [default to False]
 **quote_id** | **str** |  | [optional] 
 **idempotency_key** | **str** |  | [optional] 
 

@@ -49,10 +49,11 @@ class WorkflowStatusResponse(BaseModel):
     result: Optional[SingleEnrichmentResultRead] = None
     results: Optional[List[BulkContactResult]] = None
     results_next_offset: Optional[StrictInt] = None
+    outcomes: Optional[Dict[str, StrictInt]] = None
     credits_charged: Optional[Union[StrictFloat, StrictInt]] = None
     credits_refunded: Optional[StrictInt] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["task_id", "timestamp_ms", "agent_instructions", "usage", "message", "workflow_id", "status", "progress", "total", "processed", "completed", "failed", "opted_out", "enrichment_type", "lead_list_id", "summary", "refund_status", "refund_message", "result", "results", "results_next_offset", "credits_charged", "credits_refunded"]
+    __properties: ClassVar[List[str]] = ["task_id", "timestamp_ms", "agent_instructions", "usage", "message", "workflow_id", "status", "progress", "total", "processed", "completed", "failed", "opted_out", "enrichment_type", "lead_list_id", "summary", "refund_status", "refund_message", "result", "results", "results_next_offset", "outcomes", "credits_charged", "credits_refunded"]
 
     @field_validator('refund_status')
     def refund_status_validate_enum(cls, value):
@@ -215,6 +216,11 @@ class WorkflowStatusResponse(BaseModel):
         if self.results_next_offset is None and "results_next_offset" in self.model_fields_set:
             _dict['results_next_offset'] = None
 
+        # set to None if outcomes (nullable) is None
+        # and model_fields_set contains the field
+        if self.outcomes is None and "outcomes" in self.model_fields_set:
+            _dict['outcomes'] = None
+
         # set to None if credits_charged (nullable) is None
         # and model_fields_set contains the field
         if self.credits_charged is None and "credits_charged" in self.model_fields_set:
@@ -258,6 +264,7 @@ class WorkflowStatusResponse(BaseModel):
             "result": SingleEnrichmentResultRead.from_dict(obj["result"]) if obj.get("result") is not None else None,
             "results": [BulkContactResult.from_dict(_item) for _item in obj["results"]] if obj.get("results") is not None else None,
             "results_next_offset": obj.get("results_next_offset"),
+            "outcomes": obj.get("outcomes"),
             "credits_charged": obj.get("credits_charged"),
             "credits_refunded": obj.get("credits_refunded")
         })

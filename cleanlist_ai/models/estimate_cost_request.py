@@ -48,12 +48,13 @@ class EstimateCostRequest(BaseModel):
     task_id: Optional[StrictStr] = None
     data_points: Optional[List[StrictStr]] = None
     fields: Optional[List[StrictStr]] = None
+    records_only: Optional[StrictBool] = Field(default=False, description="Person enrichments only (`enrich_person`, `enrich_list`, `add_person_enrichments`, `batch_people_lookup`, `bulk_import_csv`): price a run that uses monthly records and never credits. Costs and holds 0, and the quote only starts a run sent with `records_only: true`.")
     entity_ids: Optional[List[StrictStr]] = None
     agent_id: Optional[StrictStr] = None
     playbook_id: Optional[StrictStr] = None
     extra: Optional[Dict[str, Any]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["tool", "list_id", "filters", "row_count", "scope", "agent_type", "column_name", "prompt", "template_id", "lead_scope", "max_rows", "overwrite", "include_phone", "provider", "sub_action", "campaign_id", "field_mapping", "enrichment_type", "task_id", "data_points", "fields", "entity_ids", "agent_id", "playbook_id", "extra"]
+    __properties: ClassVar[List[str]] = ["tool", "list_id", "filters", "row_count", "scope", "agent_type", "column_name", "prompt", "template_id", "lead_scope", "max_rows", "overwrite", "include_phone", "provider", "sub_action", "campaign_id", "field_mapping", "enrichment_type", "task_id", "data_points", "fields", "records_only", "entity_ids", "agent_id", "playbook_id", "extra"]
 
     @field_validator('lead_scope')
     def lead_scope_validate_enum(cls, value):
@@ -244,6 +245,7 @@ class EstimateCostRequest(BaseModel):
             "task_id": obj.get("task_id"),
             "data_points": obj.get("data_points"),
             "fields": obj.get("fields"),
+            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False,
             "entity_ids": obj.get("entity_ids"),
             "agent_id": obj.get("agent_id"),
             "playbook_id": obj.get("playbook_id"),

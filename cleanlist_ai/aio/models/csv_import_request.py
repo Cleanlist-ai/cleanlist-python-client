@@ -31,10 +31,11 @@ class CsvImportRequest(BaseModel):
     dispatch_enrichment: Optional[StrictBool] = Field(default=True, description="When True (default), the import dispatches a BulkEnrichmentWorkflow immediately after the RawPeople rows land. When False, rows land as RawPerson(status=pending) and the caller dispatches enrichment separately via enrich_list.")
     enrichment_type: Optional[StrictStr] = None
     phone_waterfall: Optional[StrictStr] = None
+    records_only: Optional[StrictBool] = Field(default=False, description="Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.")
     quote_id: Optional[StrictStr] = None
     idempotency_key: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["csv_content_base64", "column_mapping", "dispatch_enrichment", "enrichment_type", "phone_waterfall", "quote_id", "idempotency_key"]
+    __properties: ClassVar[List[str]] = ["csv_content_base64", "column_mapping", "dispatch_enrichment", "enrichment_type", "phone_waterfall", "records_only", "quote_id", "idempotency_key"]
 
     @field_validator('enrichment_type')
     def enrichment_type_validate_enum(cls, value):
@@ -139,6 +140,7 @@ class CsvImportRequest(BaseModel):
             "dispatch_enrichment": obj.get("dispatch_enrichment") if obj.get("dispatch_enrichment") is not None else True,
             "enrichment_type": obj.get("enrichment_type"),
             "phone_waterfall": obj.get("phone_waterfall"),
+            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False,
             "quote_id": obj.get("quote_id"),
             "idempotency_key": obj.get("idempotency_key")
         })
