@@ -1,6 +1,6 @@
 # CreditsBalanceResponse
 
-Minimal balance shape. The MCP `check_credits` description tells the agent to direct the user to billing for plan/renewal info, so we deliberately don't ship plan_slug / renew_at here even though callers might want them — keep the contract tight.
+The balance, and on an AppSumo deal when its monthly credits next refill and how many of the balance expire then, so an agent can plan spend around the refill.
 
 ## Properties
 
@@ -13,6 +13,9 @@ Name | Type | Description | Notes
 **message** | **str** |  | [optional] 
 **organization_id** | **str** | Organization whose credit wallet this balance belongs to. | 
 **credits** | **int** | Current spendable credit balance for the organization (&#x60;organizations.credits_count&#x60;). Whole credits; never negative. | 
+**monthly_credits** | **int** |  | [optional] 
+**next_refill_at** | **datetime** |  | [optional] 
+**credits_expiring_at_refill** | **int** |  | [optional] 
 
 ## Example
 

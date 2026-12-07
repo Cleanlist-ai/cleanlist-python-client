@@ -40,8 +40,9 @@ class EnrichPersonRequest(BaseModel):
     include_phone: Optional[StrictBool] = Field(default=False, description="Legacy scope toggle, kept for back-compat. false → 'partial', true → 'phone_only'. Ignored when enrichment_type is set.")
     quote_id: Optional[StrictStr] = None
     phone_waterfall: Optional[StrictStr] = None
+    records_only: Optional[StrictBool] = Field(default=False, description="Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall"]
+    __properties: ClassVar[List[str]] = ["lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only"]
 
     @field_validator('enrichment_type')
     def enrichment_type_validate_enum(cls, value):
@@ -188,7 +189,8 @@ class EnrichPersonRequest(BaseModel):
             "enrichment_type": obj.get("enrichment_type"),
             "include_phone": obj.get("include_phone") if obj.get("include_phone") is not None else False,
             "quote_id": obj.get("quote_id"),
-            "phone_waterfall": obj.get("phone_waterfall")
+            "phone_waterfall": obj.get("phone_waterfall"),
+            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -31,7 +31,9 @@ class BatchPeopleLookupRequest(BaseModel):
     fields: Annotated[List[StrictStr], Field(min_length=1)] = Field(description="What to look up for each row. Every email or phone lookup also resolves the profile; `profile` alone looks up the profile only.")
     quote_id: Optional[StrictStr] = None
     lead_list_id: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["items", "fields", "quote_id", "lead_list_id"]
+    records_only: Optional[StrictBool] = Field(default=False, description="Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. `fields` must include `email` or `phone`.")
+    additional_properties: Dict[str, Any] = {}
+    __properties: ClassVar[List[str]] = ["items", "fields", "quote_id", "lead_list_id", "records_only"]
 
     @field_validator('fields')
     def fields_validate_enum(cls, value):
@@ -71,8 +73,10 @@ class BatchPeopleLookupRequest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -80,6 +84,11 @@ class BatchPeopleLookupRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if quote_id (nullable) is None
         # and model_fields_set contains the field
         if self.quote_id is None and "quote_id" in self.model_fields_set:
@@ -105,8 +114,14 @@ class BatchPeopleLookupRequest(BaseModel):
             "items": obj.get("items"),
             "fields": obj.get("fields"),
             "quote_id": obj.get("quote_id"),
-            "lead_list_id": obj.get("lead_list_id")
+            "lead_list_id": obj.get("lead_list_id"),
+            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

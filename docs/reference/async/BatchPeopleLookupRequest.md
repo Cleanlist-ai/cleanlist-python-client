@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **fields** | **List[str]** | What to look up for each row. Every email or phone lookup also resolves the profile; &#x60;profile&#x60; alone looks up the profile only. | 
 **quote_id** | **str** |  | [optional] 
 **lead_list_id** | **str** |  | [optional] 
+**records_only** | **bool** | Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn&#39;t have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. &#x60;fields&#x60; must include &#x60;email&#x60; or &#x60;phone&#x60;. | [optional] [default to False]
 
 ## Example
 

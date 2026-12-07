@@ -6,7 +6,7 @@ Companies using the named technologies, and what they cost.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**companies** | **List[object]** | Each company: company_id, name, domain, linkedin_url and technologies. | 
+**companies** | **List[Optional[object]]** | Each company: company_id, name, domain, linkedin_url and technologies. | 
 **count** | **int** | How many companies came back. | 
 **more** | **bool** | True when more companies match than limit. | 
 **credits_charged** | **float** | Credits charged. | 

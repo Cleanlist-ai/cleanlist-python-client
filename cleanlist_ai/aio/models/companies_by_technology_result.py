@@ -26,7 +26,7 @@ class CompaniesByTechnologyResult(BaseModel):
     """
     Companies using the named technologies, and what they cost.
     """ # noqa: E501
-    companies: List[Dict[str, Any]] = Field(description="Each company: company_id, name, domain, linkedin_url and technologies.")
+    companies: List[Optional[Dict[str, Any]]] = Field(description="Each company: company_id, name, domain, linkedin_url and technologies.")
     count: StrictInt = Field(description="How many companies came back.")
     more: StrictBool = Field(description="True when more companies match than limit.")
     credits_charged: Union[StrictFloat, StrictInt] = Field(description="Credits charged.")

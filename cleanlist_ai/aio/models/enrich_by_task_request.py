@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
@@ -28,12 +28,14 @@ class EnrichByTaskRequest(BaseModel):
     EnrichByTaskRequest
     """ # noqa: E501
     task_id: StrictStr = Field(description="Task handle from a prior search_people / search_companies / list_leads_in_list call. Org-scoped and time-limited; re-run the search to refresh an expired handle.")
-    data_points: Annotated[List[StrictStr], Field(min_length=1)] = Field(description="Fields to enrich. Person tasks accept Email, Phone, LinkedIn; company tasks accept Industry, Employees, Revenue, Funding, TechStack, Domain. Must match the task's entity type. For person cohorts, Email+Phone → 'full', Phone → 'phone_only', else 'partial'.")
+    data_points: Annotated[List[Optional[StrictStr]], Field(min_length=1)] = Field(description="Fields to enrich. Person tasks accept Email, Phone, LinkedIn; company tasks accept Industry, Employees, Revenue, Funding, TechStack, Domain. Must match the task's entity type. For person cohorts, Email+Phone → 'full', Phone → 'phone_only', else 'partial'.")
     entity_ids: Optional[List[StrictStr]] = None
     lead_list_id: Optional[StrictStr] = None
     quote_id: Optional[StrictStr] = None
     phone_waterfall: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["task_id", "data_points", "entity_ids", "lead_list_id", "quote_id", "phone_waterfall"]
+    records_only: Optional[StrictBool] = Field(default=False, description="Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. Person tasks only.")
+    additional_properties: Dict[str, Any] = {}
+    __properties: ClassVar[List[str]] = ["task_id", "data_points", "entity_ids", "lead_list_id", "quote_id", "phone_waterfall", "records_only"]
 
     @field_validator('phone_waterfall')
     def phone_waterfall_validate_enum(cls, value):
@@ -75,8 +77,10 @@ class EnrichByTaskRequest(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * Fields in `self.additional_properties` are added to the output dict.
         """
         excluded_fields: Set[str] = set([
+            "additional_properties",
         ])
 
         _dict = self.model_dump(
@@ -84,6 +88,11 @@ class EnrichByTaskRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # puts key-value pairs in additional_properties in the top level
+        if self.additional_properties is not None:
+            for _key, _value in self.additional_properties.items():
+                _dict[_key] = _value
+
         # set to None if entity_ids (nullable) is None
         # and model_fields_set contains the field
         if self.entity_ids is None and "entity_ids" in self.model_fields_set:
@@ -121,8 +130,14 @@ class EnrichByTaskRequest(BaseModel):
             "entity_ids": obj.get("entity_ids"),
             "lead_list_id": obj.get("lead_list_id"),
             "quote_id": obj.get("quote_id"),
-            "phone_waterfall": obj.get("phone_waterfall")
+            "phone_waterfall": obj.get("phone_waterfall"),
+            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False
         })
+        # store additional fields in additional_properties
+        for _key in obj.keys():
+            if _key not in cls.__properties:
+                _obj.additional_properties[_key] = obj.get(_key)
+
         return _obj
 
 

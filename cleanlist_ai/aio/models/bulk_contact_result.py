@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from cleanlist_ai.aio.models.lead_row import LeadRow
 from typing import Optional, Set
@@ -31,8 +31,20 @@ class BulkContactResult(BaseModel):
     status: StrictStr = Field(description="pending / processing / completed / failed while known; 'unavailable' once the per-contact record has expired (24h).")
     failure_class: Optional[StrictStr] = None
     lead: Optional[LeadRow] = None
+    input: Optional[Dict[str, Any]] = None
+    outcome: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["index", "status", "failure_class", "lead"]
+    __properties: ClassVar[List[str]] = ["index", "status", "failure_class", "lead", "input", "outcome"]
+
+    @field_validator('outcome')
+    def outcome_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['found', 'not_found', 'not_identified']):
+            raise ValueError("must be one of enum values ('found', 'not_found', 'not_identified')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -93,6 +105,16 @@ class BulkContactResult(BaseModel):
         if self.lead is None and "lead" in self.model_fields_set:
             _dict['lead'] = None
 
+        # set to None if input (nullable) is None
+        # and model_fields_set contains the field
+        if self.input is None and "input" in self.model_fields_set:
+            _dict['input'] = None
+
+        # set to None if outcome (nullable) is None
+        # and model_fields_set contains the field
+        if self.outcome is None and "outcome" in self.model_fields_set:
+            _dict['outcome'] = None
+
         return _dict
 
     @classmethod
@@ -108,7 +130,9 @@ class BulkContactResult(BaseModel):
             "index": obj.get("index"),
             "status": obj.get("status"),
             "failure_class": obj.get("failure_class"),
-            "lead": LeadRow.from_dict(obj["lead"]) if obj.get("lead") is not None else None
+            "lead": LeadRow.from_dict(obj["lead"]) if obj.get("lead") is not None else None,
+            "input": obj.get("input"),
+            "outcome": obj.get("outcome")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
