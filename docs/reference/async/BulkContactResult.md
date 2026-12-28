@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **lead** | [**LeadRow**](LeadRow.md) |  | [optional] 
 **input** | **object** |  | [optional] 
 **outcome** | **str** |  | [optional] 
+**crm** | [**CrmSyncRead**](CrmSyncRead.md) |  | [optional] 
 
 ## Example
 

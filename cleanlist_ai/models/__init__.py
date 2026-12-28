@@ -55,6 +55,8 @@ from cleanlist_ai.models.created_webhook import CreatedWebhook
 from cleanlist_ai.models.credits_balance_response import CreditsBalanceResponse
 from cleanlist_ai.models.crm_filter_clause import CrmFilterClause
 from cleanlist_ai.models.crm_filter_sections import CrmFilterSections
+from cleanlist_ai.models.crm_possible_match import CrmPossibleMatch
+from cleanlist_ai.models.crm_sync_read import CrmSyncRead
 from cleanlist_ai.models.csv_import_request import CsvImportRequest
 from cleanlist_ai.models.csv_import_response import CsvImportResponse
 from cleanlist_ai.models.current_role_evidence import CurrentRoleEvidence

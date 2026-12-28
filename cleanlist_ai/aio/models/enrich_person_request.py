@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
@@ -36,13 +37,14 @@ class EnrichPersonRequest(BaseModel):
     company_name: Optional[StrictStr] = None
     domain: Optional[StrictStr] = None
     person_id: Optional[UUID] = None
+    crm_record_id: Optional[Annotated[str, Field(strict=True, max_length=64)]] = None
     enrichment_type: Optional[StrictStr] = None
     include_phone: Optional[StrictBool] = Field(default=False, description="Legacy scope toggle, kept for back-compat. false → 'partial', true → 'phone_only'. Ignored when enrichment_type is set.")
     quote_id: Optional[StrictStr] = None
     phone_waterfall: Optional[StrictStr] = None
     records_only: Optional[StrictBool] = Field(default=False, description="Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only"]
+    __properties: ClassVar[List[str]] = ["lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "crm_record_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only"]
 
     @field_validator('enrichment_type')
     def enrichment_type_validate_enum(cls, value):
@@ -150,6 +152,11 @@ class EnrichPersonRequest(BaseModel):
         if self.person_id is None and "person_id" in self.model_fields_set:
             _dict['person_id'] = None
 
+        # set to None if crm_record_id (nullable) is None
+        # and model_fields_set contains the field
+        if self.crm_record_id is None and "crm_record_id" in self.model_fields_set:
+            _dict['crm_record_id'] = None
+
         # set to None if enrichment_type (nullable) is None
         # and model_fields_set contains the field
         if self.enrichment_type is None and "enrichment_type" in self.model_fields_set:
@@ -186,6 +193,7 @@ class EnrichPersonRequest(BaseModel):
             "company_name": obj.get("company_name"),
             "domain": obj.get("domain"),
             "person_id": obj.get("person_id"),
+            "crm_record_id": obj.get("crm_record_id"),
             "enrichment_type": obj.get("enrichment_type"),
             "include_phone": obj.get("include_phone") if obj.get("include_phone") is not None else False,
             "quote_id": obj.get("quote_id"),

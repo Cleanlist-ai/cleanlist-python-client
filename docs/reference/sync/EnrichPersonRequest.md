@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **company_name** | **str** |  | [optional] 
 **domain** | **str** |  | [optional] 
 **person_id** | **str** |  | [optional] 
+**crm_record_id** | **str** |  | [optional] 
 **enrichment_type** | **str** |  | [optional] 
 **include_phone** | **bool** | Legacy scope toggle, kept for back-compat. false → &#39;partial&#39;, true → &#39;phone_only&#39;. Ignored when enrichment_type is set. | [optional] [default to False]
 **quote_id** | **str** |  | [optional] 
