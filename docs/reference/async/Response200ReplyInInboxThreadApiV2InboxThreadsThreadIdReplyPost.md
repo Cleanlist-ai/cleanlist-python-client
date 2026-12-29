@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **sequence_id** | **str** | The sequence it came from. | 
 **name** | **str** | The lead&#39;s name. | 
 **email** | **str** | The lead&#39;s email. | 
+**channel** | **str** | How it is answered: email or linkedin. | 
 **company** | **str** | The lead&#39;s company. | 
 **subject** | **str** | The conversation&#39;s subject. | 
 **text** | **str** | The latest message&#39;s text. | 

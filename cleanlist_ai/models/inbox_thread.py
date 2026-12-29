@@ -30,6 +30,7 @@ class InboxThread(BaseModel):
     sequence_id: StrictStr = Field(description="The sequence it came from.")
     name: StrictStr = Field(description="The lead's name.")
     email: StrictStr = Field(description="The lead's email.")
+    channel: StrictStr = Field(description="How it is answered: email or linkedin.")
     company: StrictStr = Field(description="The lead's company.")
     subject: StrictStr = Field(description="The conversation's subject.")
     text: StrictStr = Field(description="The latest message's text.")
@@ -45,7 +46,7 @@ class InboxThread(BaseModel):
     snoozed_until: Optional[StrictStr]
     archived_at: Optional[StrictStr]
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "sequence_id", "name", "email", "company", "subject", "text", "last_message_at", "needs_reply", "label", "messages", "enrollment_id", "mailbox_id", "lead_id", "sender_email", "assignee_user_id", "snoozed_until", "archived_at"]
+    __properties: ClassVar[List[str]] = ["id", "sequence_id", "name", "email", "channel", "company", "subject", "text", "last_message_at", "needs_reply", "label", "messages", "enrollment_id", "mailbox_id", "lead_id", "sender_email", "assignee_user_id", "snoozed_until", "archived_at"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -154,6 +155,7 @@ class InboxThread(BaseModel):
             "sequence_id": obj.get("sequence_id"),
             "name": obj.get("name"),
             "email": obj.get("email"),
+            "channel": obj.get("channel"),
             "company": obj.get("company"),
             "subject": obj.get("subject"),
             "text": obj.get("text"),

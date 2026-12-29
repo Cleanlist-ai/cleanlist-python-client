@@ -84,6 +84,8 @@ __all__ = [
     "CreditsBalanceResponse",
     "CrmFilterClause",
     "CrmFilterSections",
+    "CrmPossibleMatch",
+    "CrmSyncRead",
     "CsvImportRequest",
     "CsvImportResponse",
     "CurrentRoleEvidence",
@@ -279,6 +281,8 @@ from cleanlist_ai.aio.models.created_webhook import CreatedWebhook as CreatedWeb
 from cleanlist_ai.aio.models.credits_balance_response import CreditsBalanceResponse as CreditsBalanceResponse
 from cleanlist_ai.aio.models.crm_filter_clause import CrmFilterClause as CrmFilterClause
 from cleanlist_ai.aio.models.crm_filter_sections import CrmFilterSections as CrmFilterSections
+from cleanlist_ai.aio.models.crm_possible_match import CrmPossibleMatch as CrmPossibleMatch
+from cleanlist_ai.aio.models.crm_sync_read import CrmSyncRead as CrmSyncRead
 from cleanlist_ai.aio.models.csv_import_request import CsvImportRequest as CsvImportRequest
 from cleanlist_ai.aio.models.csv_import_response import CsvImportResponse as CsvImportResponse
 from cleanlist_ai.aio.models.current_role_evidence import CurrentRoleEvidence as CurrentRoleEvidence

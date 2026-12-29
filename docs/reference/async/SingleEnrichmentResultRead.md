@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **provider** | **str** |  | [optional] 
 **failure_kind** | **str** |  | [optional] 
 **error** | **str** |  | [optional] 
+**crm** | [**CrmSyncRead**](CrmSyncRead.md) |  | [optional] 
 
 ## Example
 

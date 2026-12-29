@@ -27,7 +27,7 @@ class BatchPeopleLookupRequest(BaseModel):
     """
     BatchPeopleLookupRequest
     """ # noqa: E501
-    items: Annotated[List[Any], Field(min_length=1, max_length=1000)] = Field(description="Up to 1,000 people, each `{email}`, `{linkedin_url}` or `{first_name, last_name, domain}` (extra known keys help the match).")
+    items: Annotated[List[Any], Field(min_length=1, max_length=1000)] = Field(description="Up to 1,000 people, each `{email}`, `{linkedin_url}` or `{first_name, last_name, domain}` (extra known keys help the match). `crm_record_id`: This person's HubSpot contact id, or Salesforce contact or lead id, when you already have one. The CRM sync then updates that record instead of looking for the person or adding a new one. Ids from other CRMs aren't taken.")
     fields: Annotated[List[StrictStr], Field(min_length=1)] = Field(description="What to look up for each row. Every email or phone lookup also resolves the profile; `profile` alone looks up the profile only.")
     quote_id: Optional[StrictStr] = None
     lead_list_id: Optional[StrictStr] = None

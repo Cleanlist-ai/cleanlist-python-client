@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from cleanlist_ai.models.crm_sync_read import CrmSyncRead
 from cleanlist_ai.models.lead_row import LeadRow
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,8 +34,9 @@ class BulkContactResult(BaseModel):
     lead: Optional[LeadRow] = None
     input: Optional[Dict[str, Any]] = None
     outcome: Optional[StrictStr] = None
+    crm: Optional[CrmSyncRead] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["index", "status", "failure_class", "lead", "input", "outcome"]
+    __properties: ClassVar[List[str]] = ["index", "status", "failure_class", "lead", "input", "outcome", "crm"]
 
     @field_validator('outcome')
     def outcome_validate_enum(cls, value):
@@ -90,6 +92,9 @@ class BulkContactResult(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of lead
         if self.lead:
             _dict['lead'] = self.lead.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of crm
+        if self.crm:
+            _dict['crm'] = self.crm.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -115,6 +120,11 @@ class BulkContactResult(BaseModel):
         if self.outcome is None and "outcome" in self.model_fields_set:
             _dict['outcome'] = None
 
+        # set to None if crm (nullable) is None
+        # and model_fields_set contains the field
+        if self.crm is None and "crm" in self.model_fields_set:
+            _dict['crm'] = None
+
         return _dict
 
     @classmethod
@@ -132,7 +142,8 @@ class BulkContactResult(BaseModel):
             "failure_class": obj.get("failure_class"),
             "lead": LeadRow.from_dict(obj["lead"]) if obj.get("lead") is not None else None,
             "input": obj.get("input"),
-            "outcome": obj.get("outcome")
+            "outcome": obj.get("outcome"),
+            "crm": CrmSyncRead.from_dict(obj["crm"]) if obj.get("crm") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
