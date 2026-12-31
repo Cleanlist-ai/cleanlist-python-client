@@ -1,6 +1,6 @@
 # cleanlist_ai.PublicSmartAgentsApi
 
-All URIs are relative to *https://api.cleanlist.ai*
+All URIs are relative to *https://api.clugtm.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -39,10 +39,10 @@ from cleanlist_ai.models.smart_agent_results_response import SmartAgentResultsRe
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -138,10 +138,10 @@ from cleanlist_ai.models.list_smart_agents_response import ListSmartAgentsRespon
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -247,10 +247,10 @@ from cleanlist_ai.models.run_smart_agent_response import RunSmartAgentResponse
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters

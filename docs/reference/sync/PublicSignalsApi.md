@@ -1,6 +1,6 @@
 # cleanlist_ai.PublicSignalsApi
 
-All URIs are relative to *https://api.cleanlist.ai*
+All URIs are relative to *https://api.clugtm.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -36,10 +36,10 @@ from cleanlist_ai.models.job_change_check_result import JobChangeCheckResult
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -128,10 +128,10 @@ from cleanlist_ai.models.technology_body import TechnologyBody
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -219,10 +219,10 @@ from cleanlist_ai.models.company_signals_result import CompanySignalsResult
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -312,10 +312,10 @@ from cleanlist_ai.models.post_engagers_result import PostEngagersResult
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -402,10 +402,10 @@ from cleanlist_ai.models.job_changes_list import JobChangesList
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -497,10 +497,10 @@ from cleanlist_ai.models.job_search_request import JobSearchRequest
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -589,10 +589,10 @@ from cleanlist_ai.models.post_search_body import PostSearchBody
 from cleanlist_ai.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters

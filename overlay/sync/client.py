@@ -52,7 +52,7 @@ from cleanlist_ai.api.public_webhooks_api import PublicWebhooksApi
 from cleanlist_ai.api.public_workspace_api import PublicWorkspaceApi
 
 #: Production API base URL.
-DEFAULT_HOST = "https://api.cleanlist.ai"
+DEFAULT_HOST = "https://api.clugtm.com"
 
 #: Environment variable read when ``access_token`` is not passed explicitly.
 API_KEY_ENV_VAR = "CLEANLIST_API_KEY"

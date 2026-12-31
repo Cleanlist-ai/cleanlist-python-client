@@ -21,7 +21,7 @@ def client():
     """A ready-to-use synchronous Cleanlist client."""
     from cleanlist_ai import Cleanlist
 
-    host = os.getenv("CLEANLIST_HOST", "https://api.cleanlist.ai")
+    host = os.getenv("CLEANLIST_HOST", "https://api.clugtm.com")
     return Cleanlist(access_token=_require_key(), host=host)
 
 
@@ -29,5 +29,5 @@ def aclient():
     """A ready-to-use asynchronous Cleanlist client."""
     from cleanlist_ai.aio import Cleanlist
 
-    host = os.getenv("CLEANLIST_HOST", "https://api.cleanlist.ai")
+    host = os.getenv("CLEANLIST_HOST", "https://api.clugtm.com")
     return Cleanlist(access_token=_require_key(), host=host)
