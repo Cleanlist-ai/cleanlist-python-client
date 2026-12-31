@@ -150,7 +150,7 @@ asyncio.run(main())
 | Argument        | Default                    | Description                                                            |
 | --------------- | -------------------------- | ---------------------------------------------------------------------- |
 | `access_token`  | `$CLEANLIST_API_KEY`       | Your API key. Sent as `Authorization: Bearer …`.                       |
-| `host`          | `https://api.cleanlist.ai` | API base URL. Use `http://localhost:8000` for local dev.               |
+| `host`          | `https://api.clugtm.com` | API base URL. Use `http://localhost:8000` for local dev.               |
 | `configuration` | `None`                     | A pre-built `Configuration` for advanced needs (proxy, retries, etc.). |
 | `max_attempts`  | `3`                        | Tries per request, the first included. `1` turns retries off.          |
 
@@ -159,7 +159,7 @@ For finer control, build a `Configuration` yourself:
 ```python
 from cleanlist_ai import Cleanlist, Configuration
 
-config = Configuration(host="https://api.cleanlist.ai", access_token="clapi_live_...")
+config = Configuration(host="https://api.clugtm.com", access_token="clapi_live_...")
 config.retries = 3            # urllib3 retry count (standard)
 cl = Cleanlist(configuration=config)
 ```
@@ -533,7 +533,7 @@ The `Cleanlist` facade is optional sugar. You can wire the generated pieces your
 from cleanlist_ai import ApiClient, Configuration
 from cleanlist_ai.api import PublicWorkspaceApi
 
-config = Configuration(host="https://api.cleanlist.ai", access_token="clapi_live_...")
+config = Configuration(host="https://api.clugtm.com", access_token="clapi_live_...")
 with ApiClient(config) as api_client:
     workspace = PublicWorkspaceApi(api_client)
     print(workspace.whoami())
@@ -559,7 +559,7 @@ PYTHON=python3 bash scripts/generate.sh
 
 ## Support
 
-- Interactive API docs (OpenAPI): <https://api.cleanlist.ai/docs>
+- Interactive API docs (OpenAPI): <https://api.clugtm.com/docs>
 - Docs & guides: <https://docs.cleanlist.ai>
 - Dashboard: <https://app.cleanlist.ai>
 - Email: [sal@cleanlist.ai](mailto:sal@cleanlist.ai)

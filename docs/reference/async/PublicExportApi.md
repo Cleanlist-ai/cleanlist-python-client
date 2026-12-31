@@ -1,6 +1,6 @@
 # cleanlist_ai.aio.PublicExportApi
 
-All URIs are relative to *https://api.cleanlist.ai*
+All URIs are relative to *https://api.clugtm.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -40,10 +40,10 @@ from cleanlist_ai.aio.models.export_csv_response import ExportCsvResponse
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.aio.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
@@ -139,10 +139,10 @@ from cleanlist_ai.aio.models.export_json_response import ExportJsonResponse
 from cleanlist_ai.aio.rest import ApiException
 from pprint import pprint
 
-# Defining the host is optional and defaults to https://api.cleanlist.ai
+# Defining the host is optional and defaults to https://api.clugtm.com
 # See configuration.py for a list of all supported configuration parameters.
 configuration = cleanlist_ai.aio.Configuration(
-    host = "https://api.cleanlist.ai"
+    host = "https://api.clugtm.com"
 )
 
 # The client must configure the authentication and authorization parameters
