@@ -67,6 +67,8 @@ Name | Type | Description | Notes
 **exclude_in_cleanlist** | **str** | Skip companies already on the user&#39;s lists: off, any list they can open, or specific lists. | [optional] [default to 'off']
 **exclude_in_cleanlist_list_ids** | **List[str]** | Lead list ids the list scope resolves against. | [optional] 
 **crm_filter_sections** | [**CrmFilterSections**](CrmFilterSections.md) | Per-CRM exclude clauses resolved by the exclusions step; conditions that exclude accounts only. | [optional] 
+**hiring_for** | **List[str]** | Job titles the company has an open job post for, any one of them. Each search reads at most 1,000 hiring companies. | [optional] 
+**hiring_for_days** | **str** | Only job posts from the last this many days (default 90). | [optional] [default to '']
 
 ## Example
 

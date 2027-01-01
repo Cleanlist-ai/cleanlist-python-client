@@ -6,8 +6,10 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**credits_balance**](PublicWorkspaceApi.md#credits_balance) | **GET** /api/v2/credits/balance | Get credit balance
 [**credits_estimate**](PublicWorkspaceApi.md#credits_estimate) | **POST** /api/v2/credits/estimate | Estimate cost &amp; get a signed quote
+[**get_premium_sources**](PublicWorkspaceApi.md#get_premium_sources) | **GET** /api/v2/premium-sources | Get the premium sources setting
 [**list_api_keys**](PublicWorkspaceApi.md#list_api_keys) | **GET** /api/v2/api-keys | List API keys
 [**list_request_logs**](PublicWorkspaceApi.md#list_request_logs) | **GET** /api/v2/logs | List API requests
+[**update_premium_sources**](PublicWorkspaceApi.md#update_premium_sources) | **PATCH** /api/v2/premium-sources | Turn premium sources on or off
 [**usage_report**](PublicWorkspaceApi.md#usage_report) | **GET** /api/v2/usage | Get usage report
 [**whoami**](PublicWorkspaceApi.md#whoami) | **GET** /api/v2/whoami | Get current identity &amp; entitlements
 
@@ -204,6 +206,92 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_premium_sources**
+> PremiumSourcesSetting get_premium_sources()
+
+Get the premium sources setting
+
+Whether enrichment may ask paid providers for what CluGTM data doesn't
+have, the month's cap and what's spent of it. Free.
+
+**Required scope:** `credits:read`
+
+### Example
+
+* Bearer Authentication (HTTPBearer):
+
+```python
+import cleanlist_ai.aio
+from cleanlist_ai.aio.models.premium_sources_setting import PremiumSourcesSetting
+from cleanlist_ai.aio.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.clugtm.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = cleanlist_ai.aio.Configuration(
+    host = "https://api.clugtm.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: HTTPBearer
+configuration = cleanlist_ai.aio.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = cleanlist_ai.aio.PublicWorkspaceApi(api_client)
+
+    try:
+        # Get the premium sources setting
+        api_response = await api_instance.get_premium_sources()
+        print("The response of PublicWorkspaceApi->get_premium_sources:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PublicWorkspaceApi->get_premium_sources: %s\n" % e)
+```
+
+
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+[**PremiumSourcesSetting**](PremiumSourcesSetting.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**400** | Bad request. |  -  |
+**401** | Authentication required or invalid. |  -  |
+**403** | Permission denied or feature not enabled. |  -  |
+**404** | Resource not found. |  -  |
+**409** | Resource conflict. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
+**500** | Internal error. |  -  |
+**502** | Upstream provider error. |  -  |
+**422** | Request failed validation. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_api_keys**
 > ApiKeysResponse list_api_keys()
 
@@ -393,6 +481,100 @@ Name | Type | Description  | Notes
 **429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
 **500** | Internal error. |  -  |
 **502** | Upstream provider error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_premium_sources**
+> PremiumSourcesSetting update_premium_sources(update_premium_sources_request)
+
+Turn premium sources on or off
+
+Turn Premium sources on or off for the whole workspace, and set the
+month's cap. Free, and it starts nothing: later enrichments, automatic
+ones included, then spend credits on what CluGTM data doesn't have, up to
+the cap. Ask the user first. Runs that already finished are not searched
+again; start them again for the people still missing data.
+
+**Required scope:** `enrich:write`
+
+### Example
+
+* Bearer Authentication (HTTPBearer):
+
+```python
+import cleanlist_ai.aio
+from cleanlist_ai.aio.models.premium_sources_setting import PremiumSourcesSetting
+from cleanlist_ai.aio.models.update_premium_sources_request import UpdatePremiumSourcesRequest
+from cleanlist_ai.aio.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.clugtm.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = cleanlist_ai.aio.Configuration(
+    host = "https://api.clugtm.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: HTTPBearer
+configuration = cleanlist_ai.aio.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with cleanlist_ai.aio.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = cleanlist_ai.aio.PublicWorkspaceApi(api_client)
+    update_premium_sources_request = cleanlist_ai.aio.UpdatePremiumSourcesRequest() # UpdatePremiumSourcesRequest | 
+
+    try:
+        # Turn premium sources on or off
+        api_response = await api_instance.update_premium_sources(update_premium_sources_request)
+        print("The response of PublicWorkspaceApi->update_premium_sources:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PublicWorkspaceApi->update_premium_sources: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **update_premium_sources_request** | [**UpdatePremiumSourcesRequest**](UpdatePremiumSourcesRequest.md)|  | 
+
+### Return type
+
+[**PremiumSourcesSetting**](PremiumSourcesSetting.md)
+
+### Authorization
+
+[HTTPBearer](../README.md#HTTPBearer)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**400** | Bad request. |  -  |
+**401** | Authentication required or invalid. |  -  |
+**403** | Permission denied or feature not enabled. |  -  |
+**404** | Resource not found. |  -  |
+**409** | Resource conflict. |  -  |
+**429** | Rate limited. Wait the seconds in the Retry-After header. |  * Retry-After - Seconds to wait before retrying. <br>  |
+**500** | Internal error. |  -  |
+**502** | Upstream provider error. |  -  |
+**422** | Request failed validation. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

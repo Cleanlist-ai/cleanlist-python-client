@@ -130,6 +130,8 @@ from cleanlist_ai.models.play_input import PlayInput
 from cleanlist_ai.models.post_engagers_body import PostEngagersBody
 from cleanlist_ai.models.post_engagers_result import PostEngagersResult
 from cleanlist_ai.models.post_search_body import PostSearchBody
+from cleanlist_ai.models.premium_sources_offer import PremiumSourcesOffer
+from cleanlist_ai.models.premium_sources_setting import PremiumSourcesSetting
 from cleanlist_ai.models.presentation_link import PresentationLink
 from cleanlist_ai.models.public_api_error import PublicApiError
 from cleanlist_ai.models.public_api_error_payload import PublicApiErrorPayload
@@ -169,6 +171,7 @@ from cleanlist_ai.models.suggested_action import SuggestedAction
 from cleanlist_ai.models.technology_body import TechnologyBody
 from cleanlist_ai.models.trigger_dto import TriggerDto
 from cleanlist_ai.models.update_folder_request import UpdateFolderRequest
+from cleanlist_ai.models.update_premium_sources_request import UpdatePremiumSourcesRequest
 from cleanlist_ai.models.update_task_body import UpdateTaskBody
 from cleanlist_ai.models.update_thread_body import UpdateThreadBody
 from cleanlist_ai.models.usage_group_row import UsageGroupRow

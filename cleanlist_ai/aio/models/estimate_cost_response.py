@@ -38,8 +38,9 @@ class EstimateCostResponse(BaseModel):
     sufficient: StrictBool = Field(description="True when `available_credits >= credits_to_hold`. False signals the org must top up at billing before the operation can run.")
     effects: Optional[List[StrictStr]] = None
     required_scopes: Optional[List[StrictStr]] = None
+    message: Optional[StrictStr] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["crm_note", "quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "credits_to_hold", "sufficient", "effects", "required_scopes"]
+    __properties: ClassVar[List[str]] = ["crm_note", "quote_id", "expires_at", "estimated_cost", "tool", "row_count", "filter_hash", "available_credits", "credits_to_hold", "sufficient", "effects", "required_scopes", "message"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -107,6 +108,11 @@ class EstimateCostResponse(BaseModel):
         if self.required_scopes is None and "required_scopes" in self.model_fields_set:
             _dict['required_scopes'] = None
 
+        # set to None if message (nullable) is None
+        # and model_fields_set contains the field
+        if self.message is None and "message" in self.model_fields_set:
+            _dict['message'] = None
+
         return _dict
 
     @classmethod
@@ -130,7 +136,8 @@ class EstimateCostResponse(BaseModel):
             "credits_to_hold": obj.get("credits_to_hold"),
             "sufficient": obj.get("sufficient"),
             "effects": obj.get("effects"),
-            "required_scopes": obj.get("required_scopes")
+            "required_scopes": obj.get("required_scopes"),
+            "message": obj.get("message")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

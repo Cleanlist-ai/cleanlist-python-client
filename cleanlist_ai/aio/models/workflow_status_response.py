@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from cleanlist_ai.aio.models.bulk_contact_result import BulkContactResult
+from cleanlist_ai.aio.models.premium_sources_offer import PremiumSourcesOffer
 from cleanlist_ai.aio.models.single_enrichment_result_read import SingleEnrichmentResultRead
 from typing import Optional, Set
 from typing_extensions import Self
@@ -52,8 +53,9 @@ class WorkflowStatusResponse(BaseModel):
     outcomes: Optional[Dict[str, StrictInt]] = None
     credits_charged: Optional[Union[StrictFloat, StrictInt]] = None
     credits_refunded: Optional[StrictInt] = None
+    premium_sources: Optional[PremiumSourcesOffer] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["task_id", "timestamp_ms", "agent_instructions", "usage", "message", "workflow_id", "status", "progress", "total", "processed", "completed", "failed", "opted_out", "enrichment_type", "lead_list_id", "summary", "refund_status", "refund_message", "result", "results", "results_next_offset", "outcomes", "credits_charged", "credits_refunded"]
+    __properties: ClassVar[List[str]] = ["task_id", "timestamp_ms", "agent_instructions", "usage", "message", "workflow_id", "status", "progress", "total", "processed", "completed", "failed", "opted_out", "enrichment_type", "lead_list_id", "summary", "refund_status", "refund_message", "result", "results", "results_next_offset", "outcomes", "credits_charged", "credits_refunded", "premium_sources"]
 
     @field_validator('refund_status')
     def refund_status_validate_enum(cls, value):
@@ -116,6 +118,9 @@ class WorkflowStatusResponse(BaseModel):
                 if _item_results:
                     _items.append(_item_results.to_dict())
             _dict['results'] = _items
+        # override the default output from pydantic by calling `to_dict()` of premium_sources
+        if self.premium_sources:
+            _dict['premium_sources'] = self.premium_sources.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -231,6 +236,11 @@ class WorkflowStatusResponse(BaseModel):
         if self.credits_refunded is None and "credits_refunded" in self.model_fields_set:
             _dict['credits_refunded'] = None
 
+        # set to None if premium_sources (nullable) is None
+        # and model_fields_set contains the field
+        if self.premium_sources is None and "premium_sources" in self.model_fields_set:
+            _dict['premium_sources'] = None
+
         return _dict
 
     @classmethod
@@ -266,7 +276,8 @@ class WorkflowStatusResponse(BaseModel):
             "results_next_offset": obj.get("results_next_offset"),
             "outcomes": obj.get("outcomes"),
             "credits_charged": obj.get("credits_charged"),
-            "credits_refunded": obj.get("credits_refunded")
+            "credits_refunded": obj.get("credits_refunded"),
+            "premium_sources": PremiumSourcesOffer.from_dict(obj["premium_sources"]) if obj.get("premium_sources") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

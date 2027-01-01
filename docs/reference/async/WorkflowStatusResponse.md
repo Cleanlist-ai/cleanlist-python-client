@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **outcomes** | **Dict[str, int]** |  | [optional] 
 **credits_charged** | **float** |  | [optional] 
 **credits_refunded** | **int** |  | [optional] 
+**premium_sources** | [**PremiumSourcesOffer**](PremiumSourcesOffer.md) |  | [optional] 
 
 ## Example
 

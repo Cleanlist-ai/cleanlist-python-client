@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **quote_id** | **str** |  | [optional] 
 **phone_waterfall** | **str** |  | [optional] 
 **records_only** | **bool** | Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn&#39;t have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. | [optional] [default to False]
+**match_domain** | **bool** | Only return a work email at the &#x60;domain&#x60; sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Needs &#x60;domain&#x60;. | [optional] [default to False]
 
 ## Example
 

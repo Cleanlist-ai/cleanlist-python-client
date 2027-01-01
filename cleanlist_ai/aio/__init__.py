@@ -159,6 +159,8 @@ __all__ = [
     "PostEngagersBody",
     "PostEngagersResult",
     "PostSearchBody",
+    "PremiumSourcesOffer",
+    "PremiumSourcesSetting",
     "PresentationLink",
     "PublicApiError",
     "PublicApiErrorPayload",
@@ -198,6 +200,7 @@ __all__ = [
     "TechnologyBody",
     "TriggerDto",
     "UpdateFolderRequest",
+    "UpdatePremiumSourcesRequest",
     "UpdateTaskBody",
     "UpdateThreadBody",
     "UsageGroupRow",
@@ -356,6 +359,8 @@ from cleanlist_ai.aio.models.play_input import PlayInput as PlayInput
 from cleanlist_ai.aio.models.post_engagers_body import PostEngagersBody as PostEngagersBody
 from cleanlist_ai.aio.models.post_engagers_result import PostEngagersResult as PostEngagersResult
 from cleanlist_ai.aio.models.post_search_body import PostSearchBody as PostSearchBody
+from cleanlist_ai.aio.models.premium_sources_offer import PremiumSourcesOffer as PremiumSourcesOffer
+from cleanlist_ai.aio.models.premium_sources_setting import PremiumSourcesSetting as PremiumSourcesSetting
 from cleanlist_ai.aio.models.presentation_link import PresentationLink as PresentationLink
 from cleanlist_ai.aio.models.public_api_error import PublicApiError as PublicApiError
 from cleanlist_ai.aio.models.public_api_error_payload import PublicApiErrorPayload as PublicApiErrorPayload
@@ -395,6 +400,7 @@ from cleanlist_ai.aio.models.suggested_action import SuggestedAction as Suggeste
 from cleanlist_ai.aio.models.technology_body import TechnologyBody as TechnologyBody
 from cleanlist_ai.aio.models.trigger_dto import TriggerDto as TriggerDto
 from cleanlist_ai.aio.models.update_folder_request import UpdateFolderRequest as UpdateFolderRequest
+from cleanlist_ai.aio.models.update_premium_sources_request import UpdatePremiumSourcesRequest as UpdatePremiumSourcesRequest
 from cleanlist_ai.aio.models.update_task_body import UpdateTaskBody as UpdateTaskBody
 from cleanlist_ai.aio.models.update_thread_body import UpdateThreadBody as UpdateThreadBody
 from cleanlist_ai.aio.models.usage_group_row import UsageGroupRow as UsageGroupRow
