@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **sufficient** | **bool** | True when &#x60;available_credits &gt;&#x3D; credits_to_hold&#x60;. False signals the org must top up at billing before the operation can run. | 
 **effects** | **List[str]** |  | [optional] 
 **required_scopes** | **List[str]** |  | [optional] 
+**message** | **str** |  | [optional] 
 
 ## Example
 

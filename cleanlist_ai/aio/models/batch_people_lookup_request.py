@@ -32,8 +32,9 @@ class BatchPeopleLookupRequest(BaseModel):
     quote_id: Optional[StrictStr] = None
     lead_list_id: Optional[StrictStr] = None
     records_only: Optional[StrictBool] = Field(default=False, description="Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value. `fields` must include `email` or `phone`.")
+    match_domain: Optional[StrictBool] = Field(default=False, description="Only return a work email at the `domain` sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Every row needs `domain`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["items", "fields", "quote_id", "lead_list_id", "records_only"]
+    __properties: ClassVar[List[str]] = ["items", "fields", "quote_id", "lead_list_id", "records_only", "match_domain"]
 
     @field_validator('fields')
     def fields_validate_enum(cls, value):
@@ -115,7 +116,8 @@ class BatchPeopleLookupRequest(BaseModel):
             "fields": obj.get("fields"),
             "quote_id": obj.get("quote_id"),
             "lead_list_id": obj.get("lead_list_id"),
-            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False
+            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False,
+            "match_domain": obj.get("match_domain") if obj.get("match_domain") is not None else False
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

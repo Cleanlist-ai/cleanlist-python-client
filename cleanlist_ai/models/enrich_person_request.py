@@ -43,8 +43,9 @@ class EnrichPersonRequest(BaseModel):
     quote_id: Optional[StrictStr] = None
     phone_waterfall: Optional[StrictStr] = None
     records_only: Optional[StrictBool] = Field(default=False, description="Use your monthly records only, never credits, even with Premium sources on. Anyone our own data doesn't have comes back not found, and so does anyone past your records allowance. Holds 0 credits and skips the phone line type check. Columns set to run automatically on the list still run and charge as usual. Needs a plan with monthly records. A quote must be estimated with the same value.")
+    match_domain: Optional[StrictBool] = Field(default=False, description="Only return a work email at the `domain` sent. An email at any other company, a newer or a former employer included, is skipped and never charged or counted as a record, and the search goes on to the next source. A sister domain (acme.de for acme.com) is another domain. Lookups by name and domain alone always work this way. Needs `domain`.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "crm_record_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only"]
+    __properties: ClassVar[List[str]] = ["lead_list_id", "email", "linkedin_url", "phone", "first_name", "last_name", "company_name", "domain", "person_id", "crm_record_id", "enrichment_type", "include_phone", "quote_id", "phone_waterfall", "records_only", "match_domain"]
 
     @field_validator('enrichment_type')
     def enrichment_type_validate_enum(cls, value):
@@ -198,7 +199,8 @@ class EnrichPersonRequest(BaseModel):
             "include_phone": obj.get("include_phone") if obj.get("include_phone") is not None else False,
             "quote_id": obj.get("quote_id"),
             "phone_waterfall": obj.get("phone_waterfall"),
-            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False
+            "records_only": obj.get("records_only") if obj.get("records_only") is not None else False,
+            "match_domain": obj.get("match_domain") if obj.get("match_domain") is not None else False
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
